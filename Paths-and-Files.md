@@ -20,14 +20,14 @@ With the exception of Linux `AMIBERRY_DATA_DIR`, non-empty overrides are treated
 |---|---|---|---|
 | HOME dir | `~/Amiberry` | `~/Documents/Amiberry` | `%USERPROFILE%\\Amiberry` |
 | Config file (`amiberry.conf`) | `~/.config/amiberry/amiberry.conf` | `~/Library/Application Support/Amiberry/amiberry.conf` | `%LOCALAPPDATA%\\Amiberry\\amiberry.conf` |
-| Configurations | `~/Amiberry/conf` | `~/Documents/Amiberry/Configurations` | `%USERPROFILE%\\Amiberry\\Configurations` |
-| Visual assets | `~/Amiberry/visuals` | `~/Documents/Amiberry/Visuals` | `%USERPROFILE%\\Amiberry\\Visuals` |
-| Kickstarts / ROMs | `~/Amiberry/roms` | `~/Documents/Amiberry/Roms` | `%USERPROFILE%\\Amiberry\\Roms` |
-| Floppies | `~/Amiberry/floppies` | `~/Documents/Amiberry/Floppies` | `%USERPROFILE%\\Amiberry\\Floppies` |
-| Hard drives | `~/Amiberry/harddrives` | `~/Documents/Amiberry/Harddrives` | `%USERPROFILE%\\Amiberry\\Harddrives` |
-| CD-ROMs | `~/Amiberry/cdroms` | `~/Documents/Amiberry/CDROMs` | `%USERPROFILE%\\Amiberry\\CDROMs` |
-| Save states | `~/Amiberry/savestates` | `~/Documents/Amiberry/Savestates` | `%USERPROFILE%\\Amiberry\\Savestates` |
-| Screenshots | `~/Amiberry/screenshots` | `~/Documents/Amiberry/Screenshots` | `%USERPROFILE%\\Amiberry\\Screenshots` |
+| Configurations | `~/Amiberry/Configurations` | `~/Documents/Amiberry/Configurations` | `%USERPROFILE%\\Amiberry\\Configurations` |
+| Visual assets | `~/Amiberry/Visuals` | `~/Documents/Amiberry/Visuals` | `%USERPROFILE%\\Amiberry\\Visuals` |
+| Kickstarts / ROMs | `~/Amiberry/ROMs` | `~/Documents/Amiberry/ROMs` | `%USERPROFILE%\\Amiberry\\Roms` |
+| Floppies | `~/Amiberry/Floppies` | `~/Documents/Amiberry/Floppies` | `%USERPROFILE%\\Amiberry\\Floppies` |
+| Hard drives | `~/Amiberry/Harddrives` | `~/Documents/Amiberry/Harddrives` | `%USERPROFILE%\\Amiberry\\Harddrives` |
+| CD-ROMs | `~/Amiberry/CDROMs` | `~/Documents/Amiberry/CDROMs` | `%USERPROFILE%\\Amiberry\\CDROMs` |
+| Save states | `~/Amiberry/Savestates` | `~/Documents/Amiberry/Savestates` | `%USERPROFILE%\\Amiberry\\Savestates` |
+| Screenshots | `~/Amiberry/Screenshots` | `~/Documents/Amiberry/Screenshots` | `%USERPROFILE%\\Amiberry\\Screenshots` |
 | Logfile | `~/Amiberry/amiberry.log` | `~/Documents/Amiberry/Amiberry.log` | `%USERPROFILE%\\Amiberry\\Amiberry.log` |
 | XDG data dir | `~/.local/share/amiberry` | n/a | n/a |
 
