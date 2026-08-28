@@ -3,7 +3,7 @@
 Amiberry requires original Amiga Kickstart ROM images to function correctly. While a built-in AROS ROM is provided as a fallback, it has low compatibility.
 
 ## Usage
-Copy your Kickstart ROM files into the defined **ROMs** path (default: `roms/`). Amiberry scans this directory recursively.
+Copy your Kickstart ROM files into the defined **ROMs** path (default: **HOME**`/ROMs/`). Amiberry scans this directory recursively.
 
 > [!IMPORTANT]
 > **WHDLoad Auto-Booter Requirements**
@@ -28,5 +28,6 @@ Amiberry will automatically identify these ROMs by their **CRC32 checksum**, reg
 
 ## Where to get them?
 *   **Amiga Forever**: The easiest legal way to get all required ROMs. (Note: These are encrypted; you must run Amiga Forever once to get the decrypted `.rom` files).
+    After installing and running, the decrypted ROMs can probably be found in `C:\users\Public\Documents\Amiga Files\Shared\rom` and are named with the `.rom` extension.  For Linux users installing under Wine, this translates to `~/.wine/drive_c/users/Public/Documents/Amiga Files/Shared/rom`
 *   **Hyperion Entertainment**: AmigaOS 3.1.4 / 3.2 Kickstarts are also supported.
 *   **Dump your own**: You can extract the ROM from your physical Amiga using tools like `transrom`.
