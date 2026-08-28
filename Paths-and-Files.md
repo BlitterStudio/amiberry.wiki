@@ -59,7 +59,7 @@ The [Paths panel](GUI-Paths) includes an optional `Base content folder` setting.
 
 ## Case-sensitivity notes
 
-- Linux filesystems are typically case-sensitive, so `roms` and `Roms` are different folders.
+- Linux filesystems are typically case-sensitive, so `roms` and `ROMs` are different folders.
 - macOS is often case-insensitive by default, but can be configured as case-sensitive. If you use a case-sensitive volume, match the exact folder names shown above.
 
 ## Additional paths managed by the GUI
