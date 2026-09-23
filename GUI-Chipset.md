@@ -107,8 +107,8 @@ Controls how hardware sprite and playfield collision detection is emulated:
   * **Noise (built-in)** — Simulated noise signal
   * **Test card (built-in)** — Built-in test card image
   * **Image file (png)** — A static PNG/JPG/BMP image file
-  * **Video file** — A video file (AVI, MP4, MKV)
-  * **Capture device** — A host video capture device
+  * **Video file** — A video file. Builds with FFmpeg accept AVI, MP4, MKV, MOV, WebM, MPG/MPEG, M4V, and WMV files and can play their audio. Without FFmpeg, only uncompressed 24-bit AVI video is supported, without audio.
+  * **Capture device** — Live input from the first camera reported by SDL3. The host operating system may ask for camera permission.
   * **American Laser Games/Picmatic LaserDisc Player** — LaserDisc player emulation
   * **Sony LaserDisc Player** — Sony LaserDisc player emulation
   * **Pioneer LaserDisc Player** — Pioneer LaserDisc player emulation
@@ -123,5 +123,8 @@ Controls how hardware sprite and playfield collision detection is emulated:
 * Maintains the aspect ratio of the genlock source image or video when scaling
 
 ### Genlock File
-* Path to the image or video file used as the genlock source
-* A `...` browse button opens a file picker filtered to supported formats
+* Path to the image or video file used as the genlock source. It is shown for image, video, and LaserDisc sources.
+* Image sources accept PNG, JPG/JPEG, and BMP files.
+* Video and LaserDisc sources use the formats available in the build. FFmpeg-enabled builds accept AVI, MP4, MKV, MOV, WebM, MPG/MPEG, M4V, and WMV; other builds accept uncompressed 24-bit AVI only.
+* The `...` browse button opens a file picker filtered to those formats.
+* Normal video-file playback loops at the end and follows emulator pause/resume. Embedded audio is available only in FFmpeg-enabled builds and when Amiga sound output is enabled.

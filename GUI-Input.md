@@ -133,4 +133,24 @@ Configures devices for the Amiga's parallel port joystick adapter, which provide
 
 ## Controller hotplug
 
-Controllers connected or disconnected while emulation is running are now automatically detected and reconnected without requiring a restart. Amiberry monitors device changes via SDL's hotplug events and updates port assignments dynamically. If a previously assigned controller disconnects, the port falls back to `<none>` until it reconnects or you assign a different device.
+Controllers connected or disconnected while emulation is running are automatically detected without requiring a restart. Amiberry monitors SDL hotplug events and updates port assignments dynamically.
+
+A saved `.uae` configuration can select the fallback used when an assigned controller is disconnected:
+
+```ini
+joyportdefault0=kbd2
+joyportdefault1=none
+```
+
+The suffix identifies the emulated port: `0` and `1` are the two main joystick ports, while `2` and `3` are the parallel-port adapter ports. Use `none` for no fallback, or `kbd1` through `kbd9` for a keyboard-as-joystick layout:
+
+| Value | Fallback layout |
+| --- | --- |
+| `kbd1` | Keyboard Layout A |
+| `kbd2` | Keyboard Layout B |
+| `kbd3` | Keyboard Layout C |
+| `kbd4` | Keyrah Layout |
+| `kbd5`–`kbd8` | RetroArch keyboard-as-joystick Players 1–4 |
+| `kbd9` | Keyboard Layout D |
+
+Invalid values clear the explicit override and return to automatic fallback behavior. The same automatic behavior is used when no `joyportdefaultN` value is saved.

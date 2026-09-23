@@ -8,25 +8,34 @@
 
 
 ### Dependencies
+
+FFmpeg is optional, but support is enabled by default. It adds compressed genlock video decoding and audio playback. CMake looks for `libavformat >= 59`, `libavcodec >= 59`, `libavutil >= 57`, `libswscale >= 6`, and `libswresample >= 4`. If these development libraries are unavailable, the build continues with genlock video input limited to uncompressed 24-bit AVI files without audio.
+
 ### Linux
 
 You'll need the development version of the required packages. For example, on Debian-based distros:
 
-      sudo apt install build-essential git cmake libsdl3-dev libsdl3-image-dev libflac-dev libmpg123-dev libpng-dev libmpeg2-4-dev libserialport-dev libportmidi-dev libenet-dev libpcap-dev libzstd-dev libcurl4-openssl-dev nlohmann-json3-dev libdbus-1-dev
+      sudo apt install build-essential git cmake libsdl3-dev libsdl3-image-dev libflac-dev libmpg123-dev libpng-dev libmpeg2-4-dev libserialport-dev libportmidi-dev libenet-dev libpcap-dev libzstd-dev libcurl4-openssl-dev nlohmann-json3-dev libdbus-1-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev
 
 On Distros that use RPM instead (e.g. Fedora):
 
-      sudo dnf install gcc gcc-c++ git cmake SDL3-devel SDL3_image-devel flac-devel libmpg123-devel libpng-devel libmpeg2-devel libserialport-devel portmidi-devel enet-devel libpcap-devel libzstd-devel libcurl-devel json-devel dbus-devel
+      sudo dnf install gcc gcc-c++ git cmake SDL3-devel SDL3_image-devel flac-devel libmpg123-devel libpng-devel libmpeg2-devel libserialport-devel portmidi-devel enet-devel libpcap-devel libzstd-devel libcurl-devel json-devel dbus-devel ffmpeg-free-devel
 
 Or if you're using an Arch-based distro (e.g. Manjaro):
 
-      sudo pacman -S base-devel cmake sdl3 sdl3_image flac mpg123 libmpeg2 libserialport portmidi enet libpcap zstd curl nlohmann-json
+      sudo pacman -S base-devel cmake sdl3 sdl3_image flac mpg123 libmpeg2 libserialport portmidi enet libpcap zstd curl nlohmann-json ffmpeg
+
+### FreeBSD
+
+Install the packages used by the FreeBSD build:
+
+        sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg png curl nlohmann-json libsysinfo libiconv libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
 
 ### macOS
 
 Under macOS, you will need to install the required libraries. For example by using [Homebrew](https://docs.brew.sh/Installation):
 
-        brew install cmake sdl3 mpg123 sdl3_image flac libmpeg2 libserialport portmidi enet libpcap zstd dylibbundler nlohmann-json
+        brew install cmake sdl3 mpg123 sdl3_image flac ffmpeg libmpeg2 libserialport portmidi enet libpcap zstd dylibbundler nlohmann-json
 
 #### macOS code signing
 
@@ -171,6 +180,8 @@ The following options are enabled by default:
 - `USE_PORTMIDI `Use [PortMidi](https://portmedia.sourceforge.net/portmidi/) for MIDI emulation
 - `USE_LIBMPEG2 `- Use [libmpeg2](https://libmpeg2.sourceforge.io/) for MPEG2 decoding (CD32 FMV)
 - `USE_UAENET_PCAP `- Use [libpcap](https://www.tcpdump.org/) for uaenet.device emulation
+- `USE_VIDEOGRAB` - Use SDL3 for genlock video files and camera input. This is disabled on Android and iOS.
+- `USE_FFMPEG` - Use FFmpeg for compressed genlock video decoding and audio. This depends on `USE_VIDEOGRAB`; missing FFmpeg development libraries fall back to uncompressed 24-bit AVI support.
 - `USE_PPC` - Enables PowerPC accelerator board support
 - `USE_QEMU_PPC` - Enables runtime loading of the optional QEMU-UAE PPC plugin
 

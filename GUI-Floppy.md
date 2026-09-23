@@ -39,6 +39,12 @@ Four drive slots are shown (DF0 through DF3). Each slot has the following contro
 ### File path dropdown
 * Shows the currently inserted disk image path. The dropdown lists recently used disk images (MRU list) for quick re-insertion.
 
+## Missing disk recovery
+
+If a restored state references a floppy image that no longer exists at its saved path, Amiberry asks for a replacement when the emulated drive first accesses that disk. The dialog is titled **Select replacement disk for DF0:** (or the affected drive number), starts from the missing image's path, and uses the same supported-file filter as the normal floppy browser.
+
+Selecting a file inserts it into the affected drive and resumes emulation. Cancelling leaves the missing disk unresolved.
+
 ## Floppy Drive Emulation Speed
 
 ### Speed slider
