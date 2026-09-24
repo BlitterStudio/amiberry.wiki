@@ -88,11 +88,11 @@ Selects the 680x0 processor to emulate:
 
 ### CPU Speed (slider)
 * Fine-tunes the CPU speed as a percentage offset from the base speed
-* Range: -90% to +5000%; available when "Fastest Possible" is not selected
+* Range: -90% to +500%; disabled when cycle-exact mode is active
 
 ### CPU Idle (slider)
 * Controls how aggressively the emulator yields CPU time when the emulated CPU is idle
-* Higher values reduce host CPU usage at the cost of emulation responsiveness
+* Range: 0% to 100%; higher values reduce host CPU usage at the cost of emulation responsiveness (available when "Fastest Possible" is selected)
 
 ## Cycle-Exact CPU Emulation Speed
 

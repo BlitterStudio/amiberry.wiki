@@ -62,16 +62,17 @@ The left column is a scrollable list of checkboxes.
 ### Master harddrive write protection
 * Enables write protection on all hard drive images, preventing any writes regardless of individual drive settings
 
-## Printer
-
-### Print-to-file printer
-* Routes any data written by the emulated Amiga to its parallel printer port into a text file on the host system. Enable this option and specify an output path (or use the default) to capture print output from Amiga applications — useful for debugging, logging, or capturing text without physical hardware. The file path is configured via the `-p` command-line flag or the `printer_type` config option.
-
 ### Hide all UAE autoconfig boards
 * Hides all UAE expansion boards from the Amiga's autoconfig system
 
 ### RCtrl = RAmiga
 * Maps the host Right Control key to the Amiga Right Amiga key
+
+### Swap Backslash (\) and F11 keys
+* Swaps the host F11 and \| keys before Amiga-side mapping. With this enabled, the host \| key produces the Amiga \ key (its natural label) and host F11 produces Amiga #.
+
+### Swap End and Page Up keys
+* Swaps the host End and Page Up keys before they reach the Amiga; useful on keyboard layouts where these keys are positioned differently.
 
 ### Power LED dims when audio filter is disabled
 * Dims the on-screen power LED indicator when the Amiga audio filter is switched off, matching real hardware behaviour
@@ -97,6 +98,9 @@ The left column is a scrollable list of checkboxes.
 ### Alt-Tab releases control
 * Reserves Alt-Tab for the host operating system and releases mouse capture when the emulator loses focus
 
+### Ctrl+Alt releases capture
+* Press Ctrl+Alt to release mouse capture (useful on laptops without a middle mouse button)
+
 ### Use RetroArch Quit Button
 * Enables the RetroArch-style quit button mapping for exiting the emulator
 
@@ -119,8 +123,8 @@ The right column provides fields for assigning keyboard shortcuts. Click `...` n
 ### Action Replay
 * Keyboard shortcut to activate the Action Replay cartridge (default: Pause)
 
-### FullScreen
-* Keyboard shortcut to toggle fullscreen mode
+### Full-window
+* Keyboard shortcut to toggle between Windowed and Full-window modes
 
 ### Minimize
 * Keyboard shortcut to minimize the emulator window
@@ -130,6 +134,12 @@ The right column provides fields for assigning keyboard shortcuts. Click `...` n
 
 ### Right Amiga
 * Keyboard shortcut to simulate a Right Amiga key press
+
+### Screenshot
+* Keyboard shortcut or controller button to take a screenshot
+
+### Debugger
+* Keyboard shortcut or controller button to activate the built-in debugger
 
 ## Keyboard LEDs
 

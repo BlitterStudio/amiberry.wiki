@@ -23,7 +23,6 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 ### Native
 * Controls the display mode for the native Amiga chipset output
 * **Windowed**: Runs in a resizable window
-* **Fullscreen**: Switches to exclusive fullscreen mode
 * **Full-window**: Borderless fullscreen using the current desktop resolution (recommended)
 
 ### Native VSync
@@ -39,7 +38,7 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 
 ### RTG
 * Controls the display mode for RTG (Picasso96 graphics card) output. Only available when an RTG board is configured
-* **Windowed**, **Fullscreen**, **Full-window**: Same options as Native above
+* **Windowed**, **Full-window**: Same options as Native above
 
 ### RTG VSync
 * Controls vertical sync for the RTG display
@@ -133,13 +132,19 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 ### Vertical
 * Automatically center the display vertically on screen. Only available when Overscan is set to Overscan or lower
 
-## Aspect ratio
+## Aspect and scaling
 
 ### Correct aspect ratio
-* Applies 4:3 letterboxing so native Amiga output maintains its original pixel aspect ratio regardless of window or display dimensions. When disabled, the image stretches to fill the viewport (which may distort pixels on non-4\:3 displays).
+* Applies Amiga display aspect correction to native display modes so output maintains its original pixel aspect ratio regardless of window or display dimensions. Disabled when the Stretch scaling method is selected
+* When disabled, the image stretches to fill the viewport (which may distort pixels on non-4:3 displays)
 
-### Auto integer scaling
-* Automatically select an integer scaling factor based on resolution, line mode, and doublescan settings to maintain the correct pixel aspect ratio
+### Scaling method
+* Controls how the display is scaled to fit the window:
+  * **Auto**: Uses pixel-perfect integer scaling when it fills the same area as best fit, otherwise smooth scaling
+  * **Nearest**: Sharp pixel scaling with no interpolation
+  * **Linear**: Smooth scaling using linear interpolation
+  * **Integer**: Always uses pixel-perfect integer scaling; may leave black borders
+  * **Stretch**: Fills the whole window, ignoring the aspect ratio
 
 ## Line Mode
 

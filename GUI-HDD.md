@@ -24,7 +24,7 @@ Click a row to select it. The selected entry can then be edited or removed using
 * Opens the Volume Settings dialog.
 
 ### Add Hardfile...
-* Mounts a hard disk image file (`.hdf`, `.hdz`, `.lha`, `.zip`, `.vhd`, `.chd`, `.7z`).
+* Mounts a hard disk image file (`.hdf`, `.hdz`, `.hda`, `.img`, `.lha`, `.zip`, `.vhd`, `.chd`, `.7z`).
 * Opens the Hardfile Settings dialog.
 
 ### Add Hard Drive...
@@ -69,6 +69,14 @@ Click a row to select it. The selected entry can then be edited or removed using
 * Click `Eject` to remove the current CD.
 * Click `...` to browse for a CD image file (`.cue`, `.iso`, `.ccd`, `.mds`, `.chd`, `.nrg`).
 
+## Filesystem Metadata Options
+
+### Create .uaem metadata files
+* When enabled, `.uaem` sidecar files are created alongside files in host directories to store Amiga file attributes, comments, and timestamps. Disable to prevent `.uaem` file creation.
+
+### Disable UAEFSDB
+* When enabled, `_UAEFSDB.___` binary metadata files are not created in host directories. This also disables filename translation for characters not supported by the host filesystem.
+
 ## Volume Settings Dialog
 
 Opened when adding or editing a directory (virtual filesystem) mount.
@@ -98,7 +106,7 @@ Opened when adding or editing a directory (virtual filesystem) mount.
 Opened when adding or editing a hardfile image mount.
 
 ### Path
-* Path to the hardfile image. Click `...` to browse.
+* Path to the hardfile image (`.hdf`, `.hdz`, `.hda`, `.img`, `.lha`, `.zip`, `.vhd`, `.chd`, `.7z`). Click `...` to browse.
 
 ### Geometry
 
@@ -142,8 +150,8 @@ Opened when adding or editing a hardfile image mount.
 ### Size (MB)
 * Size of the new hardfile in megabytes.
 
-### Dynamic HDF (Sparse)
-* Creates a sparse file that only uses host disk space as data is written.
+### Dynamic VHD
+* Creates a dynamic VHD container (`.vhd`) instead of a raw HDF file.
 
 ### RDB Mode
 * Creates the hardfile with a Rigid Disk Block, making it partitionable.
@@ -158,6 +166,9 @@ Opened when adding or editing a hardfile image mount.
 * A warning is shown if the selected drive is currently mounted by the host OS.
 * On macOS, Amiberry now warns if the selected raw device cannot be opened due to host permissions.
 
+### Rescan
+* Refreshes the list of detected physical drives after mounting or unmounting devices on the host.
+
 ### Read/Write
 * Allows writing to the physical drive.
 
@@ -169,6 +180,37 @@ Opened when adding or editing a hardfile image mount.
 
 ### Unit
 * The unit number on the selected controller.
+
+## CD Drive Settings Dialog
+
+Opened when adding or editing a CD-ROM drive mount.
+
+### Physical device
+* Selects a physical host CD/DVD drive from the dropdown, or `<none>` if using an image file.
+
+### Path
+* Path to a CD image file (`.cue`, `.iso`, `.ccd`, `.mds`, `.chd`, `.nrg`). Click `...` to browse.
+
+### Controller
+* Selects the controller interface (UAE, IDE, SCSI, etc.).
+
+### Unit
+* The unit number on the selected controller (0–7).
+
+## Tape Drive Settings Dialog
+
+Opened when adding or editing a tape drive mount.
+
+### Path
+* Path to the tape directory or image file.
+* Click `... Dir` to select a host directory.
+* Click `... File` to browse for an image file.
+
+### Controller
+* Selects the controller interface.
+
+### Unit
+* The unit number on the selected controller (0–7).
 
 ## macOS notes for physical drives
 

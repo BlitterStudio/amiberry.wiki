@@ -2,9 +2,15 @@
 
 ![PanelIO](images/panel_io.png)
 
-This panel configures the Amiga's I/O ports: the parallel port sampler, serial port, MIDI connections, and copy protection dongle emulation.
+This panel configures the Amiga's I/O ports: the parallel port printer and sampler, serial port, MIDI connections, and copy protection dongle emulation.
 
 ## Parallel Port
+
+### Printer
+* Configures Amiga parallel port printer output
+* **none**: Disables parallel printer emulation
+* **Print to file**: Prompts to choose a folder, then writes Amiga printer output to numbered `Print_###.dat` files in that folder
+* Note: The printer and sampler share the parallel port; selecting one clears the other
 
 ### Sampler
 * Selects an audio recording device connected to the parallel port for sampling. Set to "none" to disable. Only SDL audio devices are listed
@@ -34,6 +40,9 @@ This panel configures the Amiga's I/O ports: the parallel port sampler, serial p
 
 ### Serial status: Ring Indicator
 * Emulate the RI (Ring Indicator) serial line, used by modems. Only available when a serial port is selected
+
+### CR/LF conversion
+* Translate serial line endings between Amiga and host CR/LF conventions. Only available when a serial port is selected
 
 ## MIDI
 

@@ -68,12 +68,14 @@ These options are only available for UAE software RTG boards (not hardware board
 * Scales the display by whole number multiples only (2x, 3x, etc.) for sharp, pixel-perfect output.
 * When combined with **Full-window** mode (borderless desktop fullscreen), integer scaling works without requiring an exact monitor mode switch — the window fills the desktop and scales to the largest whole-number multiple that fits.
 
-### rtg_autoscale
-* Automatically adjusts RTG resolution when the selected mode exceeds rendering performance thresholds on the host device.
-* Works together with `slow_host_warning` — if autoscaling is enabled, Amiberry will silently drop to a lower RTG resolution instead of showing a warning dialog.
+### Integer scale limit
+* Allows RTG integer scaling to use fractional 1/x steps when an exact whole-number scale does not fit.
+* Options: `1/1`, `1/2`, `1/4`, `1/8`
+* Only available when "Integer scaling" is enabled.
 
 ### Zero Copy (Buffer sharing)
 * Shares display buffers directly between the emulation and the renderer for improved performance.
+* Only available for UAE software RTG boards.
 
 ### Native/RTG autoswitch
 * Automatically switches between the native Amiga chipset display and the RTG display as applications change modes.

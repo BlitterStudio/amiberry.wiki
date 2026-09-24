@@ -8,12 +8,12 @@ This panel configures the Kickstart ROM files used by the emulated Amiga, includ
 
 ### Main ROM File
 * The Kickstart ROM image loaded at startup. This is required for the Amiga to boot.
-* **Checkbox list** — available ROMs are shown as a scrollable list of checkboxes (one per detected ROM). Check the box next to the ROM you want to use, or click `...` to browse for a file manually.
-* Supported formats: `.rom`, `.bin`, `.a500`, `.a600`, `.a1200`, `.a3000`, `.a4000`, `.cdtv`, `.cd32`
+* Select from the dropdown of detected ROMs or click `...` to browse for a file manually.
+* Supported formats: `.rom`, `.bin`, `.a1000`, `.a500`, `.a600`, `.a1200`, `.a3000`, `.a4000`, `.cdtv`, `.cd32`
 
 ### Extended ROM File
 * An optional secondary ROM used by CD32 and CDTV machines (e.g., the CD32 extended ROM containing the CD filesystem).
-* **Checkbox list** — same checkbox-based selection as Main ROM, or click `...` to browse.
+* Select from the dropdown of detected ROMs or click `...` to browse for a file manually.
 
 ### MapROM emulation
 * Maps the Kickstart ROM into fast RAM at address `0x0F000000` for faster access.
@@ -40,7 +40,13 @@ This panel configures the Kickstart ROM files used by the emulated Amiga, includ
 
 ### Cartridge ROM File
 * ROM image for a cartridge device such as a freezer cartridge, Arcadia game, or CD32 cartridge.
-* Select from the dropdown or click `...` to browse.
+* Select from the dropdown of detected cartridge ROMs or click `...` to browse.
+
+### Custom Cartridge ROM
+* Allows selecting an arbitrary cartridge ROM file outside the detected ROM list. Automatically enabled when a custom cartridge file is loaded.
+* When enabled, provides:
+  * A file path input field with a `...` browse button to specify the cartridge ROM file.
+  * **Cartridge identifier** — Identifier suffix for custom cartridge dumps (e.g., `:DeMoNv1`, `:DeMoNv2`, `:SuperIV`, `:XPower`, or `:NPower`) so the core can recognize the cartridge type.
 
 ### Flash RAM or A2286/A2386SX BIOS CMOS RAM file
 * Path to the file used to store flash RAM or CMOS RAM state (for bridgeboard configurations).

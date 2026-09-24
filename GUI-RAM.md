@@ -30,7 +30,7 @@ Each memory type is configured with a slider. The current size is shown in a rea
 ### Slow
 * Slow RAM (also called Bogo RAM or Ranger RAM), located in the A500/A2000 trapdoor expansion slot.
 * Accessible by custom chips but slower than Chip RAM.
-* Sizes: None, 512KB, 1MB, 1.5MB, 1.75MB
+* Sizes: None, 512KB, 1MB, 1.5MB, 1.8MB
 
 ### Z3 Fast
 * Zorro III expansion memory. 32-bit bus, used with 68030+ CPUs.
@@ -51,6 +51,7 @@ Provides per-board configuration for individual RAM expansion slots.
 ### Board selector
 * Dropdown listing all available memory boards: Chip RAM, Slow RAM, Z2 Fast RAM #1–#N, Z3 Fast RAM #1–#N, Processor Slot Fast RAM, Motherboard Fast RAM, and 32-bit Chip RAM.
 * Boards with memory configured show their size in brackets.
+* Z3 Fast RAM boards, Processor Slot Fast RAM, Motherboard Fast RAM, and 32-bit Chip RAM are only available when 32-bit addressing mode is active.
 
 ### Size slider
 * Sets the size of the selected memory board. Available sizes depend on the board type.

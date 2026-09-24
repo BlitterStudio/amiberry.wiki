@@ -2,7 +2,7 @@
 
 ![PanelFilter](images/panel_filter.png)
 
-This panel controls display scaling, cropping, CRT shaders, and bezel overlays applied to the emulated screen output.
+This panel controls cropping, CRT shaders, and bezel overlays applied to the emulated screen output.
 
 ## Crop and Offset
 
@@ -11,13 +11,6 @@ This panel controls display scaling, cropping, CRT shaders, and bezel overlays a
 
 ### Manual Crop
 * Manually set the visible display area size. When enabled, two sliders appear to set the crop width (0–800) and height (0–600). Mutually exclusive with Auto Crop
-
-### Scaling method
-* Controls how the display is scaled to fit the window
-* **Auto**: Best fit, automatically chooses between nearest and linear based on target size
-* **Nearest**: Sharp pixel scaling with no interpolation
-* **Linear**: Smooth scaling using linear interpolation
-* **Integer**: Pixel-perfect integer scaling; may leave black borders
 
 ### H. Offset
 * Horizontal offset of the display within the window, from -80 to +80 pixels
@@ -36,11 +29,21 @@ This panel controls display scaling, cropping, CRT shaders, and bezel overlays a
 * **1084**: Commodore 1084 monitor shader
 * Additional `.glsl` and `.glslp` preset files from the Shaders directory are listed after the built-in options
 
+### Shader Parameters...
+* Opens a popup window to adjust parameters for the currently selected native shader (available when OpenGL is enabled)
+* If the shader declares adjustable parameters, sliders are provided to tune each value, along with:
+  * **Reset to Shader Defaults**: Restores all parameters to the default values declared by the shader
+  * **Save Parameters**: Saves the adjusted values as defaults for the native shader
+* **Parameter persistence**: Adjusted values are saved per-shader, per-display-type (native chipset vs RTG) and persist across sessions. Changing shaders or switching between native/RTG modes preserves each shader's last-used parameter set independently. Saved as `shader_parameter` entries in `amiberry.conf`.
+
 ## RTG Display Shader
 
 ### Shader for RTG/Picasso modes
 * Selects the CRT shader applied to RTG/Picasso96 graphics card display modes
 * Same shader options as the Native Display Shader above
+
+### Shader Parameters...
+* Opens the shader parameters popup for the currently selected RTG shader
 
 ## Bezel Overlay
 
@@ -55,9 +58,5 @@ This panel controls display scaling, cropping, CRT shaders, and bezel overlays a
 ### Rescan Shaders & Bezels
 * Rescans the Shaders and Bezels directories to pick up any newly added files
 
-### Shader Parameters...
-* Opens a popup window to adjust the parameters of the currently active shader. Only visible when the active shader exposes adjustable parameters. Each parameter has a slider and shows its current value. A "Reset to Defaults" button restores all parameters to their default values.
-* **Parameter persistence** — adjusted values are saved per-shader, per-display-type (native chipset vs RTG) and persist across sessions. Changing shaders or switching between native/RTG modes preserves each shader's last-used parameter set independently. Saved as `shader_parameter` entries in `amiberry.conf`.
-
-### Save Settings
-* Saves the current filter and shader settings to the Amiberry configuration file
+### Save Defaults
+* Saves the current shader selections and bezel settings as application defaults

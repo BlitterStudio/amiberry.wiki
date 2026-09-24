@@ -38,7 +38,7 @@ Selects the chipset generation to emulate:
   * **UAE High level emulation** — Software-level keyboard emulation (default)
   * **A500 / A500+ (6500-1 MCU)** — Hardware MCU emulation for A500/A500+
   * **A600 (6570-036 MCU)** — Hardware MCU emulation for A600
-  * **A1000 (6500-1 MCU)** — Hardware MCU emulation for A1000
+  * **A1000 (6500-1 MCU. ROM not yet dumped)** — Hardware MCU emulation for A1000
   * **A1000 (6570-036 MCU)** — Alternative A1000 MCU emulation
   * **A1200 (68HC05C MCU)** — Hardware MCU emulation for A1200
   * **A2000 (Cherry, 8039 MCU)** — Hardware MCU emulation for A2000 Cherry keyboard

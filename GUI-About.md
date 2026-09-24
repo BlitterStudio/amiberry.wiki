@@ -10,6 +10,7 @@ Displays version information, credits, and provides access to the built-in updat
 * Shows the current Amiberry version string
 * Displays the copyright notice
 * Shows the SDL version in use and the active SDL video driver
+* Displays the graphics backend (OpenGL, OpenGL ES, Vulkan, or SDL software renderer) and GPU hardware details when available
 
 ## Updates
 

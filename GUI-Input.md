@@ -60,6 +60,11 @@ This panel configures input devices for the Amiga's joystick ports, the emulated
 * On X11/XWayland, virtual aggregator devices (such as "Virtual core pointer" and XTEST slaves) are filtered out automatically. If no real mice remain after filtering, the setting falls back to the single System mouse entry
 * Toggling the checkbox re-enumerates mouse devices immediately; port assignments are preserved by index where possible (ports whose bound device no longer exists are reset to `<none>`)
 
+### Map left face button (Xbox X / PS Square) as extra Joy Up
+* Binds the left face button (Xbox X / PlayStation Square) as a duplicate of Joystick Up on Joystick and Default port modes, providing a dedicated jump button on modern gamepads
+* In Default mode, this overrides the rarely-used 3rd fire button
+* Does not apply to CD32 or Gamepad modes
+
 ## Emulated parallel port joystick adapter
 
 Configures devices for the Amiga's parallel port joystick adapter, which provides two additional joystick ports (Port 3 and Port 4).
@@ -124,12 +129,6 @@ Configures devices for the Amiga's parallel port joystick adapter, which provide
 * **Disabled**: Tablet mode off
 * **MouseHack**: Absolute mouse positioning using the MouseHack method
 * **Real Tablet**: Full pressure-sensitive pen and tablet input via SDL3
-
-## On-screen keyboard (OSK) settings
-
-### OSK Numpad
-* Enables a numeric keypad section on the on-screen keyboard. Useful for Amiga applications that require numpad input (e.g., financial software, calculators). Saved as `osk_numpad` in the configuration file.
-* **Values**: `yes`, `no`
 
 ## Controller hotplug
 

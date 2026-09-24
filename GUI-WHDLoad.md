@@ -2,13 +2,14 @@
 
 ![WHDLoad](images/panel_whdload.png)
 
-The WHDLoad panel provides automatic configuration for WHDLoad game archives. Select an LHA file and Amiberry reads the slave metadata to configure the emulated Amiga automatically for that game.
+The WHDLoad panel provides automatic configuration for WHDLoad game archives. Select an LHA file and Amiberry matches it against the WHDLoad JSON booter database (`whdload_db.json`) and reads slave metadata to configure the emulated Amiga automatically for that game.
 
 ## WHDLoad auto-config
 
 ### Select file
 * Opens a file browser to choose a WHDLoad archive (`.lha` or `.lzh`; `.lha` remains the recommended RetroPlay format)
-* After selection, Amiberry reads the archive's slave file and populates the fields below automatically
+* After selection, Amiberry matches the archive against the WHDLoad JSON booter database and reads the slave file to populate the fields and configure the emulator automatically
+* Display settings from the database are applied if **JSON display overrides** is enabled in [Global Settings](GUI-Global-Settings) (previously named XML display overrides)
 
 ### Eject
 * Clears the currently loaded WHDLoad archive and resets all auto-configured fields
@@ -64,7 +65,3 @@ Settings that apply to all WHDLoad games.
 
 ### Quit on Exit
 * Returns to the emulator GUI when the game exits via WHDLoad's quit mechanism
-
-## Shader parameters in WHDLoad panel
-
-When a WHDLoad archive is loaded and the active shader exposes adjustable parameters, a **Shader Parameters** button appears in this panel. This gives you direct access to tweak CRT shader settings (curvature, scanline intensity, etc.) without leaving the WHDLoad workflow — useful for per-game visual tuning before launching.

@@ -1,5 +1,7 @@
 # Global Settings Panel
 
+![GlobalSettings](images/panel_global_settings.png)
+
 The Global Settings panel edits Amiberry-wide defaults that are stored in `amiberry.conf`, plus a small number of INI-backed UI/input settings stored in `amiberry.ini`.
 
 These settings are loaded during startup before a normal `.uae` configuration is applied. A game or machine configuration can still override many of them.
@@ -12,17 +14,17 @@ The panel is organized into collapsible groups.
 
 ### Startup and GUI
 * Quickstart on startup
-* Config description reading
-* GUI joystick navigation
-* Shutdown button visibility
-* Default Quickstart compatibility level
+* Read config metadata
+* GUI joystick control
+* Disable shutdown button
+* Quickstart compatibility
 
 ### Input defaults and hotkeys
 * Right Ctrl as Right Amiga
 * Mouse speed
 * Keyboard-as-joystick keypress handling
 * Joystick deadzone
-* Default GUI, quit, Action Replay, and fullscreen hotkeys
+* Default GUI, quit, Action Replay, and Full-window hotkeys
 * RetroArch quit, menu, and reset button mappings
 * Default controller and mouse assignments
 
@@ -35,13 +37,14 @@ The panel is organized into collapsible groups.
 * Correct aspect ratio
 * Auto crop
 * Default width and height
-* Fullscreen mode
+* Screen mode
+* GUI scale
 
 ### Sound defaults
 * Stereo separation
 * Sound frequency
 * Sound buffer size
-* Sound device index
+* Audio device
 
 ### WHDLoad defaults
 * Button wait
@@ -50,7 +53,7 @@ The panel is organized into collapsible groups.
 * Write cache
 * Quit on exit
 * JST preference
-* Allow display settings from XML
+* JSON display overrides
 
 ### Touch and on-screen controls
 * On-screen joystick

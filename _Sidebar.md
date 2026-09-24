@@ -47,7 +47,7 @@
   - [Input](https://github.com/BlitterStudio/amiberry/wiki/GUI-Input)
   - [I/O Ports](https://github.com/BlitterStudio/amiberry/wiki/GUI-IOPorts)
   - [Custom Controls](https://github.com/BlitterStudio/amiberry/wiki/GUI-Custom)
-  - [Virtual Keyboard](https://github.com/BlitterStudio/amiberry/wiki/GUI-Vkbd)
+  - [On-Screen](https://github.com/BlitterStudio/amiberry/wiki/GUI-OnScreen)
 - **System & Runtime**
   - [Miscellaneous](https://github.com/BlitterStudio/amiberry/wiki/GUI-Misc)
   - [Global Settings](https://github.com/BlitterStudio/amiberry/wiki/GUI-Global-Settings)

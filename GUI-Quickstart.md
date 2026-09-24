@@ -6,9 +6,11 @@ The Quickstart panel provides a fast way to start emulating an Amiga by selectin
 
 ## Emulated Hardware
 
+When an RP9 package is loaded, hardware settings are locked to the package configuration and disabled here until the package is ejected.
+
 ### Model
 * Selects the Amiga model to emulate
-* Available models: A500, A500+, A600, A1000, A1200, A3000, A4000, A4000T, CD32, CDTV, American Laser Games / Picmatic, Arcadia Multi Select, Macrosystem
+* Available models: Amiga 500, Amiga 500+, Amiga 600, Amiga 1000, Amiga 1200, Amiga 3000, Amiga 4000, Amiga 4000T, CD32, CDTV, American Laser Games / Picmatic, Arcadia Multi Select system, Macrosystem
 * Changing the model automatically applies appropriate CPU, chipset, memory, and drive defaults
 
 ### Configuration
@@ -39,7 +41,7 @@ The Quickstart panel provides a fast way to start emulating an Amiga by selectin
 For CD-based models (CD32, CDTV), the second drive slot is replaced by a CD drive:
 
 ### CD Drive
-* **Select file** — opens a file browser to choose a CD image (`.cue`, `.bin`, `.iso`, `.ccd`, `.mds`, `.chd`)
+* **Select file** — opens a file browser to choose a CD image (`.cue`, `.bin`, `.iso`, `.ccd`, `.mds`, `.chd`, `.nrg`)
 * **Eject** — removes the CD image
 * File path combo — shows recently used CD images and any physical CD drives detected on the host
 
@@ -57,11 +59,22 @@ Configures a WHDLoad game to launch automatically without manual hard drive setu
 ### WHDLoad file combo
 * Shows recently used WHDLoad archives; select one to load it directly
 
+## RP9 package
+
+Loads a Cloanto RetroPlatform (`.rp9`) package archive containing disk images, configurations, and metadata.
+
+### Select file
+* Opens a file browser to select an RP9 package file (`.rp9`)
+* Loading an RP9 package configures emulation automatically and locks the Quickstart hardware controls to the package settings
+
+### Eject
+* Unloads the active RP9 package and resets Quickstart hardware settings to defaults
+
 ## Mode
 
 ### Start in Quickstart mode
 * When enabled, Amiberry opens the Quickstart panel automatically on startup instead of the last-used panel
 
 ## Set Configuration
-* Applies the selected model and configuration to the current emulation settings
+* Applies the selected model and configuration to the current emulation settings (or resets to defaults if an RP9 package is loaded)
 * Use this after changing the model or configuration to ensure all hardware defaults are applied before starting

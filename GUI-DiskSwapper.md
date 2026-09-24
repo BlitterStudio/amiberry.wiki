@@ -10,7 +10,8 @@ The panel shows a table with three columns: slot number, disk image filename, an
 
 ### Slot controls (... button)
 * Opens a file browser to select a disk image for that slot
-* Supported formats: `.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.7z`
+* Supported formats: `.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.7z`, `.lha`, `.lzh`, `.lzx`, `.fdi`, `.scp`, `.wrp`, `.dsq`, `.gz`, `.xz`, `.hdf`, `.img`
+* Selecting an archive containing multiple disk images automatically populates consecutive slots in the list.
 
 ### Clear slot (X button)
 * Removes the disk image assigned to that slot

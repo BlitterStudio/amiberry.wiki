@@ -34,7 +34,8 @@ Four drive slots are shown (DF0 through DF3). Each slot has the following contro
 
 ### ... (Browse button)
 * Opens a file dialog to select a disk image to insert. On macOS, Windows, and Linux desktops this uses the native OS file picker; on systems without a desktop environment (e.g. Raspberry Pi console) it uses the built-in file browser.
-* Supported formats: `.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.7z`, `.lha`, `.lzh`, `.lzx`, `.fdi`, `.scp`, `.gz`, `.xz`, `.hdf`, `.img`
+* Supported formats: `.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.7z`, `.lha`, `.lzh`, `.lzx`, `.fdi`, `.scp`, `.wrp`, `.dsq`, `.gz`, `.xz`, `.hdf`, `.img`
+* Selecting an archive containing multiple disk images inserts the first image into the selected drive and automatically populates the Disk Swapper list with the remaining images.
 
 ### File path dropdown
 * Shows the currently inserted disk image path. The dropdown lists recently used disk images (MRU list) for quick re-insertion.
@@ -64,7 +65,7 @@ Selecting a file inserts it into the affected drive and resumes emulation. Cance
 ### Create 3.5'' HD disk
 * Opens a save dialog to create a new blank 1.76MB high-density ADF disk image file.
 
-### Save config for disk
+### Save config
 * Saves the current configuration to a `.uae` file named after the disk image currently in DF0:.
 * Only available when a disk is inserted in DF0:.
 
