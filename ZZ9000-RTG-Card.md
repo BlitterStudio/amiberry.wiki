@@ -1,6 +1,6 @@
 # ZZ9000 RTG Card
 
-Amiberry emulates the RTG (Retargetable Graphics) portion of the MNT ZZ9000 expansion card. The emulation presents real ZZ9000 manufacturer and product IDs along with the firmware 2.7 register ABI, so the standard `ZZ9000.card` Picasso96 driver can be used unchanged.
+Amiberry emulates the RTG (Retargetable Graphics) portion of the MNT ZZ9000 expansion card. The emulation presents real ZZ9000 manufacturer and product IDs along with the firmware 2.8 register ABI, so the standard `ZZ9000.card` Picasso96 driver can be used unchanged.
 
 ## Models
 
@@ -16,7 +16,7 @@ Two variants are available on the **Expansions** panel under the "RTG Graphics C
 * Everything in the Zorro II model plus:
   * 256-byte-aligned off-screen surface allocator
   * `WriteYUVRect` support
-  * Picasso96 video-window / PIP (Picture-in-Picture) features with packed YUV source formats, scaling, clipping, activation, and color-key rules matching firmware 2.7
+  * Picasso96 video-window / PIP (Picture-in-Picture) features with packed YUV source formats, scaling, clipping, activation, and color-key rules matching firmware 2.8
 * Amiberry composites the PIP into the emulated RTG output without modifying the guest framebuffer, making the feature usable for software testing without a physical card
 * The driver's `ZZ9000-NO-OFFSCREEN` and `ZZ9000-NO-PIP` environment switches (and their corresponding tool types) continue to work
 * Configuration equivalent: `gfxcard_type=ZZ9000_Z3`, `gfxcard_size=128`
@@ -43,4 +43,4 @@ This is RTG emulation only — not whole-card emulation. The following ZZ9000 fu
 
 ## Compatibility
 
-The emulation targets firmware 2.7 register ABI compatibility. Standard ZZ9000 Picasso96 drivers should work without modification. If you encounter issues with specific applications, verify the driver version matches the expected firmware level.
+The emulation targets firmware 2.8 register ABI compatibility. Standard ZZ9000 Picasso96 drivers should work without modification. If you encounter issues with specific applications, verify the driver version matches the expected firmware level.
