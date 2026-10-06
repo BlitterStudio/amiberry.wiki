@@ -104,9 +104,12 @@ Official portable ZIP releases include the `amiberry.portable` marker, so settin
 
 ### Android 🤖
 
-Amiberry supports Android on AArch64 and x86_64, with full ARM64 JIT support.
+Amiberry supports Android 10+ on AArch64 and x86_64, with full ARM64 JIT support, a touch-friendly launcher, on-screen controls and gamepad support.
 
-See [[Compile from Source|Compile-from-source]] for build instructions.
+> [!NOTE]
+> The Android version is currently in **Closed Testing** on Google Play, available only to [Ko-fi](https://ko-fi.com/midwan) members. Open Testing is planned after the next release, followed later by a public paid release on Google Play.
+
+See [Android](Android) for details, and [Compile from Source](Compile-from-source#android) for build instructions.
 
 ## 📚 Documentation
 

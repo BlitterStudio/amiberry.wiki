@@ -15,6 +15,7 @@ This page collects common checks and links for diagnosing issues. If you do not 
 
 ### Android CPU performance (handhelds / big.LITTLE)
 
+- For Android-specific setup problems, crash diagnostics and support info, see [Android → Troubleshooting](Android#troubleshooting).
 - On big.LITTLE Android devices, emulation can run at full speed for a few seconds and then degrade (host CPU usage climbs, the frame rate drops and audio breaks up) once the system's launch CPU boost expires and the governor lowers the clock or moves the work onto an efficiency ("little") core.
 - Amiberry counters this automatically. On Android 12+ it uses an [ADPF](https://developer.android.com/games/optimize/adpf) performance-hint session; otherwise it pins the emulation thread to the performance ("big") cores and raises its CPU-frequency floor (uclamp). This is controlled by `use_adpf` in `amiberry.conf` (see [Configuration options](Amiberry.conf-options#use_adpf)).
 - Some handhelds run older kernels (for example, the Snapdragon 865 ships a 4.19 kernel) that support neither ADPF nor the uclamp frequency floor. On those devices no app can raise the CPU frequency from userspace — affinity pinning still applies, but it cannot lift the clock. If you still get stutter there, set the device's own power profile to **High performance** (or the equivalent), which is the only reliable fix.

@@ -69,6 +69,12 @@ brew install --cask amiberry
 
 Official portable ZIP releases include the `amiberry.portable` marker, so settings and managed content stay inside the extracted folder.
 
+### Android 🤖
+
+Amiberry for Android is currently in **Closed Testing** on Google Play and is available only to [Ko-fi](https://ko-fi.com/midwan) members. Open Testing is planned after the next release, followed later by a public paid release.
+
+The Android version has its own touch-friendly launcher. See [Android](Android) for availability, setup, touch controls and differences from the desktop builds. The steps below apply to the desktop builds.
+
 ## First Run & Setup
 
 1.  **Launch**: Open Amiberry from your menu or Applications folder.

@@ -1,6 +1,7 @@
 ### Getting Started
 - [Home](https://github.com/BlitterStudio/amiberry/wiki/Home)
 - [Quick Start](https://github.com/BlitterStudio/amiberry/wiki/Quick-start-guide)
+- [Android](https://github.com/BlitterStudio/amiberry/wiki/Android)
 - [Troubleshooting](https://github.com/BlitterStudio/amiberry/wiki/Troubleshooting)
 - [Frequently Asked Questions](https://github.com/BlitterStudio/amiberry/wiki/FAQ)
 - [Paths and Files](https://github.com/BlitterStudio/amiberry/wiki/Paths-and-Files)

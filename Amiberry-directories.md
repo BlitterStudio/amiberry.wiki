@@ -194,3 +194,14 @@ The bootstrap settings files (`amiberry.conf` and `amiberry.ini`) are stored sep
 If Amiberry imports bootstrap settings or visual assets from an older layout, it keeps the old files in place for safety first. A later launch can then offer to move those leftover legacy files and folders to Trash after the new layout has already been used successfully.
 
 This keeps Amiberry aligned with the host platform while still allowing an explicit executable-relative portable mode, environment overrides, and a single-root Paths-panel override when needed.
+
+## Android
+
+On Android, environment-variable overrides and portable mode are not available.
+
+- **HOME** and the managed content folders are in the app storage folder, `/storage/emulated/0/Android/data/com.blitterstudio.amiberry/files/`. The folders are named `ROMs`, `Floppies`, `HardDrives`, `CDROMs`, `LHA`, `RP9`, `SaveStates`, `Screenshots`, `Visuals/...` and so on.
+- **CONFIG** is the `Configurations` folder inside that app storage folder.
+- **DATA**: the launcher unpacks the bundled data files on first start and after each update.
+- **`amiberry.conf`** is kept in the app-private settings directory returned by `SDL_GetPrefPath("BlitterStudio", "Amiberry")`. This directory isn't visible to file managers.
+
+See [Android](Android#storage-and-file-access) for the full folder table, file access permissions and importing files.

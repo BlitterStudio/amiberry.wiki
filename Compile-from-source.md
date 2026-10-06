@@ -128,6 +128,56 @@ The `windows-release` preset chainloads `cmake/Toolchain-x86_64-w64-mingw32.cmak
 
 **6.** CLion should now be able to configure and build the project using its built-in CMake integration.
 
+### Android
+
+The Android app lives in the `android/` directory and is built with Gradle. Gradle builds the top-level CMake project through the Android NDK. CMake `FetchContent` downloads the native dependencies (SDL3, SDL3_image, FLAC, libpng, zstd, curl with mbedTLS, PortMidi, libserialport, ENet and others) and builds them from source at pinned versions, so you don't need any host development packages.
+
+> [!NOTE]
+> The Android version is in Closed Testing on Google Play. See [Android](Android) for availability. The automated development builds don't include Android packages.
+
+#### Prerequisites
+
+- JDK 17 or newer
+- Android SDK Platform 36
+- Android NDK `29.0.14206865`
+- CMake `3.22.1` from the Android SDK manager
+
+Android Studio can install the SDK components for you. Open the `android/` directory as the project. On the command line, the Gradle wrapper (`android/gradlew`) downloads Gradle itself.
+
+#### Building a debug APK
+
+```bash
+cd android
+./gradlew assembleDebug      # gradlew.bat assembleDebug on Windows
+```
+
+The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Install it with `./gradlew installDebug` or `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
+Debug builds use the application ID `com.blitterstudio.amiberry.debug`, so they install next to the Google Play version without replacing it.
+
+#### Release builds
+
+```bash
+cd android
+./gradlew assembleRelease    # APK
+./gradlew bundleRelease      # Android App Bundle (AAB) for Google Play
+```
+
+- **Signing:** release signing reads `android/keystore.properties`, which is git-ignored and has the keys `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Without that file the release output is unsigned.
+- **Crashlytics:** Firebase Crashlytics is only enabled when `android/app/google-services.json` exists. Contributors can build without it.
+- **Version numbers:** `versionName` comes from the `VERSION` in the top-level `CMakeLists.txt`. `versionCode` is generated automatically; set it explicitly with `-PANDROID_VERSION_CODE=<number>` if needed.
+
+#### Build notes
+
+- Only the `arm64-v8a` and `x86_64` ABIs are built. The minimum supported version is Android 10 (API 29).
+- On Android, CMake turns off these options:
+  - `USE_VIDEOGRAB` and `USE_FFMPEG`
+  - `USE_UAENET_PCAP` and `USE_UAENET_TAP`
+  - `USE_DBUS`, `USE_IPC_SOCKET` and `USE_GPIOD`
+  - `USE_LIBMPEG2` and `USE_MPG123`
+  - `USE_PPC` and `USE_QEMU_PPC`
+- **Windows hosts:** to stay under the Windows path-length limit, the FetchContent cache lives in a short path at the root of the same drive, such as `D:/.amiberry-fc/<hash>/<abi>-<buildtype>`. You can delete this folder at any time; the next configure fills it again. Other hosts keep the cache inside the source tree (`.fc/`).
+
 ### Clone with submodules
 
 Amiberry uses git submodules for some dependencies (e.g. native file dialogs). Clone with `--recursive` to get everything:
