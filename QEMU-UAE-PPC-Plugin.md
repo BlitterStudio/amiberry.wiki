@@ -2,6 +2,8 @@
 
 Amiberry can use an external `qemu-uae` plugin for PowerPC accelerator emulation. The plugin provides the QEMU-based PPC CPU implementation, while Amiberry keeps the emulator configuration, board selection, plugin loading, and packaging logic.
 
+The plugin source code and prebuilt binaries live in the [amiberry-qemu-uae](https://github.com/BlitterStudio/amiberry-qemu-uae) repository. Prebuilt plugins for Linux (x86_64, aarch64), macOS (universal), and Windows (x64, arm64) are published on its [Releases page](https://github.com/BlitterStudio/amiberry-qemu-uae/releases).
+
 ## Supported platforms
 
 Dynamic QEMU-UAE PPC plugin loading is for desktop builds:
@@ -15,7 +17,7 @@ Android and iOS currently build with QEMU-UAE PPC plugin support disabled.
 ## Requirements
 
 - Amiberry built with `USE_PPC=ON` and `USE_QEMU_PPC=ON`
-- A compatible `qemu-uae` plugin in the configured plugins directory
+- A compatible `qemu-uae` plugin in the configured plugins directory (download from [amiberry-qemu-uae releases](https://github.com/BlitterStudio/amiberry-qemu-uae/releases) or build it from [source](https://github.com/BlitterStudio/amiberry-qemu-uae))
 - CyberStorm PPC or Blizzard PPC ROMs
 - A PPC-capable AmigaOS setup
 
@@ -33,7 +35,7 @@ See [Amiberry Directories](Amiberry-directories) for the full plugin directory l
 
 ## Building Amiberry with plugin support
 
-Source builds do not download or build QEMU automatically. Build or obtain the plugin separately, then place it in the plugins directory or pass it to CMake so it is bundled into the install/package layout:
+Source builds do not download or build QEMU automatically. Download a prebuilt plugin from the [amiberry-qemu-uae releases](https://github.com/BlitterStudio/amiberry-qemu-uae/releases) or build it from the [amiberry-qemu-uae](https://github.com/BlitterStudio/amiberry-qemu-uae) repository, then place it in the plugins directory or pass it to CMake so it is bundled into the install/package layout:
 
 ```bash
 cmake -B build -DUSE_PPC=ON -DUSE_QEMU_PPC=ON
