@@ -87,6 +87,7 @@ These options are only available for UAE software RTG boards (not hardware board
 ### Hardware sprite emulation
 * Uses the RTG card's hardware sprite engine to render the mouse pointer.
 * Only available for UAE software RTG boards.
+* Enabled by default, as in WinUAE. RTG software without its own software pointer (for example PrismRTG) needs it to show a mouse pointer.
 
 ### Hardware vertical blank interrupt
 * Emulates a hardware VBlank interrupt for RTG display timing.
