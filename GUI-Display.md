@@ -34,6 +34,8 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 
 **Note on Standard VSync pacing**: When the host monitor refresh rate matches the Amiga target (`vblank_hz`) within ~1 Hz — for example a 50 Hz monitor + PAL game, or a 60 Hz monitor + NTSC game — Amiberry paces the emulator directly off the GPU's vblank (hardware pacing) for smooth scrolling. When the rates don't match (e.g. 60 Hz monitor + 50 Hz PAL game), Amiberry falls back to software timing so audio and emulation stay in sync. The decision is automatic, re-checked when display modes or windows change, and Adaptive/VRR always uses software timing.
 
+**Warp mode and VSync**: While warp mode is on, the OpenGL renderer turns VSync off for both native and RTG output, so warp is not limited by the display refresh rate. The selected VSync mode returns when warp ends. Under KMSDRM with SDL 3.4 or later the swap interval stays at 1, so warp there still presents at most one frame per display refresh.
+
 **KMSDRM / DRM-KMS mode**: On Linux with direct display server access (no X11/Wayland), Amiberry can use KMSDRM to drive the display directly. This mode supports hardware VSync pacing at native refresh rates and is useful for embedded/headless setups. Improved stability and mode-switching reliability were added in recent builds.
 
 ### RTG
