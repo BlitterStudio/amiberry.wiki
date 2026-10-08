@@ -26,9 +26,6 @@ The left column is a scrollable list of checkboxes.
 ### One second reboot pause
 * Adds a one-second delay when the emulated Amiga resets, mimicking real hardware behaviour
 
-### Faster RTG
-* Speeds up RTG (graphics card) rendering by disabling custom chipset emulation while in RTG mode
-
 ### Clipboard sharing
 * Shares the clipboard between the emulated Amiga and the host operating system
 
