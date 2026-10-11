@@ -18,6 +18,11 @@ Configures touch and overlay controls: an on-screen joystick for touchscreen con
 ### Include numeric keypad
 * Adds the Amiga numeric keypad to the overlay; key sizes scale down to accommodate the full layout
 
+### Keyboard button on On-screen Joystick
+* Shows the green **KB** touch button next to the on-screen joystick's fire buttons; tapping it opens or closes the keyboard
+* Only visible while the on-screen joystick is shown
+* Untick it to hide the button and keep the keyboard reachable through the toggle button below, e.g. on a TV with only a gamepad
+
 ### Transparency
 * Sets the opacity of the on-screen keyboard overlay from 0% to 100%
 
