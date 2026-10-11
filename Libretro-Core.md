@@ -8,7 +8,7 @@ The core advertises these loadable extensions to the frontend:
 
 `adf`, `adz`, `dms`, `fdi`, `raw`, `ipf`, `hdf`, `hdz`, `lha`, `lzh`, `zip`, `7z`, `uae`, `rp9`, `m3u`, `m3u8`, `iso`, `cue`, `ccd`, `nrg`, `mds`, `chd`
 
-Recent builds support direct 7z disk loading through the libretro path as well as the standalone file browsers.
+**Zip and 7z archives** holding floppy images appear in the frontend's Disc Control menu as one entry per image, sorted by name, so multi-disk games can be swapped without an `m3u` playlist. The first image is inserted at start. If you browse into the archive and pick a file, the core inserts that file and still lists the other images in the archive. An archive without floppy images is passed to the emulator unchanged.
 
 **RP9 packages (`.rp9`)** can be loaded directly — the core parses the embedded manifest and applies hardware configuration automatically, just like the standalone GUI build. Use your frontend's content browser to select an `.rp9` file.
 
