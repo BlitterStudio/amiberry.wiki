@@ -30,7 +30,8 @@ On desktop builds, the `Use relative paths` toggle below `Portable mode` control
 * It applies to configuration files (floppies, hard drives, CD images, ROMs, and similar media) whether or not portable mode is on
 * In portable mode, `amiberry.conf` path entries are also saved relative to the executable directory, so the whole folder can move to another drive letter or mount point
 * Portable mode enables it by default; other installs start with it disabled
-* `./` paths are always resolved against the base when loading, regardless of this toggle. A `./` path that exists only in the current working directory (for example one typed on the command line) still resolves there
+* `./` paths in configuration files are always resolved against the base when loading, regardless of this toggle. If such a path exists only in the current working directory, it resolves there instead
+* `./` paths typed on the command line (for example `-0 ./game.adf` or `--cdimage ./disc.iso`) stay relative to the current working directory
 
 ## Base Content Folder
 
