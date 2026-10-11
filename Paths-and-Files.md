@@ -42,6 +42,7 @@ Official Windows portable ZIP releases include an `amiberry.portable` marker nex
 - Portable `.uae` configs live in `<portable-root>\\conf`
 - Managed writable directories such as `Controllers`, `Whdboot`, `Roms`, `Floppies`, and `Savestates` stay next to `Amiberry.exe`
 - Portable mode is resolved from the executable directory, not the current working directory
+- Relative paths are enabled by default, so media inside the portable folder is saved as `./Floppies/game.adf` and the folder keeps working after it moves to another drive letter or mount point (see [Relative paths](GUI-Paths#relative-paths))
 
 ## Base content folder
 

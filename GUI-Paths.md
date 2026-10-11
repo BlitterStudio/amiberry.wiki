@@ -20,6 +20,18 @@ On Windows and Linux desktop builds, the top of this panel includes a `Portable 
 * Official Windows portable ZIP releases already include this marker by default
 * macOS shows the control disabled, and Android does not expose it
 
+## Relative paths
+
+On desktop builds, the `Use relative paths` toggle below `Portable mode` controls how file and folder paths are saved.
+
+* When enabled, paths inside the relative path base are saved as `./` paths, for example `floppy0=./Floppies/game.adf`, using forward slashes on every platform
+* Paths outside the base stay absolute
+* The base is the executable directory in portable mode, and the content home directory (the base content folder, or the default Amiberry folder) otherwise
+* It applies to configuration files (floppies, hard drives, CD images, ROMs, and similar media) whether or not portable mode is on
+* In portable mode, `amiberry.conf` path entries are also saved relative to the executable directory, so the whole folder can move to another drive letter or mount point
+* Portable mode enables it by default; other installs start with it disabled
+* `./` paths are always resolved against the base when loading, regardless of this toggle. A `./` path that exists only in the current working directory (for example one typed on the command line) still resolves there
+
 ## Base Content Folder
 
 ### Base content folder

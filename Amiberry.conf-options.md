@@ -274,6 +274,10 @@ These paths are auto-managed and set by the **Paths** panel and **Rescan Paths**
 ### `base_content_path`
 Optional bulk root for Amiberry's managed content/config directories. When this is set, Amiberry derives the standard folders from that root first, including the separate `Visuals` / `visuals` subtree for Themes, Shaders, and Bezels, then any explicit path entries listed below can override individual locations. Amiberry writes only the explicit per-path overrides that differ from the derived locations, so changing `base_content_path` remains authoritative.
 
+### `relative_paths`
+Save paths inside the relative path base as `./` paths (`yes`/`no`). The base is the executable directory in portable mode and the content home directory otherwise. Affects paths written to configuration files, and in portable mode the path entries in this file too. Defaults to `yes` in portable mode and `no` otherwise. `./` paths are resolved against the base when loading regardless of this setting.
+* **Example**: `relative_paths=yes`
+
 ## Auto-managed lists
 
 These entries are maintained by Amiberry and normally should not be edited:

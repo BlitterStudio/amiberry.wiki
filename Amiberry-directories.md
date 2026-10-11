@@ -27,6 +27,8 @@ If you prefer the older portable behavior, create an empty file named `amiberry.
 Official Windows portable ZIP releases already include this marker, so no manual setup is required after extracting them.
 The executable directory must also be writable if you want to toggle portable mode from the GUI or keep portable settings and content there.
 
+Portable mode also enables relative paths by default: configuration and `amiberry.conf` paths inside the portable folder are saved as `./...` paths, so the folder can move to another drive letter or mount point. Relative paths can be used outside portable mode too; see [Relative paths](GUI-Paths#relative-paths).
+
 Portable mode is currently supported on Windows and Linux-style desktop builds. macOS and Android ignore the marker and continue using their normal per-user locations.
 
 ## `amiberry.conf`
