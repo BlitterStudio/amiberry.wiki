@@ -51,4 +51,4 @@ If you want per‑title overrides:
 ## 6) Advanced options
 
 - Use **Custom Fields** in the [WHDLoad Panel](GUI-WHDLoad) to tweak per‑title options.
-- Suggest updates to the database via [amiberry-game-db](https://github.com/BlitterStudio/amiberry-game-db) (see [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md)). For the legacy XML format, see [WHDLoad DB Structure](Structure-of-the-whdload_db.xml-file).
+- Suggest updates to the database via [amiberry-game-db](https://github.com/BlitterStudio/amiberry-game-db) (see [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md)). For database structure details, see [WHDLoad DB Structure](Structure-of-the-whdload_db.json-file) (or the [legacy XML format](Structure-of-the-whdload_db.xml-file)).

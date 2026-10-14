@@ -16,7 +16,8 @@
 - [WHDLoad Auto-booting](https://github.com/BlitterStudio/amiberry/wiki/WHDLoad-Auto-booting)
 - [WHDLoad Workflow](https://github.com/BlitterStudio/amiberry/wiki/WHDLoad-Workflow)
 - [WHDLoad Booter FAQ](https://github.com/BlitterStudio/amiberry/wiki/WHDLoad-Booter-FAQ)
-- [WHDLoad DB Structure](https://github.com/BlitterStudio/amiberry/wiki/Structure-of-the-whdload_db.xml-file)
+- [WHDLoad DB Structure](https://github.com/BlitterStudio/amiberry/wiki/Structure-of-the-whdload_db.json-file)
+- [WHDLoad DB Structure (legacy XML)](https://github.com/BlitterStudio/amiberry/wiki/Structure-of-the-whdload_db.xml-file)
 
 ### Amiberry GUI
 - **Start & Settings**
