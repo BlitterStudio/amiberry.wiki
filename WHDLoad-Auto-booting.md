@@ -14,7 +14,7 @@ The **WHDLoad Booter** allows you to launch WHDLoad-installed games directly fro
 1.  Open the **Quickstart** panel.
 2.  Locate the **WHDLoad auto-config** section.
 3.  Click the button to select your `.lha` game file.
-4.  Amiberry will auto-detect the game settings from its XML database.
+4.  Amiberry will auto-detect the game settings from its game database (`whdload_db.json`).
 5.  Click **Start**.
 
 ### Method 2: Command Line
@@ -31,8 +31,9 @@ amiberry "/path/to/game.lha"
 
 ## Game Compatibility & Settings
 
-Amiberry uses an XML database (`whdload_db.xml`) to look up the best settings for each game (Chipset, CPU, Memory).
-*   **Update XML**: You can update this database from the **Paths** panel -> **Update WHDBooter files**.
+Amiberry uses a JSON database (`whdload_db.json`) to look up the best settings for each game (Chipset, CPU, Memory).
+*   **Update Database**: You can update this database from the **Paths** panel -> **Update WHDBooter files** (or run with `--download-whdboot`).
+*   **Contribute Settings**: Settings are maintained at [amiberry-game-db](https://github.com/BlitterStudio/amiberry-game-db). You can submit game settings using the [issue template](https://github.com/BlitterStudio/amiberry-game-db/issues/new?template=game-settings.yml) or read [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md).
 
 ### Customizing Settings
 If you need to override the default settings for a specific game:

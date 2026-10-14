@@ -23,16 +23,16 @@ WHDLoad games often require specific Kickstart ROM images (e.g., Kickstart 1.3 o
 *   Check [[Kickstart ROMs (BIOS)]] for naming conventions.
 
 ### My controller isn't working / I want to use a mouse
-By default, the Amiberry XML database assigns controllers based on the game type (Joystick for platformers, Mouse for Lemmings).
+By default, the Amiberry game database (`whdload_db.json`) assigns controllers based on the game type (Joystick for platformers, Mouse for Lemmings).
 *   **Override**: Open the GUI (F12) -> **Input** panel. Change Port 1 to the desired device (Mouse/Joystick).
 *   **Save Default**: Save a game-specific configuration (see [[WHDLoad Auto-booting]]) to persist this change.
 
 ## Advanced
 
-### Updating the Game Database (XML)
-Amiberry uses `whdload_db.xml` to know which settings to use for each game.
-*   Go to the **Paths** panel and click **Update WHDBooter files** to download the latest game database and WHDLoad boot files.
-*   The community maintains the database here: [Amiberry XML Builder](https://github.com/HoraceAndTheSpider/Amiberry-XML-Builder/)
+### Updating the Game Database
+Amiberry uses `whdload_db.json` to know which settings to use for each game.
+*   Go to the **Paths** panel and click **Update WHDBooter files** (or run Amiberry with `--download-whdboot`) to download the latest game database and WHDLoad boot files.
+*   The community maintains the database here: [Amiberry Game Database](https://github.com/BlitterStudio/amiberry-game-db). You can submit setting suggestions via the [issue template](https://github.com/BlitterStudio/amiberry-game-db/issues/new?template=game-settings.yml) or read [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md) to open a pull request.
 
 ### Can I pass custom WHDLoad options (e.g., Trainers)?
 Yes. Create a custom `.uae` configuration for the game (see [[WHDLoad Auto-booting]]). Inside the `.uae` file, you can manually add WHDLoad arguments if needed, though usually the Splash Screen options or tooltypes are handled by the game installer itself.

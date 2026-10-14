@@ -1,3 +1,5 @@
+> Amiberry now reads `whdload_db.json` from [amiberry-game-db](https://github.com/BlitterStudio/amiberry-game-db) ([JSON schema](https://github.com/BlitterStudio/amiberry-game-db/blob/main/schema/whdload_db.schema.json)). The XML format described here is still the upstream input to that database and Amiberry's fallback when the JSON download fails. To suggest settings, see [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md).
+
 # About
 
 The `whdload_db.xml` file is used by the [WHDLoad auto-booter](https://github.com/midwan/amiberry/wiki/WHDLoad-Auto-booting/) to confirm the contents of a supported pre-installed WHDLoad game, and to improve compatibility in the booter by specifying specific emulator settings which may be required to ensure a game loads with minimum effort. 

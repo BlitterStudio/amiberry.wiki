@@ -24,7 +24,7 @@ Use any of the following:
 - Quickstart (WHDLoad Auto-boot section)
 - Command line (`amiberry MyGame.lha` or `amiberry --autoload MyGame.lha`)
 
-If recognized, Amiberry will auto-populate fields and apply recommended settings from the WHDLoad XML database.
+If recognized, Amiberry will auto-populate fields and apply recommended settings from the WHDLoad game database (`whdload_db.json`).
 
 ## 4) Save per-title configuration (optional)
 
@@ -36,12 +36,12 @@ If you want per‑title overrides:
 ## 5) Common pitfalls
 
 ### Title boots to Workbench
-- The `.lha` is not recognized in the XML database.
+- The `.lha` is not recognized in the database.
 - The WHDLoad archive is in the wrong folder.
 - The WHDLoad boot files are missing.
 
 ### Missing or incorrect settings
-- The XML database entry is outdated or missing fields.
+- The database entry is outdated or missing fields.
 - You saved a `.uae` config without loading the `.lha` first.
 
 ### No input / wrong input
@@ -51,4 +51,4 @@ If you want per‑title overrides:
 ## 6) Advanced options
 
 - Use **Custom Fields** in the [WHDLoad Panel](GUI-WHDLoad) to tweak per‑title options.
-- Edit the WHDLoad database if needed (see [WHDLoad DB Structure](Structure-of-the-whdload_db.xml-file)).
+- Suggest updates to the database via [amiberry-game-db](https://github.com/BlitterStudio/amiberry-game-db) (see [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md)). For the legacy XML format, see [WHDLoad DB Structure](Structure-of-the-whdload_db.xml-file).

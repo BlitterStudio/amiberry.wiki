@@ -62,5 +62,6 @@ Common options:
 See [amiberry.conf options](Amiberry.conf-options) for the current option list and file locations.
 
 ## Feedback
-If you find a game with incorrect default settings (e.g., wrong screen size), you can contribute to the database:
-[Amiberry XML Builder](https://github.com/HoraceAndTheSpider/Amiberry-XML-Builder)
+If you find a game with incorrect default settings (e.g., wrong screen size), you can contribute to the database (`whdload_db.json`):
+* Submit an update via the [Game Settings Update issue template](https://github.com/BlitterStudio/amiberry-game-db/issues/new?template=game-settings.yml).
+* See [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md) in the [amiberry-game-db repository](https://github.com/BlitterStudio/amiberry-game-db) for more details.
