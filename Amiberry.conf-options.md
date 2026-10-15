@@ -75,10 +75,6 @@ Default window/screen size.
 Enable auto resolution switching by default.
 * **Values**: `yes`, `no`
 
-### `default_frameskip`
-Enable frameskip by default.
-* **Values**: `yes`, `no`
-
 ### `default_correct_aspect_ratio`
 Correct aspect ratio by default.
 * **Values**: `yes`, `no`

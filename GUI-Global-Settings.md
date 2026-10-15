@@ -33,7 +33,6 @@ The panel is organized into collapsible groups.
 * Horizontal and vertical centering
 * Scaling method
 * Auto-resolution
-* Frameskip
 * Correct aspect ratio
 * Auto crop
 * Default width and height

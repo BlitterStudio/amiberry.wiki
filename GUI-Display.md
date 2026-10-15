@@ -108,15 +108,17 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
   resolution and may behave differently when autoswitch changes it
   mid-session.
 
-### Refresh
-* Frame skip rate: 1 = every frame (no skip), 2 = every other frame, and so on. Disabled in cycle-exact CPU mode
-
-### Video standard
+### Standard
 * **PAL**: 50 Hz, used in Europe and most of the world
 * **NTSC**: 60 Hz, used in North America and Japan
 
 ### FPS adj.
-* Fine-tune the frame rate adjustment value. The slider and numeric field are only active when the lock checkbox is enabled. When unlocked, automatic adjustment is used
+* Runs the selected standard at a custom refresh rate instead of 50 Hz (PAL) or 60 Hz (NTSC). This changes the emulation speed, so a game set to 25 Hz runs at half speed
+* Enable the checkbox to use it, then set the rate with the slider (1–99 Hz) or type it into the box. A typed rate below 1 Hz or above 300 Hz is reset to the standard rate
+* Unticking the checkbox restores 50 Hz (PAL) or 60 Hz (NTSC)
+* PAL and NTSC keep separate rates. A locked rate is saved as `displaydata_pal` or `displaydata_ntsc` in the configuration file, for example `displaydata_pal=25.000000,locked,pal`
+
+**Frame skip**: Amiberry no longer has a frame skip control. Since the WinUAE 6 based core, the frame skip setting (`gfx_framerate`) no longer reduces the number of frames drawn or shown, and WinUAE behaves the same way.
 
 ### Display attribute selector
 * Select which color attribute to adjust using the slider and numeric input below
