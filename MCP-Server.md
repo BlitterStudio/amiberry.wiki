@@ -105,7 +105,7 @@ The server provides 150 tools. Tools whose names begin with `runtime_` interact 
 ### Core and File Management
 - `list_configs`: List available `.uae` configuration files.
 - `get_config_content`: Read the contents of a configuration file.
-- `list_disk_images`: Search for disk and CD images (ADF, HDF, DMS, LHA, ISO, CUE, CHD).
+- `list_disk_images`: Search for floppy, hardfile, and LHA disk images (ADF, ADZ, DMS, HDF, HDZ, LHA); CD images (ISO, CUE, CHD, BIN, NRG) are found by `list_cd_images`.
 - `launch_amiberry`: Launch Amiberry with a configuration, Quickstart model preset, floppy disk, or WHDLoad archive.
 - `list_savestates`: List available `.uss` savestate files.
 - `get_platform_info`: Display platform detection, binary locations, and content paths.
@@ -113,7 +113,7 @@ The server provides 150 tools. Tools whose names begin with `runtime_` interact 
 ### Configuration Management
 - `parse_config`: Parse a `.uae` configuration file into structured key-value data.
 - `modify_config`: Update or insert specific configuration options in a `.uae` file.
-- `create_config`: Generate a new configuration from a Quickstart model template (`A1000`, `A500`, `A500P`, `A600`, `A2000`, `A3000`, `A1200`, `A4000`, `CD32`, `CDTV`).
+- `create_config`: Generate a new configuration from a built-in model template (`A500`, `A500P`, `A600`, `A1200`, `A4000`, `CD32`, `CDTV`).
 
 ### Media and Launching
 - `launch_with_logging`: Launch Amiberry with console logging enabled and capture output to a file.
@@ -135,9 +135,10 @@ The server provides 150 tools. Tools whose names begin with `runtime_` interact 
 These tools interact with a running emulator over Unix domain sockets:
 
 - **Emulation Control:** `pause_emulation`, `resume_emulation`, `reset_emulation` (soft/hard), `runtime_frame_advance`.
-- **Media Control:** `runtime_insert_floppy`, `runtime_eject_floppy`, `runtime_disk_swap`, `runtime_query_disk_swap`, `runtime_insert_cd`, `runtime_eject_cd`, `runtime_set_floppy_speed`, `runtime_get_floppy_speed`, `runtime_disk_write_protect`, `runtime_get_disk_write_protect`.
+- **Media Control:** `runtime_insert_floppy`, `runtime_eject_floppy`, `runtime_list_floppies`, `runtime_disk_swap`, `runtime_query_disk_swap`, `runtime_insert_cd`, `runtime_eject_cd`, `runtime_set_floppy_speed`, `runtime_get_floppy_speed`, `runtime_disk_write_protect`, `runtime_get_disk_write_protect`.
 - **State Management:** `runtime_screenshot`, `runtime_save_state`, `runtime_load_state`, `runtime_quicksave`, `runtime_quickload`.
   > **Note:** `runtime_save_state` and `runtime_quicksave` are refused while the debugger has the CPU stopped; pause emulation or resume execution first.
+- **Configuration & Status:** `get_runtime_status`, `runtime_get_config`, `runtime_set_config`, `runtime_list_configs`, `runtime_load_config`, `runtime_get_led_status`, `runtime_list_harddrives`.
 - **Audio and Display:** `runtime_set_volume`, `runtime_get_volume`, `runtime_mute`, `runtime_unmute`, `runtime_toggle_fullscreen`, `runtime_set_warp`, `runtime_get_warp`, `runtime_set_display_mode`, `runtime_get_display_mode`, `runtime_set_ntsc`, `runtime_get_ntsc`, `runtime_set_sound_mode`, `runtime_get_sound_mode`, `runtime_toggle_rtg`, `runtime_toggle_status_line`, `runtime_get_fps`.
 - **Hardware and Memory:** `runtime_set_chipset`, `runtime_get_chipset`, `runtime_set_cpu_speed`, `runtime_get_cpu_speed`, `runtime_get_cpu_model`, `runtime_set_cpu_model`, `runtime_get_memory_config`, `runtime_set_chip_mem`, `runtime_set_fast_mem`, `runtime_set_slow_mem`, `runtime_set_z3_mem`.
 - **Window and Video:** `runtime_set_window_size`, `runtime_get_window_size`, `runtime_set_scaling` (`-1` auto, `0` nearest, `1` linear, `2` integer, `3` stretch), `runtime_get_scaling`, `runtime_set_line_mode`, `runtime_get_line_mode`, `runtime_set_resolution`, `runtime_get_resolution`, `runtime_set_autocrop`, `runtime_get_autocrop`.
@@ -197,7 +198,7 @@ Amiberry exposes the GDB monitor commands over IPC through `MONITOR <text>` in b
 - `runtime_input`: Inject keyboard, mouse, and joystick events directly (`event`, `release`, `status`).
 
 > **Rules for Monitor Tools:**
-> - Read-only queries work while the emulator is running (with `cpu_threaded=true`, guest memory reads require `PAUSE` or a stopped debugger).
+> - Read-only queries work while the emulator is running (with `cpu_threaded=true`, guest memory reads are refused).
 > - State-changing commands (`watch add/range/remove`, `condition add/remove`, `exception-mask`, `history on/off`, `process-break`) require emulation to be paused (`pause_emulation`) or stopped in the native debugger.
 > - When a monitor watch, condition, exception, or program-entry breakpoint hits without GDB attached, execution halts in the native debugger and `runtime_debug_status` reports the stop reason in `reason`.
 > - GDB client commands (`step-over`, `checkpoint`, `input sequence`) are refused over IPC; use `runtime_debug_step_over`, `runtime_save_state`, and `runtime_input event`.
@@ -238,11 +239,11 @@ curl -X POST http://localhost:8080/quick-launch/A1200
 curl http://localhost:8080/status
 
 # Pause and resume
-curl -X POST http://localhost:8080/pause
-curl -X POST http://localhost:8080/resume
+curl -X POST http://localhost:8080/runtime/pause
+curl -X POST http://localhost:8080/runtime/resume
 
 # Launch a WHDLoad game archive
-curl -X POST "http://localhost:8080/launch-whdload?search=Turrican"
+curl -X POST "http://localhost:8080/launch-whdload?search_term=Turrican"
 
 # Capture an actionable screenshot for GUI automation
 curl -X POST http://localhost:8080/runtime/screenshot-view \
@@ -263,7 +264,7 @@ curl -X POST http://localhost:8080/runtime/gui/click \
 # Run a raw GDB monitor command
 curl -X POST http://localhost:8080/runtime/debug/monitor \
   -H "Content-Type: application/json" \
-  -d '{"command": "execution-status"}'
+  -d '{"text": "execution-status"}'
 ```
 
 ## See Also

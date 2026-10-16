@@ -289,7 +289,7 @@ IPC commands execute on the emulation thread between frames or while the native 
 | Command Group | Commands | Execution Rule |
 |---|---|---|
 | **Always Allowed** | `capabilities`, `execution-status`, `memory-map`, `memory-check`, `screenshot`, `exception`, `watch list`, `watch events`, `watch last`, `dma-watch list`, `condition list`, `history read`, `guest-output read`, `process-break status`, `input event`, `input release`, `input status` | Can be executed while emulation is running, paused, or stopped in the debugger. |
-| **Guest RAM Reads** | `disasm`, `tasks`, `segments` | Can be executed while running, paused, or stopped. With `cpu_threaded=true`, allowed *only* while paused or stopped in the debugger (because the dedicated CPU thread may execute concurrently between frames). |
+| **Guest RAM Reads** | `disasm`, `tasks`, `segments` | Can be executed while running, paused, or stopped. With `cpu_threaded=true`, refused (`ERROR\tnot available with the threaded CPU (cpu_threaded=true)`). |
 | **State Changes** | `watch add`, `watch range`, `watch remove`, `watch clear-events`, `dma-watch add`, `dma-watch remove`, `condition add`, `condition remove`, `exception-mask`, `history on`, `history off`, `guest-output on`, `guest-output off`, `guest-output clear`, `process-break name`, `process-break address`, `process-break clear` | Require `PAUSE` or a stopped native debugger. These commands modify debugger tables or remap memory banks (`memwatch_setup()`). If sent while running unpaused, returns `ERROR\tmonitor state changes require PAUSE or a stopped debugger`. With `cpu_threaded=true`, state changes are always refused (`ERROR\tnot available with the threaded CPU (cpu_threaded=true)`). Refused while a GDB client is connected. |
 | **Refused (GDB-Specific)** | `step-over`, `checkpoint save`, `checkpoint restore`, `input sequence` | Refused over IPC because they depend on the GDB stop loop. Errors indicate the IPC alternative: use `DEBUG_STEP_OVER`, `SAVESTATE` / `LOADSTATE`, and `MONITOR input event`. |
 
@@ -552,7 +552,7 @@ echo -e "SET_WINDOW_SIZE\t800\t600" | nc -U /tmp/amiberry.sock
 echo "GET_WINDOW_SIZE" | nc -U /tmp/amiberry.sock
 
 # Set scaling to auto
-echo -e "SET_SCALING\t1" | nc -U /tmp/amiberry.sock
+echo -e "SET_SCALING\t-1" | nc -U /tmp/amiberry.sock
 
 # Get scaling mode
 echo "GET_SCALING" | nc -U /tmp/amiberry.sock
