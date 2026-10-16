@@ -138,6 +138,8 @@ The right column provides fields for assigning keyboard shortcuts. Click `...` n
 ### Debugger
 * Keyboard shortcut or controller button to activate the built-in debugger
 
+The GDB remote server is configured separately, through `.uae` options. See [GDB Remote Debugging](GDB-Remote-Debugging).
+
 ## Keyboard LEDs
 
 Maps Amiga status LEDs to the host keyboard indicator lights.

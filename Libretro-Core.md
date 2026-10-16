@@ -41,3 +41,7 @@ Controls whether the emulator crops the overscan border area of the native Amiga
 * **enabled** — crop overscan to show only the active content area
 
 This is independent of the GUI's "Auto Crop" setting and applies specifically when running under RetroArch or compatible frontends.
+
+## GDB remote debugging
+
+The core includes the same GDB remote server as the desktop builds. Enable it with the `debugging_features` and `gdb_port` options in the loaded `.uae` file, then connect from the host with a GDB client. See [GDB Remote Debugging](GDB-Remote-Debugging).

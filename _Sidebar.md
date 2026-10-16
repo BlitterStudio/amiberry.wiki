@@ -73,6 +73,7 @@
 - [D-Bus Support](https://github.com/BlitterStudio/amiberry/wiki/DBUS-support)
 - [Using GPIO pins for LEDs](https://github.com/BlitterStudio/amiberry/wiki/Using-GPIO-pins-for-LEDs)
 - [IPC Socket Support](https://github.com/BlitterStudio/amiberry/wiki/IPC-Socket-support)
+- [GDB Remote Debugging](https://github.com/BlitterStudio/amiberry/wiki/GDB-Remote-Debugging)
 - [GUI Themes](https://github.com/BlitterStudio/amiberry/wiki/GUI-Themes)
 - [Version History](https://github.com/BlitterStudio/amiberry/wiki/Version-history)
 

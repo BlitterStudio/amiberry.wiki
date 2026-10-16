@@ -77,6 +77,7 @@ This page lists common command-line patterns and the most used options. For the 
 ## Debugging
 
 - `-D`: Start the built-in debugger (when Amiberry is compiled with debugger support).
+- `-s debugging_features=gdbserver`: Enable the GDB remote server for the emulated CPU. Use with `gdb_port=<port>` (default 2345). See [GDB Remote Debugging](GDB-Remote-Debugging).
 
 ## Examples
 
