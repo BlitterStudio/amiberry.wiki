@@ -87,11 +87,15 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 ### State Management
 | Command | Arguments | Description |
 |---------|-----------|-------------|
-| `SAVESTATE` | `<state_file>` `<config_file>` | Save state and config |
-| `LOADSTATE` | `<state_file>` | Load a savestate |
-| `SCREENSHOT` | `<filename>` | Take a screenshot |
+| `SAVESTATE` | `<state_file>` `<config_file>` | Save state and config (paths limited to `MAX_DPATH` characters) |
+| `LOADSTATE` | `<state_file>` | Load a savestate (path limited to `MAX_DPATH` characters) |
+| `SCREENSHOT` | `<filename>` `[ACTIONABLE]` | Take a screenshot (path limited to `MAX_DPATH`; `ACTIONABLE` returns geometry metadata) |
 | `QUICKSAVE` | `[slot]` | Quick save to slot (0-9, default: 0) |
 | `QUICKLOAD` | `[slot]` | Quick load from slot (0-9, default: 0) |
+
+> **Note:** `SAVESTATE` and `QUICKSAVE` are refused while the CPU is stopped by the debugger (native debugger or GDB remote). Save state while emulation is running or after pausing with `PAUSE`.
+>
+> File paths in `SAVESTATE`, `LOADSTATE`, `SCREENSHOT`, `INSERTFLOPPY`, `INSERTCD`, `LOAD_CONFIG`, and `INSERT_WHDLOAD` are limited to `MAX_DPATH` (256 characters) and return an error if this limit is exceeded.
 
 ### Audio
 | Command | Arguments | Description |
@@ -134,10 +138,23 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 | Command | Arguments | Description |
 |---------|-----------|-------------|
 | `SEND_KEY` | `<keycode>` `<state>` | Send key (state: 0=release, 1=press) |
-| `SEND_MOUSE` | `<dx>` `<dy>` `<buttons>` | Send mouse input (buttons: bit0=L, bit1=R, bit2=M) |
+| `SEND_MOUSE` | `<dx>` `<dy>` `<buttons>` | Send relative mouse input (buttons: bit0=L, bit1=R, bit2=M) |
+| `SEND_MOUSE_ABS` | `<x>` `<y>` `[buttons]` | Send absolute mouse coordinates (requires `tablet_mode` `mousehack` or `real`) |
 | `SET_MOUSE_SPEED` | `<10-200>` | Set mouse sensitivity |
 | `GET_MOUSE_SPEED` | - | Get current mouse speed |
 | `TOGGLE_MOUSE_GRAB` | - | Toggle mouse capture |
+
+### GUI Automation (Controller Primitives)
+
+These commands provide window-logical coordinates, button bitmasks, and guarded revisions for automation controllers such as the [Amiberry MCP Server](MCP-Server). Applications should prefer MCP or HTTP interfaces rather than raw IPC automation primitives.
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `SCREENSHOT` | `<path>` `ACTIONABLE` | Capture PNG and return window-logical and screenshot geometry metadata (SDL and OpenGL only; unavailable on Vulkan) |
+| `GET_GUI_AUTOMATION_STATE` | - | Observe focus, tablet mode, mouse untrap, and configuration revisions |
+| `SET_GUI_AUTOMATION_CONFIG` | `<expected_tablet> <expected_untrap> <expected_rev> <tablet> <untrap>` | Guarded compare-and-set of automation configuration |
+| `SEND_MOUSE_ABS_GUARDED` | `<x> <y> <button_mask> <runtime_id> <geom_rev> <monitor_id> <config_rev>` | Apply guarded coordinates and button mask (0-7: bit0=L, bit1=R, bit2=M) if revisions match |
+| `RELEASE_MOUSE_BUTTONS` | - | Unconditionally release left, right, and middle mouse buttons |
 
 ### Joystick/Gamepad
 | Command | Arguments | Description |
@@ -182,11 +199,11 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 |---------|-----------|-------------|
 | `SET_WINDOW_SIZE` | `<width>` `<height>` | Set window dimensions (320-3840 x 200-2160) |
 | `GET_WINDOW_SIZE` | - | Get current window dimensions |
-| `SET_SCALING` | `<mode>` | Set scaling (0=none, 1=auto, 2=manual, 3=integer, 4=center) |
+| `SET_SCALING` | `<method>` | Set scaling (-1=auto, 0=nearest, 1=linear, 2=integer, 3=stretch; names accepted) |
 | `GET_SCALING` | - | Get current scaling mode |
-| `SET_LINE_MODE` | `<mode>` | Set line mode (0=single, 1=double, 2=scanlines) |
+| `SET_LINE_MODE` | `<mode>` | Set line mode (0=single/none, 1=double, 2=scanlines; names accepted) |
 | `GET_LINE_MODE` | - | Get current line mode |
-| `SET_RESOLUTION` | `<mode>` | Set resolution (0=lores, 1=hires, 2=superhires) |
+| `SET_RESOLUTION` | `<mode>` | Set resolution (0=lores, 1=hires, 2=superhires; names accepted) |
 | `GET_RESOLUTION` | - | Get current resolution mode |
 | `SET_AUTOCROP` | `<0\|1>` | Enable/disable automatic display cropping |
 | `GET_AUTOCROP` | - | Get current autocrop status |
@@ -209,12 +226,17 @@ These commands provide debugging and diagnostic capabilities for advanced troubl
 |---------|-----------|-------------|
 | `DEBUG_ACTIVATE` | - | Activate the built-in debugger |
 | `DEBUG_DEACTIVATE` | - | Deactivate the debugger and resume emulation |
-| `DEBUG_STATUS` | - | Get debugger status (active/inactive) |
+| `DEBUG_STATUS` | - | Get debugger status (`active=`, `stopped=`, `debugging=`, `exception_debugging=`, `reason=`) |
 | `DEBUG_STEP` | `[count]` | Single-step N instructions (default: 1) |
 | `DEBUG_STEP_OVER` | - | Step over subroutine calls |
 | `DEBUG_CONTINUE` | - | Continue execution until next breakpoint |
+| `MONITOR` | `<text>` | Execute GDB monitor command over IPC (see [Debugger Monitor](#debugger-monitor)) |
 
 > **Note:** Debugger commands require Amiberry to be built with debugger support (`DEBUGGER` preprocessor define).
+>
+> When stopped in the native debugger, `DEBUG_STATUS` reports `stopped=1` and `reason=` containing the stop text (e.g. watchpoint hit, condition match, exception, or program entry). `reason=` is empty when emulation is running or paused normally (`stopped=0`), and is cleared when resuming (`DEBUG_CONTINUE`) or stepping (`DEBUG_STEP`/`DEBUG_STEP_OVER`).
+>
+> Amiberry continues servicing IPC requests while a GDB client has the CPU stopped (`debugger_service_ipc()` runs during the GDB stop loop). Read-only IPC queries continue to receive replies during GDB stops. State-changing monitor commands and input events are refused while GDB is connected.
 
 #### CPU State
 | Command | Arguments | Description |
@@ -233,17 +255,95 @@ These commands provide debugging and diagnostic capabilities for advanced troubl
 #### Breakpoints
 | Command | Arguments | Description |
 |---------|-----------|-------------|
-| `SET_BREAKPOINT` | `<address>` | Set a breakpoint at address (hex or decimal) |
-| `CLEAR_BREAKPOINT` | `<address\|ALL>` | Clear breakpoint at address or all breakpoints |
-| `LIST_BREAKPOINTS` | - | List all active breakpoints |
+| `SET_BREAKPOINT` | `<address>` `[slot]` | Set a breakpoint at address (hex or decimal); optional `[slot]` is 0-19 |
+| `CLEAR_BREAKPOINT` | `<address\|ALL>` | Clear breakpoint at address or all standard PC breakpoints (`ALL`) |
+| `LIST_BREAKPOINTS` | - | List all active standard PC breakpoints |
 
-> **Note:** The debugger supports up to 20 breakpoints.
+> **Note:** The debugger supports up to 20 breakpoint slots, shared between standard PC breakpoints and monitor conditions (`MONITOR condition add`). Standard breakpoint commands isolate PC breakpoints from monitor conditions: `SET_BREAKPOINT` skips condition slots when allocating, explicit requests for condition slots are refused, `CLEAR_BREAKPOINT ALL` preserves conditions, and `LIST_BREAKPOINTS` omits them. Monitor conditions must be listed and removed via `MONITOR condition list` and `MONITOR condition remove <id>`.
 
 #### Drive and Audio State
 | Command | Arguments | Description |
 |---------|-----------|-------------|
 | `GET_DRIVE_STATE` | `[drive]` | Get floppy drive state (track, side, motor, disk inserted) |
 | `GET_AUDIO_STATE` | - | Get audio channel states (volume, period, enabled) |
+
+### Debugger Monitor
+
+Amiberry exposes the WinUAE GDB monitor command set directly over the IPC socket as `MONITOR <text>` (when built with `DEBUGGER` and `GDBSERVER`). This allows automation tools, scripts, and the [Amiberry MCP Server](MCP-Server) to inspect guest state, set memory watchpoints with value predicates, capture guest debug output, and control execution without running a GDB client.
+
+#### Command Syntax and Framing
+
+Commands are sent as `MONITOR <text>` or `MONITOR\t<command>\t[arguments...]`:
+
+- **Argument formatting:** Arguments separated by tabs are joined with single spaces before being passed to the monitor parser. Arguments containing spaces (such as file paths or program names) must be sent within a single tab-separated field. Commands containing ASCII control characters (< 0x20) are rejected with `Invalid control character in monitor command`.
+- **Response framing:** A successful command returns `OK` followed by one tab-separated field per result line:
+  - Single-line outputs (including all JSON replies) form a single field: `OK\t<json_string>`.
+  - Multi-line outputs (such as `disasm`) return one field per instruction line: `OK\t<line1>\t<line2>\t...`.
+  - Any tab characters within result lines are replaced with spaces so that field count matches line count.
+- **Errors:** Failed commands return `ERROR\t<message>`.
+
+#### Execution Rules and State Table
+
+IPC commands execute on the emulation thread between frames or while the native debugger is stopped. Between frames, the 68k core is not executing, so guest RAM reads are consistent.
+
+| Command Group | Commands | Execution Rule |
+|---|---|---|
+| **Always Allowed** | `capabilities`, `execution-status`, `memory-map`, `memory-check`, `screenshot`, `exception`, `watch list`, `watch events`, `watch last`, `dma-watch list`, `condition list`, `history read`, `guest-output read`, `process-break status`, `input event`, `input release`, `input status` | Can be executed while emulation is running, paused, or stopped in the debugger. |
+| **Guest RAM Reads** | `disasm`, `tasks`, `segments` | Can be executed while running, paused, or stopped. With `cpu_threaded=true`, allowed *only* while paused or stopped in the debugger (because the dedicated CPU thread may execute concurrently between frames). |
+| **State Changes** | `watch add`, `watch range`, `watch remove`, `watch clear-events`, `dma-watch add`, `dma-watch remove`, `condition add`, `condition remove`, `exception-mask`, `history on`, `history off`, `guest-output on`, `guest-output off`, `guest-output clear`, `process-break name`, `process-break address`, `process-break clear` | Require `PAUSE` or a stopped native debugger. These commands modify debugger tables or remap memory banks (`memwatch_setup()`). If sent while running unpaused, returns `ERROR\tmonitor state changes require PAUSE or a stopped debugger`. With `cpu_threaded=true`, state changes are always refused (`ERROR\tnot available with the threaded CPU (cpu_threaded=true)`). Refused while a GDB client is connected. |
+| **Refused (GDB-Specific)** | `step-over`, `checkpoint save`, `checkpoint restore`, `input sequence` | Refused over IPC because they depend on the GDB stop loop. Errors indicate the IPC alternative: use `DEBUG_STEP_OVER`, `SAVESTATE` / `LOADSTATE`, and `MONITOR input event`. |
+
+#### Stop Handling and `DEBUG_STATUS reason=` Values
+
+When no GDB client is attached, monitor stops (watch hits, selected exceptions, program-entry breaks, condition matches) halt execution in the native debugger that IPC controls.
+
+When the CPU stops, `DEBUG_STATUS` reports `stopped=1` and `reason=` containing the stop text:
+
+| Stop Type | `DEBUG_STATUS reason=` Format | Description |
+|---|---|---|
+| Access Watchpoint | `T05awatch:<addr>;winuae-source:<source>;winuae-reg:<reg>;` | Read/write memory watchpoint hit |
+| Write Watchpoint | `T05watch:<addr>;winuae-source:<source>;winuae-reg:<reg>;` | Write memory watchpoint hit |
+| Read Watchpoint | `T05rwatch:<addr>;winuae-source:<source>;winuae-reg:<reg>;` | Read memory watchpoint hit |
+| Selected Exception | `Tnnwinuae-exception:<vec>;winuae-faultpc:<pc>;11:<pc>;` | CPU exception vector (2-63, `nn` signal) |
+| Program Entry Break | `T05winuae-entry:<process_addr>;11:<pc>;` | AmigaDOS program-entry breakpoint hit |
+| Monitor Condition | `T05breakpoint:<slot>;` | Register condition match in slot 0-19 |
+
+`reason=` is empty when emulation is running or paused normally (`stopped=0`). Resuming execution via `DEBUG_CONTINUE`, single-stepping via `DEBUG_STEP` / `DEBUG_STEP_OVER`, or exiting the debugger via `DEBUG_DEACTIVATE` clears `reason=`.
+
+> **Note:** `MONITOR execution-status` reports GDB's halt flag, not this native stop state.
+
+#### Ownership Rules Between IPC and GDB
+
+IPC and a connected GDB client share a single internal monitor object.
+
+- **IPC during GDB stops:** While a GDB client has the CPU stopped, IPC remains responsive and continues answering queries. However, state-changing `MONITOR` commands, `input event`, and `input release` are refused (`ERROR\ta GDB client is connected; monitor state changes are refused`).
+- **GDB connection refusal:** A GDB detach clears all monitor state. To prevent state collisions, a new GDB connection is refused (`WinUAE GDB: connection refused; IPC monitor state is active`) while IPC holds any active monitor state:
+  - Installed predicate watches (`watch add`, `watch range`)
+  - Installed DMA watches (`dma-watch add`)
+  - Installed conditional breakpoints (`condition add`)
+  - An armed program-entry breakpoint (`process-break name`, `process-break address`; once it has fired and stopped, it is consumed and does not block GDB)
+  - Non-zero exception mask (`exception-mask`)
+  - History recording enabled (`history on`)
+  - Guest output capture enabled or records present in buffer (`guest-output on` or captured records)
+  - Recorded watch events in the event log (`watch events`)
+  - Injected keys or joystick buttons held down via `input event`
+  (The last recorded exception reported by `MONITOR exception` does not block GDB; it is dropped when GDB detaches).
+
+#### Releasing IPC-Held State Before Attaching GDB
+
+To release all IPC-held monitor state so a GDB client can connect:
+
+1. `MONITOR watch remove <id>` for all predicate watches (check `MONITOR watch list`)
+2. `MONITOR dma-watch remove <id>` for all DMA watches (check `MONITOR dma-watch list`)
+3. `MONITOR condition remove <id>` for all conditions (check `MONITOR condition list`)
+4. `MONITOR exception-mask 0`
+5. `MONITOR process-break clear`
+6. `MONITOR history off`
+7. `MONITOR guest-output off` followed by `MONITOR guest-output clear`
+8. `MONITOR watch clear-events`
+9. `MONITOR input release`
+
+For complete monitor command details, argument formats, and source mask tables, see [GDB Remote Debugging](GDB-Remote-Debugging).
 
 ### Memory Access
 | Command | Arguments | Description |
@@ -660,24 +760,11 @@ send_command("GET_VERSION")
 
 ## MCP Server Integration
 
-The [Amiberry MCP Server](https://github.com/midwan/amiberry-mcp-server) provides runtime control tools that use this IPC interface. This enables Claude AI to control a running Amiberry instance.
+The [Amiberry MCP Server](MCP-Server) ([GitHub repository](https://github.com/BlitterStudio/amiberry-mcp-server)) provides Model Context Protocol (MCP) tools and an HTTP API for controlling Amiberry from AI assistants (Claude, Codex, Gemini/Antigravity, Cursor, etc.) and automation scripts.
 
-Available MCP tools:
-- **Emulation Control:** `pause_emulation`, `resume_emulation`, `reset_emulation`, `frame_advance`
-- **State Management:** `runtime_screenshot`, `runtime_save_state`, `runtime_load_state`, `quicksave`, `quickload`
-- **Media Control:** `runtime_insert_floppy`, `runtime_eject_floppy`, `runtime_insert_cd`, `runtime_eject_cd`, `list_floppies`, `list_harddrives`, `set_floppy_speed`, `get_floppy_speed`, `disk_write_protect`, `get_disk_write_protect`
-- **Audio/Display:** `set_volume`, `get_volume`, `mute`, `unmute`, `toggle_fullscreen`, `set_warp`, `get_warp`, `set_display_mode`, `get_display_mode`, `set_ntsc`, `get_ntsc`, `set_sound_mode`, `get_sound_mode`, `toggle_rtg`, `toggle_status_line`, `get_fps`
-- **Configuration:** `get_runtime_status`, `runtime_get_config`, `runtime_set_config`, `list_configs`
-- **Hardware:** `set_chipset`, `get_chipset`, `set_cpu_speed`, `get_cpu_speed`, `get_cpu_model`, `set_cpu_model`, `get_memory_config`
-- **Memory Config:** `set_chip_mem`, `set_fast_mem`, `set_slow_mem`, `set_z3_mem`
-- **Window Control:** `set_window_size`, `get_window_size`, `set_scaling`, `get_scaling`, `set_line_mode`, `get_line_mode`, `set_resolution`, `get_resolution`, `set_autocrop`, `get_autocrop`
-- **WHDLoad:** `insert_whdload`, `eject_whdload`, `get_whdload`
-- **Input/Joystick:** `send_key`, `send_mouse`, `set_mouse_speed`, `get_mouse_speed`, `toggle_mouse_grab`, `get_joyport_mode`, `set_joyport_mode`, `get_autofire`, `set_autofire`
-- **Status:** `get_led_status`
-- **Debugging:** `debug_activate`, `debug_deactivate`, `debug_status`, `debug_step`, `debug_continue`, `get_cpu_regs`, `get_custom_regs`, `disassemble`, `set_breakpoint`, `clear_breakpoint`, `list_breakpoints`, `get_copper_state`, `get_blitter_state`, `get_drive_state`, `get_audio_state`, `get_dma_state`
-- **Utility:** `get_version`, `ping`, `check_ipc_connection`
+It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added in Amiberry 8.4.
 
-The MCP server also provides HTTP endpoints under `/runtime/` for integration with automation tools like Siri Shortcuts, Home Assistant, etc.
+See [MCP Server](MCP-Server) for complete documentation, installation instructions, client configuration snippets, and HTTP API endpoints.
 
 ## Response Examples
 

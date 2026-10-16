@@ -426,4 +426,4 @@ A reset of the emulated machine closes the connection. A `checkpoint restore` is
 
 ## IPC
 
-The same monitor commands will be reachable over the IPC socket. That path is not documented here yet.
+The same monitor commands can be run over the IPC socket with `MONITOR <text>`, without a GDB client attached. See [IPC Socket Support - Debugger Monitor](IPC-Socket-support#debugger-monitor) for command syntax, reply framing, execution rules, native stop reasons in `DEBUG_STATUS`, and the ownership rules between IPC and GDB.
