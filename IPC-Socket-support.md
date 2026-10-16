@@ -95,7 +95,7 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 
 > **Note:** `SAVESTATE` and `QUICKSAVE` are refused while the CPU is stopped by the debugger (native debugger or GDB remote). Save state while emulation is running or after pausing with `PAUSE`.
 >
-> File paths in `SAVESTATE`, `LOADSTATE`, `SCREENSHOT`, `INSERTFLOPPY`, `INSERTCD`, `LOAD_CONFIG`, and `INSERT_WHDLOAD` are limited to `MAX_DPATH` (256 characters) and return an error if this limit is exceeded.
+> File paths in `SAVESTATE`, `LOADSTATE`, `SCREENSHOT`, `INSERTFLOPPY`, `INSERTCD`, `LOAD_CONFIG`, and `INSERT_WHDLOAD` must be shorter than the system path limit (`PATH_MAX`: 4096 bytes on Linux, 1024 on macOS and FreeBSD). Longer paths are refused with the error `Path exceeds maximum length`.
 
 ### Audio
 | Command | Arguments | Description |
@@ -762,7 +762,7 @@ send_command("GET_VERSION")
 
 The [Amiberry MCP Server](MCP-Server) ([GitHub repository](https://github.com/BlitterStudio/amiberry-mcp-server)) provides Model Context Protocol (MCP) tools and an HTTP API for controlling Amiberry from AI assistants (Claude, Codex, Gemini/Antigravity, Cursor, etc.) and automation scripts.
 
-It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added in Amiberry 8.4.
+It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added after Amiberry 8.4.1.
 
 See [MCP Server](MCP-Server) for complete documentation, installation instructions, client configuration snippets, and HTTP API endpoints.
 

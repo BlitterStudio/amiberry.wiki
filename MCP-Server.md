@@ -178,9 +178,9 @@ Coordinates are provided in screenshot pixel space; the server translates coordi
 - `runtime_get_audio_state`: Query audio channel period, volume, and DMA status.
 - `runtime_get_dma_state`: Query DMA channel activity masks.
 
-### Debugger Monitor Tools (Amiberry 8.4+)
+### Debugger Monitor Tools
 
-Amiberry 8.4 exposes WinUAE GDB monitor commands over IPC through `MONITOR <text>` (BlitterStudio/amiberry#2464). The MCP server provides typed tools that build commands, validate arguments, and parse JSON replies:
+Amiberry exposes the GDB monitor commands over IPC through `MONITOR <text>` in builds after 8.4.1 (BlitterStudio/amiberry#2464). The MCP server provides typed tools that build commands, validate arguments, and parse JSON replies:
 
 - `runtime_monitor`: Send raw monitor command text.
 - `runtime_execution_status`: Query execution state, frame number, and beam position.
