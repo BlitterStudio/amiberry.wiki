@@ -10,8 +10,19 @@ This panel configures the RTG (Retargetable Graphics) card emulation, which prov
 * Selects the RTG graphics card to emulate.
 * Select `-` to disable RTG.
 * Available boards include UAE software RTG (Zorro II and Zorro III) and emulated hardware cards.
-* **ZZ9000 [Zorro II]** — Emulates the ZZ9000 RTG with 4 MB VRAM, basic RTG features (modes, pixel formats, panning, palettes, accelerated drawing/blits, hardware sprites, screen split). Equivalent to `gfxcard_type=ZZ9000_Z2`, `gfxcard_size=4`. See [ZZ9000 RTG Card](ZZ9000-RTG-Card) for full details.
-* **ZZ9000 [Zorro III]** — Full ZZ9000 RTG emulation with 128 MB VRAM, plus off-screen surface allocator, `WriteYUVRect`, and Picasso96 video-window/PIP support. Equivalent to `gfxcard_type=ZZ9000_Z3`, `gfxcard_size=128`.
+* **ZZ9000 [Zorro II]** — Emulates the MNT ZZ9000 with 4 MB VRAM: RTG modes, pixel formats, panning, palettes, accelerated drawing/blits, hardware sprites and screen split, plus the card's Ethernet, AX audio and SDK services. Equivalent to `gfxcard_type=ZZ9000_Z2`, `gfxcard_size=4`. See [ZZ9000 RTG Card](ZZ9000-RTG-Card) for full details.
+* **ZZ9000 [Zorro III]** — The ZZ9000 with 128 MB VRAM, adding the off-screen surface allocator, `WriteYUVRect`, the Picasso96 video-window/PIP, and ZZPlay video playback. Equivalent to `gfxcard_type=ZZ9000_Z3`, `gfxcard_size=128`.
+
+### ZZ9000 Ethernet
+* Shown only when a ZZ9000 board is selected.
+* Selects the host network backend for the installed `ZZ9000Net.device`: `Disconnected`, SLIRP (the default), or a TAP/pcap adapter when those backends are available.
+* While the board is running, the panel also shows whether the host backend is active or disconnected.
+* Saved as `zz9000_net` in the configuration file.
+
+### ZZ9000 INT2
+* Shown only when a ZZ9000 board is selected.
+* Moves the card's Ethernet and audio interrupts from INT6 (the default) to INT2. Match it to the guest's `ZZ9K_INT2` setting, and change it before booting.
+* Saved as `zz9000_int2` in the configuration file.
 
 ### Monitor
 * Assigns this RTG board to a logical Amiga monitor (Monitor 1 through Monitor 4).

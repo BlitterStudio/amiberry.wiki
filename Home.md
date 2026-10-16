@@ -21,7 +21,7 @@
 -   **High Performance JIT**: Custom Just-In-Time compiler for extreme speed on ARM64 (macOS, Linux, Android) and x86.
 -   **WHDLoad BOOTER**: Native support for launching WHDLoad titles directly, handling all configuration automatically.
 -   **RP9 Package Support**: Load self-contained `.rp9` packages that bundle game content with an XML manifest — Amiberry auto-configures hardware, ROMs, memory, and peripherals on load. See [RP9 Packages](RP9-Packages).
--   **ZZ9000 RTG Emulation**: Full RTG emulation of the MNT ZZ9000 expansion card (Zorro II with 4 MB VRAM, Zorro III with 128 MB VRAM + PIP/off-screen surfaces). See [ZZ9000 RTG Card](ZZ9000-RTG-Card).
+-   **ZZ9000 Emulation**: The MNT ZZ9000 expansion card with RTG (Zorro II with 4 MB VRAM, Zorro III with 128 MB VRAM + PIP/off-screen surfaces), Ethernet, ZZ9000AX audio, and the card's SDK services for MP3/FLAC/Vorbis audio, JPEG/PNG/WebP pictures and ZZPlay video. See [ZZ9000 RTG Card](ZZ9000-RTG-Card).
 -   **RetroArch / Libretro Integration**: Controller mapping, hotkeys, WHDLoad loading, RP9 packages, and archive image support for compatible frontends.
 -   **Host Tools Integration**: Launch host applications directly from the emulation.
 -   **Dynamic File Handling**: Drag-and-drop support for floppies, hardfiles, archive images, config files, and RP9 packages.

@@ -9,33 +9,36 @@
 
 ### Dependencies
 
-FFmpeg is optional, but support is enabled by default. It adds compressed genlock video decoding and audio playback. CMake looks for `libavformat >= 59`, `libavcodec >= 59`, `libavutil >= 57`, `libswscale >= 6`, and `libswresample >= 4`. If these development libraries are unavailable, the build continues with genlock video input limited to uncompressed 24-bit AVI files without audio.
+FFmpeg and libwebp are optional, but support for both is enabled by default.
+
+- **FFmpeg** (5.1 or newer) decodes compressed genlock video and its audio, and the ZZ9000's FLAC, Ogg Vorbis, MPEG-2, WebM and Matroska formats. CMake looks for `libavformat >= 59.27`, `libavcodec >= 59.37`, `libavutil >= 57.28`, `libswscale >= 6.7`, and `libswresample >= 4.7`. Without them the build continues: genlock video input is limited to uncompressed 24-bit AVI files without audio, and the ZZ9000 offers only its MP3, JPEG/PNG and MPEG-1 formats.
+- **libwebp** with libwebpdemux decodes WebP stills and animations for the ZZ9000 picture DataTypes, zz9k-view and ZZPlay. Without it, WebP is not offered to the guest.
 
 ### Linux
 
 You'll need the development version of the required packages. For example, on Debian-based distros:
 
-      sudo apt install build-essential git cmake libsdl3-dev libsdl3-image-dev libflac-dev libmpg123-dev libpng-dev libmpeg2-4-dev libserialport-dev libportmidi-dev libenet-dev libpcap-dev libzstd-dev libcurl4-openssl-dev nlohmann-json3-dev libdbus-1-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev
+      sudo apt install build-essential git cmake libsdl3-dev libsdl3-image-dev libflac-dev libmpg123-dev libpng-dev libmpeg2-4-dev libserialport-dev libportmidi-dev libenet-dev libpcap-dev libzstd-dev libcurl4-openssl-dev nlohmann-json3-dev libdbus-1-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libwebp-dev
 
 On Distros that use RPM instead (e.g. Fedora):
 
-      sudo dnf install gcc gcc-c++ git cmake SDL3-devel SDL3_image-devel flac-devel libmpg123-devel libpng-devel libmpeg2-devel libserialport-devel portmidi-devel enet-devel libpcap-devel libzstd-devel libcurl-devel json-devel dbus-devel ffmpeg-free-devel
+      sudo dnf install gcc gcc-c++ git cmake SDL3-devel SDL3_image-devel flac-devel libmpg123-devel libpng-devel libmpeg2-devel libserialport-devel portmidi-devel enet-devel libpcap-devel libzstd-devel libcurl-devel json-devel dbus-devel ffmpeg-free-devel libwebp-devel
 
 Or if you're using an Arch-based distro (e.g. Manjaro):
 
-      sudo pacman -S base-devel cmake sdl3 sdl3_image flac mpg123 libmpeg2 libserialport portmidi enet libpcap zstd curl nlohmann-json ffmpeg
+      sudo pacman -S base-devel cmake sdl3 sdl3_image flac mpg123 libmpeg2 libserialport portmidi enet libpcap zstd curl nlohmann-json ffmpeg libwebp
 
 ### FreeBSD
 
 Install the packages used by the FreeBSD build:
 
-        sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg png curl nlohmann-json libsysinfo libiconv libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
+        sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg webp png curl nlohmann-json libsysinfo libiconv libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
 
 ### macOS
 
 Under macOS, you will need to install the required libraries. For example by using [Homebrew](https://docs.brew.sh/Installation):
 
-        brew install cmake sdl3 mpg123 sdl3_image flac ffmpeg libmpeg2 libserialport portmidi enet libpcap zstd dylibbundler nlohmann-json
+        brew install cmake sdl3 mpg123 sdl3_image flac ffmpeg webp libmpeg2 libserialport portmidi enet libpcap zstd dylibbundler nlohmann-json
 
 #### macOS code signing
 
@@ -61,7 +64,7 @@ The automated macOS CI still re-signs the final universal bundle after the x86_6
 
 ### Windows
 
-Amiberry supports Windows x86_64 and ARM64, both built with [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (clang + lld + libc++ targeting the mingw-w64 ABI). Dependencies are managed through [vcpkg](https://github.com/microsoft/vcpkg).
+Amiberry supports Windows x86_64 and ARM64, both built with [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (clang + lld + libc++ targeting the mingw-w64 ABI). Dependencies are managed through [vcpkg](https://github.com/microsoft/vcpkg), including FFmpeg and libwebp. vcpkg's FFmpeg port does not build for `arm64-mingw-dynamic`, so ARM64 builds include libwebp but not FFmpeg.
 
 > The previous MinGW-w64 / GCC toolchain has been retired. CI and local builds now use llvm-mingw exclusively, matching the toolchain used for the Windows-on-Arm port.
 
@@ -171,7 +174,7 @@ cd android
 
 - Only the `arm64-v8a` and `x86_64` ABIs are built. The minimum supported version is Android 10 (API 29).
 - On Android, CMake turns off these options:
-  - `USE_VIDEOGRAB` and `USE_FFMPEG`
+  - `USE_VIDEOGRAB`, `USE_FFMPEG` and `USE_WEBP`
   - `USE_UAENET_PCAP` and `USE_UAENET_TAP`
   - `USE_DBUS`, `USE_IPC_SOCKET` and `USE_GPIOD`
   - `USE_LIBMPEG2` and `USE_MPG123`
@@ -231,7 +234,8 @@ The following options are enabled by default:
 - `USE_LIBMPEG2 `- Use [libmpeg2](https://libmpeg2.sourceforge.io/) for MPEG2 decoding (CD32 FMV)
 - `USE_UAENET_PCAP `- Use [libpcap](https://www.tcpdump.org/) for uaenet.device emulation
 - `USE_VIDEOGRAB` - Use SDL3 for genlock video files and camera input. This is disabled on Android and iOS.
-- `USE_FFMPEG` - Use FFmpeg for compressed genlock video decoding and audio. This depends on `USE_VIDEOGRAB`; missing FFmpeg development libraries fall back to uncompressed 24-bit AVI support.
+- `USE_FFMPEG` - Use FFmpeg 5.1 or newer for compressed genlock video and audio and for the ZZ9000's FLAC, Vorbis, MPEG-2, WebM and Matroska support. It no longer depends on `USE_VIDEOGRAB`. Missing FFmpeg development libraries leave those formats out. Disabled on Android and iOS.
+- `USE_WEBP` - Use libwebp and libwebpdemux for ZZ9000 WebP stills and animations. Missing libraries leave WebP out. Disabled on Android and iOS.
 - `USE_PPC` - Enables PowerPC accelerator board support
 - `USE_QEMU_PPC` - Enables runtime loading of the optional QEMU-UAE PPC plugin
 

@@ -233,6 +233,7 @@ These features are not available on Android:
 |---|---|
 | CD32 Full Motion Video (MPEG) cartridge | MPEG decoder not included on Android |
 | MP3 decoding | MP3 audio tracks in CUE images and the ZZ9000 MP3/MHI decoders are unavailable |
+| ZZ9000 FLAC, Vorbis, WebP, MPEG-2, WebM and Matroska | FFmpeg and libwebp are not included; the ZZ9000 offers JPEG/PNG and MPEG-1 only |
 | Genlock video and camera input | `USE_VIDEOGRAB` and FFmpeg are off |
 | `uaenet` (pcap/TAP) networking | Not supported. The built-in SLIRP stack and `bsdsocket.library` are still included. |
 | MIDI | No host MIDI backend |
