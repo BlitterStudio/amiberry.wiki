@@ -2,7 +2,7 @@
 
 Since version 5.6.5, Amiberry has optional D-Bus support for triggering events from external applications. D-Bus is Linux-specific.
 
-> **Note:** For cross-platform IPC support (Linux, macOS, FreeBSD), see [IPC Socket Support](IPC-Socket-support).
+> **Note:** For cross-platform IPC support (Linux, macOS, FreeBSD, Windows), see [IPC Socket Support](IPC-Socket-support).
 
 ## Enabling support
 

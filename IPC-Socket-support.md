@@ -1,36 +1,46 @@
 # IPC Socket Support
 
-Amiberry supports cross-platform Inter-Process Communication (IPC) via Unix domain sockets. This allows external applications to control a running Amiberry instance on Linux, macOS, and FreeBSD.
+Amiberry supports cross-platform Inter-Process Communication (IPC) via Unix domain sockets on Linux, macOS, and FreeBSD, and via a named pipe on Windows in builds after 8.4.1 (BlitterStudio/amiberry#2466). This allows external applications to control a running Amiberry instance.
 
 > **Note:** For Linux-only D-Bus support, see [D-Bus Support](DBUS-support).
 
 ## Enabling Support
 
-IPC Socket support is enabled at build time with the `USE_IPC_SOCKET` CMake option:
+IPC Socket support is enabled at build time with the `USE_IPC_SOCKET` CMake option, which is on by default:
 
 ```bash
 cmake -DUSE_IPC_SOCKET=ON ..
 ```
 
-This works on all Unix-like platforms (Linux, macOS, FreeBSD).
+It is available on Linux, macOS, FreeBSD, and Windows. Android and iOS builds turn it off.
 
-## Socket Path
+## Socket Path and Pipe Name
 
-The socket is created at:
+The endpoint is created at:
 - **Linux**: `$XDG_RUNTIME_DIR/amiberry.sock` (falls back to `/tmp/amiberry.sock`)
 - **macOS/FreeBSD**: `/tmp/amiberry.sock`
+- **Windows**: the named pipe `\\.\pipe\amiberry`
 
 ### Multiple Instances
 
-If you run multiple Amiberry instances, each will use a different socket:
-- First instance: `amiberry.sock`
-- Second instance: `amiberry_1.sock`
-- Third instance: `amiberry_2.sock`
-- ...and so on (up to 10 instances)
+If you run multiple Amiberry instances, each will use a different endpoint:
+- First instance: `amiberry.sock` / `\\.\pipe\amiberry`
+- Second instance: `amiberry_1.sock` / `\\.\pipe\amiberry_1`
+- Third instance: `amiberry_2.sock` / `\\.\pipe\amiberry_2`
+- ...and so on, with suffixes `_1` through `_9` (up to 10 instances)
 
 ### Stale Socket Cleanup
 
-If Amiberry crashes or is killed without proper cleanup, a stale socket file may remain. On the next startup, Amiberry automatically detects and removes stale sockets by checking if any process is actually listening.
+If Amiberry crashes or is killed without proper cleanup, a stale socket file may remain. On the next startup, Amiberry automatically detects and removes stale sockets by checking if any process is actually listening. On Windows this does not apply: a named pipe disappears with the process that created it, so the next instance simply takes the first free pipe name.
+
+### Windows Named Pipe
+
+On Windows the transport is a byte-mode named pipe that uses the same line protocol as the Unix socket. Open it like a file, for example with `CreateFile` in C or `System.IO.Pipes.NamedPipeClientStream` in .NET. Keep the following in mind:
+
+- The pipe can only be opened from the local machine, and only by the user account Amiberry runs as.
+- Amiberry keeps one pipe instance waiting for a client and creates the next one within a frame of each connection. A client that gets `ERROR_PIPE_BUSY` (231) should retry for a short time. Python's builtin `open()` reports that error as `EINVAL`; `tools/ipc_client.py` calls `_winapi.CreateFile` so it can see the real error code.
+- A pipe cannot be half-closed: read the replies before closing the handle.
+- `os.path.exists()` and `os.stat()` on a pipe name open a client connection, so never use them to check whether Amiberry is running. To find instances, enumerate `os.listdir('\\\\.\\pipe\\')` and match `amiberry` and `amiberry_<n>`.
 
 ## Protocol
 
@@ -47,7 +57,7 @@ OK\tRESULT1\tRESULT2\n
 ERROR\tMESSAGE\n
 ```
 
-Commands and arguments are separated by tabs (`\t`), and each message ends with a newline (`\n`).
+Commands and arguments are separated by tabs (`\t`), and each message ends with a newline (`\n`). Up to 16 controllers can be connected at once, and a client whose request line grows past 64 KiB without a newline is disconnected. These limits are the same on the Unix socket and the Windows pipe.
 
 ## Supported Commands
 
@@ -398,7 +408,7 @@ For complete monitor command details, argument formats, and source mask tables, 
 
 ## Example Usage
 
-### Using netcat
+### Using netcat (Unix-like systems)
 
 ```bash
 # Pause emulation
@@ -649,7 +659,7 @@ echo "GET_AUDIO_STATE" | nc -U /tmp/amiberry.sock
 
 ### Using the Test Client
 
-Amiberry includes a Python test client in `tools/ipc_client.py`:
+Amiberry includes a Python test client in `tools/ipc_client.py`. It works on both transports: it connects to the Unix socket on Linux, macOS, and FreeBSD, and to the named pipe on Windows:
 
 ```bash
 # Interactive mode
@@ -758,11 +768,15 @@ send_command("SET_WARP", "1")
 send_command("GET_VERSION")
 ```
 
+This example uses `socket.AF_UNIX`, which CPython does not provide on Windows. On Windows, open the named pipe like a file instead (see [Windows Named Pipe](#windows-named-pipe)); `tools/ipc_client.py` shows a working implementation.
+
 ## MCP Server Integration
 
 The [Amiberry MCP Server](MCP-Server) ([GitHub repository](https://github.com/BlitterStudio/amiberry-mcp-server)) provides Model Context Protocol (MCP) tools and an HTTP API for controlling Amiberry from AI assistants (Claude, Codex, Gemini/Antigravity, Cursor, etc.) and automation scripts.
 
 It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added after Amiberry 8.4.1.
+
+The MCP server itself still connects over Unix domain sockets and does not support the Windows named pipe yet (see [MCP Server](MCP-Server#platform-support)).
 
 See [MCP Server](MCP-Server) for complete documentation, installation instructions, client configuration snippets, and HTTP API endpoints.
 
@@ -799,16 +813,16 @@ The IPC socket implementation is in:
 - `src/osdep/amiberry_ipc.h` - Interface definitions
 - `src/osdep/amiberry_ipc_socket.cpp` - Socket implementation
 
-The socket is created during Amiberry initialization (via `IPCSetup()`) and polled in the main event loop (via `IPCHandle()`). Each client connection is handled synchronously with a short timeout to avoid blocking the emulation.
+The socket (named pipe on Windows) is created during Amiberry initialization (via `IPCSetup()`) and polled in the main event loop (via `IPCHandle()`). Each client connection is handled synchronously with a short timeout to avoid blocking the emulation.
 
 ## Comparison: IPC Socket vs D-Bus
 
 | Feature | IPC Socket | D-Bus |
 |---------|------------|-------|
-| **Platforms** | Linux, macOS, FreeBSD | Linux only |
+| **Platforms** | Linux, macOS, FreeBSD, Windows | Linux only |
 | **Dependencies** | None | libdbus |
 | **Protocol** | Simple text | D-Bus wire protocol |
-| **Discovery** | Fixed socket path | D-Bus service name |
+| **Discovery** | Fixed socket path or pipe name | D-Bus service name |
 | **Use case** | Cross-platform, automation | Linux desktop integration |
 
 Both options support the same set of commands. Choose based on your platform and integration needs.

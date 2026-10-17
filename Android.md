@@ -238,7 +238,9 @@ These features are not available on Android:
 | `uaenet` (pcap/TAP) networking | Not supported. The built-in SLIRP stack and `bsdsocket.library` are still included. |
 | MIDI | No host MIDI backend |
 | PowerPC accelerator boards / [QEMU-UAE PPC plugin](QEMU-UAE-PPC-Plugin) | Not supported |
-| [D-Bus](DBUS-support), [IPC socket](IPC-Socket-support), [GPIO LEDs](Using-GPIO-pins-for-LEDs) | Desktop/Linux only |
+| [D-Bus](DBUS-support) | Linux only |
+| [IPC socket](IPC-Socket-support) | Desktop only (Linux, macOS, FreeBSD, Windows) |
+| [GPIO LEDs](Using-GPIO-pins-for-LEDs) | Linux only |
 | Portable mode, built-in updater, windowed mode | Not applicable |
 
 When the display reports only its native resolution, Amiberry adds extra RTG (Picasso96) screen modes up to 2560×1440. These modes have an `ANDROID` suffix in the mode list.

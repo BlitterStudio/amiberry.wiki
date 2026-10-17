@@ -11,7 +11,7 @@ The MCP server runs on:
 - **macOS**
 - **FreeBSD**
 
-> **Note on Windows:** Amiberry's IPC socket interface is Unix-only (`USE_IPC_SOCKET` is disabled on Windows builds). The MCP server raises `RuntimeError` on unsupported operating systems. Runtime control requires an Amiberry build with `USE_IPC_SOCKET=ON` (the default on Linux, macOS, and FreeBSD).
+> **Note on Windows:** Amiberry itself accepts IPC connections on Windows through a named pipe in builds after 8.4.1 (BlitterStudio/amiberry#2466), but the MCP server does not support the named pipe yet and still connects over Unix-domain sockets. The MCP server raises `RuntimeError` on unsupported operating systems. Runtime control requires an Amiberry build with `USE_IPC_SOCKET=ON` (the default on Linux, macOS, FreeBSD, and Windows).
 
 ## Installation and Setup
 
@@ -269,5 +269,5 @@ curl -X POST http://localhost:8080/runtime/debug/monitor \
 
 ## See Also
 
-- [IPC Socket Support](IPC-Socket-support): Underlying Unix domain socket IPC protocol and command reference.
+- [IPC Socket Support](IPC-Socket-support): Underlying Unix domain socket and Windows named pipe IPC protocol and command reference.
 - [GDB Remote Debugging](GDB-Remote-Debugging): Using GDB clients and monitor commands with Amiberry.
