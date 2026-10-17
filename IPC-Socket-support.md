@@ -776,7 +776,7 @@ The [Amiberry MCP Server](MCP-Server) ([GitHub repository](https://github.com/Bl
 
 It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added after Amiberry 8.4.1.
 
-The MCP server itself still connects over Unix domain sockets and does not support the Windows named pipe yet (see [MCP Server](MCP-Server#platform-support)).
+The MCP server connects over the Unix domain socket on Linux, macOS and FreeBSD, and over the named pipe on Windows (see [MCP Server](MCP-Server#platform-support)).
 
 See [MCP Server](MCP-Server) for complete documentation, installation instructions, client configuration snippets, and HTTP API endpoints.
 

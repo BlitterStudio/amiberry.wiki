@@ -2,7 +2,7 @@
 
 The [Amiberry MCP Server](https://github.com/BlitterStudio/amiberry-mcp-server) is a Model Context Protocol (MCP) server that enables AI assistants (such as Claude Desktop, Claude Code, Codex, Gemini/Antigravity, Cursor, Cline, and Windsurf) to inspect and control the Amiberry emulator.
 
-It communicates with MCP clients over standard input/output (`stdio`) and connects to running Amiberry instances via Unix-domain socket IPC. It also provides an optional standalone HTTP API built with FastAPI for automation scripts, webhooks, and voice assistants (Siri, Google Assistant).
+It communicates with MCP clients over standard input/output (`stdio`) and connects to running Amiberry instances over IPC: a Unix-domain socket on Linux, macOS and FreeBSD, and a named pipe on Windows. It also provides an optional standalone HTTP API built with FastAPI for automation scripts, webhooks, and voice assistants (Siri, Google Assistant).
 
 ## Platform Support
 
@@ -10,8 +10,9 @@ The MCP server runs on:
 - **Linux**
 - **macOS**
 - **FreeBSD**
+- **Windows**
 
-> **Note on Windows:** Amiberry itself accepts IPC connections on Windows through a named pipe in builds after 8.4.1 (BlitterStudio/amiberry#2466), but the MCP server does not support the named pipe yet and still connects over Unix-domain sockets. The MCP server raises `RuntimeError` on unsupported operating systems. Runtime control requires an Amiberry build with `USE_IPC_SOCKET=ON` (the default on Linux, macOS, FreeBSD, and Windows).
+The MCP server raises `RuntimeError` on other operating systems. Runtime control requires an Amiberry build with `USE_IPC_SOCKET=ON`, the default on Linux, macOS, FreeBSD and Windows. On Windows that means Amiberry builds after 8.4.1 (BlitterStudio/amiberry#2466), which listen on the named pipe `\\.\pipe\amiberry` (further instances `\\.\pipe\amiberry_1` to `\\.\pipe\amiberry_9`). The server finds those pipes by listing `\\.\pipe\` and needs asyncio's Proactor event loop, which is the Windows default.
 
 ## Installation and Setup
 
@@ -21,6 +22,7 @@ The MCP server runs on:
 - Amiberry installed:
   - **macOS**: `/Applications/Amiberry.app`
   - **Linux and FreeBSD**: `amiberry` binary available in `PATH`
+  - **Windows**: `Amiberry.exe` available in `PATH`
 
 ### Quick Install
 
@@ -132,7 +134,7 @@ The server provides 150 tools. Tools whose names begin with `runtime_` interact 
 
 ### Runtime Control (via IPC)
 
-These tools interact with a running emulator over Unix domain sockets:
+These tools interact with a running emulator over the IPC socket or, on Windows, the named pipe:
 
 - **Emulation Control:** `pause_emulation`, `resume_emulation`, `reset_emulation` (soft/hard), `runtime_frame_advance`.
 - **Media Control:** `runtime_insert_floppy`, `runtime_eject_floppy`, `runtime_list_floppies`, `runtime_disk_swap`, `runtime_query_disk_swap`, `runtime_insert_cd`, `runtime_eject_cd`, `runtime_set_floppy_speed`, `runtime_get_floppy_speed`, `runtime_disk_write_protect`, `runtime_get_disk_write_protect`.
@@ -144,7 +146,7 @@ These tools interact with a running emulator over Unix domain sockets:
 - **Window and Video:** `runtime_set_window_size`, `runtime_get_window_size`, `runtime_set_scaling` (`-1` auto, `0` nearest, `1` linear, `2` integer, `3` stretch), `runtime_get_scaling`, `runtime_set_line_mode`, `runtime_get_line_mode`, `runtime_set_resolution`, `runtime_get_resolution`, `runtime_set_autocrop`, `runtime_get_autocrop`.
 - **Input and Joysticks:** `runtime_get_joyport_mode`, `runtime_set_joyport_mode`, `runtime_get_autofire`, `runtime_set_autofire`, `runtime_toggle_mouse_grab`, `runtime_get_mouse_speed`, `runtime_set_mouse_speed`, `runtime_send_key` (by key name or scancode), `runtime_send_text` (types strings, handling shift for uppercase and symbols), `runtime_send_mouse` (relative deltas and buttons).
 - **WHDLoad:** `runtime_insert_whdload`, `runtime_eject_whdload`, `runtime_get_whdload`.
-- **Multi-Instance Targeting:** `get_active_instance`, `set_active_instance` (switch targeting between `amiberry.sock`, `amiberry_1.sock`, etc.).
+- **Multi-Instance Targeting:** `get_active_instance`, `set_active_instance` (switch targeting between `amiberry.sock`, `amiberry_1.sock`, etc., or `\\.\pipe\amiberry`, `\\.\pipe\amiberry_1`, etc. on Windows).
 - **Utility:** `runtime_get_version`, `runtime_ping`, `runtime_help`, `runtime_quit`, `check_ipc_connection`.
 
 ### Memory Access
