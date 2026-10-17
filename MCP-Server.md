@@ -22,7 +22,9 @@ The MCP server raises `RuntimeError` on other operating systems. Runtime control
 - Amiberry installed:
   - **macOS**: `/Applications/Amiberry.app`
   - **Linux and FreeBSD**: `amiberry` binary available in `PATH`
-  - **Windows**: `Amiberry.exe` available in `PATH`
+  - **Windows**: `Amiberry.exe` from the installer (found through its registry entry and default install folder) or on `PATH`
+
+  Set `AMIBERRY_BINARY` to the full path of the executable to use a portable install or a development build on any platform.
 
 ### Quick Install
 
