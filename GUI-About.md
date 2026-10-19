@@ -35,6 +35,7 @@ Displays version information, credits, and provides access to the built-in updat
 
 ### Open Download Page
 * Opens the download page in the system browser (on platforms that support notify-only updates)
+* Linux updates are notify-only. Native packages open the release page; an AppImage opens the AppImage download for its own architecture (`x86_64` or `aarch64`). Replace the image yourself or let an AppImage manager update it using the published `.zsync` file
 
 ## License and Credits
 

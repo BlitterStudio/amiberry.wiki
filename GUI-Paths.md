@@ -19,6 +19,7 @@ On Windows and Linux desktop builds, the top of this panel includes a `Portable 
 * If you want a self-contained Windows install in that case, use the official portable ZIP release
 * Official Windows portable ZIP releases already include this marker by default
 * macOS shows the control disabled, and Android does not expose it
+* In an AppImage the control is disabled because the image is mounted read-only; create a sibling `<image filename>.home` directory instead (see [AppImage](Amiberry-directories#appimage))
 
 ## Relative paths
 

@@ -68,6 +68,14 @@ flatpak install flathub com.blitterstudio.amiberry
 yay -S amiberry
 ```
 
+**Via AppImage (no installation):**
+Download `Amiberry-<version>-x86_64.AppImage` (Intel/AMD) or `Amiberry-<version>-aarch64.AppImage` (64-bit ARM) from the **[Releases](https://github.com/BlitterStudio/amiberry/releases)** page, then:
+```bash
+chmod +x Amiberry-<version>-x86_64.AppImage
+./Amiberry-<version>-x86_64.AppImage
+```
+The AppImage needs glibc 2.35 or newer (Ubuntu 22.04 or later). See the [AppImage guide](https://amiberry.com/linux-packages#appimage) for running without FUSE, portable `.home` folders and updates.
+
 **Manual download:**
 Download the latest `.deb` or `.rpm` from the **[Releases](https://github.com/BlitterStudio/amiberry/releases)** page or grab the latest **[Development Builds](https://nightly.link/BlitterStudio/amiberry/workflows/c-cpp.yml/master)**.
 

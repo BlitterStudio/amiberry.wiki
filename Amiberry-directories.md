@@ -31,6 +31,17 @@ Portable mode also enables relative paths by default: configuration and `amiberr
 
 Portable mode is currently supported on Windows and Linux-style desktop builds. macOS and Android ignore the marker and continue using their normal per-user locations.
 
+### AppImage
+
+An AppImage runs from a read-only mount, so it ignores `amiberry.portable` and the Paths panel disables the portable toggle. To keep settings and content beside the image instead, create a directory named after the full image filename plus `.home` before the first launch:
+
+```bash
+mkdir Amiberry-8.4.1-x86_64.AppImage.home
+./Amiberry-8.4.1-x86_64.AppImage
+```
+
+The AppImage runtime then uses that directory as `HOME`, so Amiberry's normal Linux locations (`~/.config/amiberry`, `~/Amiberry`) end up inside it. Without a `.home` directory, the AppImage uses the same per-user locations as a native install.
+
 ## `amiberry.conf`
 
 The bootstrap location of `amiberry.conf` and `amiberry.ini` depends on the platform:
@@ -53,7 +64,7 @@ This is the startup logic Amiberry uses for its directory roots.
 
 The DATA directory is where the bundled `data` tree lives.
 
-- **Linux:** `AMIBERRY_DATA_DIR` is honored if it points to an existing directory. Otherwise Amiberry checks the install prefix (for example `/usr/share/amiberry/data`) and then an executable-relative `data` directory for local builds or unpacked trees.
+- **Linux:** `AMIBERRY_DATA_DIR` is honored if it points to an existing directory. Otherwise Amiberry uses the `share/amiberry/data` directory of the installation the running executable belongs to, so a custom install prefix or an AppImage uses its own files even when another copy is installed. It then falls back to the compiled install prefix (for example `/usr/share/amiberry/data`) and finally an executable-relative `data` directory for local builds or unpacked trees.
 - **macOS:** the DATA directory is inside the application bundle.
 - **Windows:** the DATA directory is expected relative to the executable.
 
@@ -96,7 +107,7 @@ The CONFIG directory is where Amiberry stores `.uae` configuration files.
 
 The PLUGINS directory is where optional shared-library plugins such as capsimage, FloppyBridge, or the QEMU-UAE PPC plugin live.
 
-- **Linux:** `AMIBERRY_PLUGINS_DIR` is honored if it is set and non-empty. Otherwise Amiberry tries the install libdir, then `$HOME/Amiberry/plugins`, then the executable directory + `/plugins`.
+- **Linux:** `AMIBERRY_PLUGINS_DIR` is honored if it is set and non-empty. Otherwise Amiberry searches the **Plugins override** from the Paths panel, the per-user `$HOME/Amiberry/plugins` folder, the `lib/amiberry` directory of the installation the running executable belongs to (including an AppImage's bundled plugins), the compiled install libdir, and then the executable directory + `/plugins`. Portable mode uses only its own `plugins` folder.
 - **macOS:** plugins are bundled inside the application at `Resources/plugins/`.
 - **Windows:** plugins are expected under the executable directory's `plugins` folder.
 

@@ -289,3 +289,11 @@ By default, all the available packaging options for the platform will be built, 
     cpack --config build/CPackConfig.cmake -G DEB
 
 More documentation regarding packaging with CPack can be found [here](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html).
+
+#### AppImage
+
+Release AppImages are built with `packaging/appimage/build-appimage.sh`, which builds Amiberry with `BUNDLE_SDL=ON`, runs the behavioral tests, stages the install tree into an AppDir, verifies it, and writes the AppImage plus its `.zsync` file:
+
+    bash packaging/appimage/build-appimage.sh --version 8.4.1 --channel stable --output-dir dist
+
+The script must run on a native `x86_64` or `aarch64` host and downloads its pinned tools (linuxdeploy, appimagetool, the type-2 runtime, zsync and the QEMU-UAE plugin) with checksum verification. Official images are built on Ubuntu 22.04, which sets their glibc 2.35 compatibility floor; an image built on a newer distribution will not run on older ones. Run `bash packaging/appimage/build-appimage.sh --help` for all options.

@@ -27,7 +27,7 @@ Amiberry currently requires qemu-uae API `3.8` or newer. The major API version m
 
 Put the plugin in Amiberry's normal plugins directory:
 
-- Linux: the configured `plugins_dir`, `AMIBERRY_PLUGINS_DIR`, the installed libdir, `$HOME/Amiberry/plugins`, or the executable `plugins` directory depending on your layout
+- Linux: the configured `plugins_dir`, `AMIBERRY_PLUGINS_DIR`, the installed libdir, `$HOME/Amiberry/plugins`, or the executable `plugins` directory depending on your layout. Official `.deb`/`.rpm` packages and AppImages already include the plugin
 - macOS: `Amiberry.app/Contents/Resources/plugins/`
 - Windows: the `plugins` folder next to `Amiberry.exe`
 

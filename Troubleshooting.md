@@ -41,6 +41,15 @@ This page collects common checks and links for diagnosing issues. If you do not 
 - Ensure vsync and compositor settings are not forcing high latency.
  - If you use fractional scaling in the desktop environment, test with it disabled.
 
+### AppImage (Linux) does not start
+
+- **FUSE or mount error:** run the image with `--appimage-extract-and-run`. Do not install the legacy `libfuse2` package just for Amiberry; the image does not need it.
+- **`GLIBC_2.35 not found`:** the AppImage needs glibc 2.35 or newer (Ubuntu 22.04 or later). Use Flatpak or a native package instead; never replace the system glibc.
+- **`error while loading shared libraries: libOpenGL.so.0` (or `libwayland-client.so.0`, `libasound.so.2`, `libdbus-1.so.3`):** the AppImage uses the system's graphics, audio and D-Bus libraries. Install your distribution's OpenGL (libglvnd), Wayland client, ALSA and D-Bus runtime packages.
+- **Update checks fail with a certificate error:** point `SSL_CERT_FILE` (or `CURL_CA_BUNDLE`) at your system CA bundle before launching the image.
+
+See the [AppImage guide](https://amiberry.com/linux-packages#appimage) for details.
+
 ## Audio issues
 
 - Verify output device and buffer settings in [Sound](GUI-Sound).

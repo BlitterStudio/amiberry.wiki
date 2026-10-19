@@ -40,6 +40,14 @@ sudo dnf install ./amiberry-*.rpm
 flatpak install flathub com.blitterstudio.amiberry
 ```
 
+#### AppImage (no installation)
+Download the AppImage for your CPU (`x86_64` or `aarch64`) from [Releases](https://github.com/BlitterStudio/amiberry/releases), then:
+```bash
+chmod +x Amiberry-<version>-x86_64.AppImage
+./Amiberry-<version>-x86_64.AppImage
+```
+*(Requires glibc 2.35 or newer. If FUSE is unavailable, add `--appimage-extract-and-run`. See the [AppImage guide](https://amiberry.com/linux-packages#appimage).)*
+
 #### Arch Linux
 ```bash
 yay -S amiberry
