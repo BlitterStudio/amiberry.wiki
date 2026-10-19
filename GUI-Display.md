@@ -142,6 +142,13 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 * Applies Amiga display aspect correction to native display modes so output maintains its original pixel aspect ratio regardless of window or display dimensions. Disabled when the Stretch scaling method is selected
 * When disabled, the image stretches to fill the viewport (which may distort pixels on non-4:3 displays)
 
+### Always stretch PAL as NTSC
+* Shows PAL modes with NTSC vertical proportions. The emulated PAL frame is shortened to NTSC height (576 to 486 lines in double line mode), so the bottom part of the PAL display is cut off
+* With Correct aspect ratio enabled, the shorter frame is stretched to 4:3, which gives PAL games the taller look of an NTSC display. With it disabled, the picture is only cut
+* Applies to standard PAL modes only, not to programmed (VARBEAMEN) display modes
+* Experimental: the result is not identical to real NTSC because the vertical blanking line counts differ, and vertical positioning may need adjusting
+* Config file option: `gfx_ntscpixelspal` (default `false`)
+
 ### Scaling method
 * Controls how the display is scaled to fit the window:
   * **Auto**: Uses pixel-perfect integer scaling when it fills the same area as best fit, otherwise smooth scaling
