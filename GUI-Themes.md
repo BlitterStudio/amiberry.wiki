@@ -53,6 +53,12 @@ Adjust colors for individual GUI elements. Changes are previewed live in the int
 ### Overlay
 * **Modal dim**: Dimming color applied to the background when a modal dialog is open
 
+### Status text
+* **Warning**: Color for warning messages, such as the floppy drive reset notice
+* **Error**: Color for error messages and paths that do not exist
+* **Success**: Color for success messages
+* Theme files saved before these options existed get a set chosen to match the window background: darker shades on light backgrounds, brighter ones on dark backgrounds
+
 ## Actions
 
 ### Use
