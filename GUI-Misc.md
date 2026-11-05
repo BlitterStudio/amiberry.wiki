@@ -27,10 +27,12 @@ The left column is a scrollable list of checkboxes.
 * Adds a one-second delay when the emulated Amiga resets, mimicking real hardware behaviour
 
 ### Clipboard sharing
-* Shares the clipboard between the emulated Amiga and the host operating system
+* Shares the clipboard between the emulated Amiga and the host operating system, in both directions
+* Text and images are shared. AmigaOS programs see images as IFF ILBM. On the host they are PNG and BMP (and TIFF on macOS); on Windows, Amiberry publishes them as a standard bitmap that any program can paste
+* The guest needs `clipboard.device` in `DEVS:`, as on any Workbench install. Copying something on the host while Amiberry is running makes it available to AmigaOS programs; on Windows this happens when you switch back to the Amiberry window
 
 ### Allow native code
-* Permits execution of native host code via the JIT compiler; requires JIT to be enabled. Several host integration features (clipboard sharing, on-screen display overlays, and some IPC functionality) are gated behind this option — if disabled, those features will not function even if individually enabled.
+* Permits execution of native host code via the JIT compiler; requires JIT to be enabled. Several host integration features (on-screen display overlays and some IPC functionality) are gated behind this option — if disabled, those features will not function even if individually enabled.
 
 ### Native on-screen display
 * Shows the status line with LED indicators (power, drives, etc.) when running in native chipset display modes
