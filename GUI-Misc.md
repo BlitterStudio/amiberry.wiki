@@ -111,14 +111,22 @@ The left column is a scrollable list of checkboxes.
 
 The right column provides fields for assigning keyboard shortcuts. Click `...` next to a field to capture a new key combination, or `X` to clear it.
 
+These hotkeys belong to the current configuration. They are stored in the `.uae` file (`amiberry.open_gui=`, `amiberry.quit_amiberry=`, and so on) when you save the configuration in the [Configurations](GUI-Configurations) panel, and are not written to `amiberry.conf`. Changes you don't save are lost when Amiberry quits.
+
+The defaults for Open GUI, Quit, Action Replay, and Full-window are set in [Global Settings](GUI-Global-Settings) and stored in `amiberry.conf`. A configuration uses those defaults unless it sets its own value.
+
+Hotkeys refer to physical keys, so a letter key is always shown in upper case: pressing `q` records `Q`, and Shift+Q records `LShift+Q`. When editing a file by hand, keep letters in upper case, because the single lower-case letters `a`, `b`, `x`, and `y` refer to gamepad buttons.
+
+Clearing Open GUI or Action Replay leaves the field empty, but the emulator still responds to F12 or Pause respectively.
+
 ### Open GUI
-* Keyboard shortcut to open the configuration GUI (default: F12)
+* Keyboard shortcut to open the configuration GUI (default: F12, set in Global Settings)
 
 ### Quit Key
 * Keyboard shortcut to quit the emulator
 
 ### Action Replay
-* Keyboard shortcut to activate the Action Replay cartridge (default: Pause)
+* Keyboard shortcut to activate the Action Replay cartridge (default: Pause, set in Global Settings)
 
 ### Full-window
 * Keyboard shortcut to toggle between Windowed and Full-window modes
