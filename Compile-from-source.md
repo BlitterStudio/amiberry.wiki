@@ -32,7 +32,7 @@ Or if you're using an Arch-based distro (e.g. Manjaro):
 
 Install the packages used by the FreeBSD build:
 
-        sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg webp png curl nlohmann-json libsysinfo libiconv libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
+        sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg webp png curl nlohmann-json libsysinfo libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
 
 ### macOS
 

@@ -38,6 +38,15 @@ This escaping scheme is compatible with FS-UAE. Host directories prepared for FS
 
 > **Note**: Amiberry improves on FS-UAE's decoder by validating that both characters after `%` are valid hexadecimal digits before decoding. A literal `%` followed by non-hex characters (e.g., `99%.ahx`) is passed through unchanged rather than being silently corrupted.
 
+## Accented and Other Non-ASCII File Names
+
+Amiga file names use the ISO-8859-1 (Latin-1) character set. Host file names are converted between Latin-1 and the host's Unicode names in both directions:
+
+- Names made only of Latin-1 characters work both ways. A host file called `café.txt` or a folder called `A Jacarandá` appears on the Amiga side with the same name, and a file the Amiga creates as `déjà vu.txt` appears on the host as `déjà vu.txt`.
+- Host names containing any character outside Latin-1 are left out of the Amiga directory listing. This includes Japanese, Chinese, Cyrillic and Greek letters, emoji, and also the euro sign `€`. The Amiberry log shows `my_readdir: skipping non-Latin-1 filename: <name>` for the first 20 such names. Rename these files on the host if the Amiga needs to see them.
+
+> **Note**: In Windows builds up to Amiberry 8.5.0, a host file or folder whose name ended in an accented letter (such as `A Jacarandá` or `café`) made the emulated Amiga hang when the directory was read, and Amiberry then hung on reset or quit. Accented names elsewhere in the name showed up with a `?` and could not be opened. Later versions handle both cases as described above.
+
 ## .uaem Sidecar Metadata
 
 Amiga files have metadata that host filesystems cannot natively represent:
@@ -123,6 +132,7 @@ If files with names like `%2aBLUE3` are not visible from the Amiga side, check:
 1. The host directory is mounted as a virtual filesystem directory (not a hardfile)
 2. `filesys_no_fsdb` is set to `false` in your configuration
 3. The Amiberry log does not show `illegal filename` or `illegal directory name` errors
+4. For names with characters outside Latin-1, see [Accented and Other Non-ASCII File Names](#accented-and-other-non-ascii-file-names)
 
 ### .uaem files appearing in my host directory
 
