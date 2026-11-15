@@ -33,6 +33,11 @@ These fields are read-only and populated automatically when an archive is loaded
 ### Slave Libraries
 * When checked, uses slave-specific library files from the archive instead of the global WHDLoad libraries
 
+### ExpChip
+* Passes WHDLoad's `EXPCHIP` option, so the slave's expansion memory is allocated in Chip RAM instead of Fast RAM
+* Set automatically for games the database marks as needing it (for example City Connection [AGA]); you can also tick it by hand
+* Available in Amiberry versions after 8.5.0
+
 ### Slaves
 * Dropdown listing all available slave files found in the archive
 * Select a different slave to switch between game variants or versions
