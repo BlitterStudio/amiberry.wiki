@@ -6,7 +6,7 @@ Amiberry comes in two flavors:
 *   **Amiberry-Lite**: Optimized for older/slower hardware (RPi 3 or older). Lacks some advanced features but is faster on limited devices.
 
 ## Requirements
-*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, Arch), macOS, Windows 10/11, Android, FreeBSD 14/15, or Haiku (R1/beta, x86_64). All builds are 64-bit; 32-bit hosts are not supported.
+*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, Arch), macOS, Windows 10/11, Android, iOS/iPadOS (TestFlight, see below), FreeBSD 14/15, or Haiku (R1/beta, x86_64). All builds are 64-bit; 32-bit hosts are not supported.
 *   **ROMs**: You need Amiga Kickstart ROM files (e.g., from Amiga Forever or Cloanto).
 
 ## Installation
@@ -98,6 +98,10 @@ pkgman install ./amiberry-v8.6.0-haiku-x86_64.hpkg
 Amiberry for Android is currently in **Closed Testing** on Google Play and is available only to [Ko-fi](https://ko-fi.com/midwan) members. Open Testing is planned after the next release, followed later by a public paid release.
 
 The Android version has its own touch-friendly launcher. See [Android](Android) for availability, setup, touch controls and differences from the desktop builds. The steps below apply to the desktop builds.
+
+### iPhone and iPad
+
+Amiberry for iPhone and iPad is in testing on **TestFlight** and is available only to monthly [Ko-fi](https://ko-fi.com/midwan) members. It will be published on the App Store once it is ready. Like the Android version, it has its own native interface, so the steps below apply to the desktop builds.
 
 ## First Run & Setup
 
