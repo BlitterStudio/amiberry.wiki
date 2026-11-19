@@ -202,7 +202,7 @@ Amiberry exposes the GDB monitor commands over IPC through `MONITOR <text>` in b
 - `runtime_input`: Inject keyboard, mouse, and joystick events directly (`event`, `release`, `status`).
 
 > **Rules for Monitor Tools:**
-> - Read-only queries work while the emulator is running (with `cpu_threaded=true`, guest memory reads are refused).
+> - Read-only queries work while the emulator is running. With the CPU on a thread of its own (`cpu_threaded=true`), the commands that read guest memory briefly park that thread for each request.
 > - State-changing commands (`watch add/range/remove`, `condition add/remove`, `exception-mask`, `history on/off`, `process-break`) require emulation to be paused (`pause_emulation`) or stopped in the native debugger.
 > - When a monitor watch, condition, exception, or program-entry breakpoint hits without GDB attached, execution halts in the native debugger and `runtime_debug_status` reports the stop reason in `reason`.
 > - GDB client commands (`step-over`, `checkpoint`, `input sequence`) are refused over IPC; use `runtime_debug_step_over`, `runtime_save_state`, and `runtime_input event`.

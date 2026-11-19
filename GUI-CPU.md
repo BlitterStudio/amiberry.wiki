@@ -21,9 +21,9 @@ Selects the 680x0 processor to emulate:
 * Disable when using Zorro III (Z3) RAM expansions
 
 ### More compatible
-* Approximates the prefetch pipeline of the 68000/010
-* Required for timing-sensitive games and demos
-* Automatically enabled when cycle-exact emulation is active
+* Emulates the prefetch pipeline of the 68000/010, and the prefetch and instruction cache of the 68020 and later (slower)
+* Required for some timing-sensitive games and for programs that modify their own code
+* Always on in cycle-exact modes, and always off for a 68040 or 68060 with the JIT
 
 ### Unimplemented CPU emu
 * Emulates unimplemented 68060 instructions in software
@@ -65,12 +65,18 @@ Selects the 680x0 processor to emulate:
 * Uses the FPU built into the 68040 or 68060 CPU
 
 ### More compatible
-* Enables more accurate but slower FPU emulation
+* Applies to the Host FPU core. Rounds results to the FPCR precision and compares special values like the 68k, at some cost in speed
+* The Exact core always does this, so the option is disabled when Exact is selected, or when Automatic picks Exact (see below)
 
-### FPU precision mode
-* **Host (64-bit)** — Uses the host CPU's 64-bit double precision
-* **Host (80-bit)** — Uses the host CPU's 80-bit extended precision (x87)
-* **Softfloat (80-bit)** — Software-emulated 80-bit precision; most accurate but slowest
+### FPU core
+* **Automatic** — Uses Exact unless JIT FPU support is on, in which case it uses Host
+* **Host (64-bit)** — Uses the host's 64-bit double precision. Faster, most of all with JIT FPU support
+* **Exact (80-bit)** — Computes in 80-bit extended precision like a real 68881/68882/68040/68060. With the JIT, FPU-heavy programs (for example 3D rendering) run several times slower than with the Host core
+* The configuration option is `fpu_core` (`auto`, `host`, `exact`). Older configurations that set `fpu_softfloat=true` select Exact
+
+### FPU timing in cycle-exact mode
+* Amiberry 8.6.0 and later charge each FPU instruction its execution time from the Motorola timing tables when cycle-exact emulation runs a 68020 or later. Earlier versions gave FPU instructions no time beyond their bus accesses
+* There is no setting for this
 
 ### Unimplemented FPU emu
 * Emulates unimplemented FPU instructions in software
@@ -102,8 +108,11 @@ Selects the 680x0 processor to emulate:
 * A read-only field next to the combo shows the resulting frequency in MHz
 
 ### Multi-threaded CPU
-* Runs CPU emulation on a separate thread
-* Experimental; not available with compatible or cycle-exact modes
+* Runs the CPU emulation on a thread of its own while the main thread runs the chipset
+* On by default (`cpu_threaded`). Amiberry uses the thread automatically for a 68020 or later at the **Fastest Possible** speed, when the host has two or more usable CPU cores and neither cycle-exact nor PPC emulation is active. More compatible mode, the MMU and any FPU do not prevent it
+* Beam racing, the GDB server and an active freezer cartridge (Action Replay and similar) keep the CPU on the main thread
+* A guest that floods the hardware with accesses can also move the CPU back to the main thread for a while
+* The checkbox is available only when the CPU model and speed allow the thread. Clearing it keeps the CPU on the main thread. A change takes effect without a restart
 
 ## PowerPC CPU Options
 

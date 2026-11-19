@@ -25,7 +25,7 @@ amiberry -s debugging_features=gdbserver -s gdb_port=2345
 
 `gdb_port` defaults to 2345. Values outside 1-65535 are stored as 2345. When the server starts, the log contains `WinUAE GDB: listening on 127.0.0.1:<port>`.
 
-The server is refused when `cpu_threaded=true`. Amiberry logs `WinUAE GDB: not available with the threaded CPU (cpu_threaded=true)` and does not listen. Turn threaded CPU off before enabling the server.
+While the server is enabled, the CPU emulation runs on the main thread instead of a CPU thread of its own, whatever `cpu_threaded` is set to. A CPU thread that is already running is stopped and the server starts listening once the CPU is back on the main thread. See [CPU](GUI-CPU#multi-threaded-cpu).
 
 The same options apply to a `.uae` file loaded by the libretro core. There is no separate RetroArch toggle.
 
