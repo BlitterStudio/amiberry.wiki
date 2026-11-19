@@ -46,11 +46,13 @@ These fields are read-only and populated automatically when an archive is loaded
 * The data path used by the selected slave, read from the slave file
 
 ### Custom
-* A free-text field for passing additional WHDLoad tooltype arguments to the startup sequence
+* Passed to WHDLoad as its `CUSTOM` option, a text the slave reads
+* Filled from the game icon's `CUSTOM` tooltype when the icon has one (Amiberry versions after 8.5.0)
 
 ### Custom Fields
 * Opens a dialog showing game-specific custom options defined by the slave (checkboxes, toggles, or dropdown lists)
 * Only enabled when an archive is loaded
+* Shows only the options the slave declares. `CUSTOM1` to `CUSTOM5` values from the game icon's tooltypes are passed to WHDLoad even when the dialog has no entry for them (Amiberry versions after 8.5.0)
 
 ## Global options
 

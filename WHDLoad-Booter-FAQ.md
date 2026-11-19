@@ -35,4 +35,11 @@ Amiberry uses `whdload_db.json` to know which settings to use for each game.
 *   The community maintains the database here: [Amiberry Game Database](https://github.com/BlitterStudio/amiberry-game-db). You can submit setting suggestions via the [issue template](https://github.com/BlitterStudio/amiberry-game-db/issues/new?template=game-settings.yml) or read [CONTRIBUTING.md](https://github.com/BlitterStudio/amiberry-game-db/blob/main/CONTRIBUTING.md) to open a pull request.
 
 ### Can I pass custom WHDLoad options (e.g., Trainers)?
-Yes. Create a custom `.uae` configuration for the game (see [[WHDLoad Auto-booting]]). Inside the `.uae` file, you can manually add WHDLoad arguments if needed, though usually the Splash Screen options or tooltypes are handled by the game installer itself.
+Yes. In the **WHDLoad** panel, **Custom Fields** sets the options the slave declares, and **Custom** sets WHDLoad's `CUSTOM` text. Save a game-specific configuration (see [[WHDLoad Auto-booting]]) to keep them; it stores them as `whdload_custom1` to `whdload_custom5` and `whdload_custom`.
+
+### Does the booter use the tooltypes of the game's icon?
+In Amiberry versions after 8.5.0, it reads `CUSTOM1` to `CUSTOM5` and `CUSTOM` from the game's icon in the archive; other tooltypes are not used. Some slaves depend on them. Battle Isle, for example, chooses between the intro, the game and the data disks by `CUSTOM1`, and without it WHDLoad stops with "The data/disk-files are damaged or it is an unsupported version".
+
+The game's icon is the one that starts the selected slave and is named after the game's folder, or after its first part (`BattleIsle` in `BattleIsle&DataDisks`). If no icon matches that way and the icons that start the slave disagree, none is used. A saved game-specific configuration takes priority over the icon.
+
+In Amiberry 8.5.0 and earlier, add the value to the game's `.uae` file instead, for example `whdload_custom1=3` for Battle Isle.
