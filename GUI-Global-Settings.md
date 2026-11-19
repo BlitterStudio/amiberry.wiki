@@ -16,7 +16,7 @@ The panel is organized into collapsible groups.
 * Quickstart on startup
 * Read config metadata
 * GUI joystick control
-* Disable shutdown button
+* Disable shutdown button (not shown on macOS and iOS, where the Shutdown button is never available)
 * Quickstart compatibility
 
 ### Input defaults and hotkeys
@@ -24,9 +24,9 @@ The panel is organized into collapsible groups.
 * Mouse speed
 * Keyboard-as-joystick keypress handling
 * Joystick deadzone
-* Default GUI, quit, Action Replay, and Full-window hotkeys
+* Default GUI, quit, Action Replay, Full-window toggle, and screenshot hotkeys
 * RetroArch quit, menu, and reset button mappings
-* Default controller and mouse assignments
+* Default controller (1 to 4) and mouse (1 and 2) assignments
 
 ### Display defaults
 * Line mode
@@ -35,6 +35,7 @@ The panel is organized into collapsible groups.
 * Auto-resolution
 * Correct aspect ratio
 * Auto crop
+* Multithreaded Denise
 * Default width and height
 * Screen mode
 * GUI scale
@@ -57,7 +58,7 @@ The panel is organized into collapsible groups.
 ### Touch and on-screen controls
 * On-screen joystick
 * On-screen keyboard
-* On-screen keyboard transparency
+* On-screen keyboard opacity
 * On-screen keyboard layout: `US`, `UK`, `DE`, or `FR`
 * On-screen keyboard toggle
 * RetroArch virtual keyboard button mapping
@@ -67,12 +68,15 @@ The current on-screen keyboard does not use the legacy high-resolution artwork, 
 ### Visual defaults
 * GUI theme
 * Native and RTG shader presets
-* Bezel defaults
+* Built-in bezel and custom bezel
 
 ### Paths and logging
 * Logfile output
 * Base content folder
-* Managed content, configuration, visual asset, plugin, screenshot, save-state, and video folders
+* Managed content, configuration, controller, RetroArch, WHDLoad, media, ROM, save, ripper, input recording, screenshot, NVRAM, plugin, video, theme, shader, and bezel folders
+
+### Plugin locations
+* Plugin folders (shown only on builds that support user plugins)
 
 ### Updates
 * Startup update checks

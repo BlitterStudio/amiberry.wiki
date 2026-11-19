@@ -13,6 +13,7 @@ A scrollable list of all `.uae` files found in the configured configurations dir
 * When categories are present, the list is organized into collapsible category headers
 * Configurations without a category appear under an **Ungrouped** header
 * Searching for a category name reveals and expands matching groups
+* Expanded groups are remembered across restarts (the `config_group_expanded` entries in [`amiberry.conf`](Amiberry.conf-options)). A group is forgotten when no configuration uses its category any more
 
 ## Search
 

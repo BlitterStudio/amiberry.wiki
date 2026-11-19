@@ -23,28 +23,63 @@ Default bootstrap locations:
 ## Global / GUI
 
 ### `Quickstart`
-Controls if the GUI starts on the **Quickstart** panel.
+Controls if the GUI starts on the **Quickstart** panel. Amiberry writes this key as `1` or `0`; both forms are read.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `read_config_descriptions`
 If enabled, Amiberry reads the Description field inside each config file to show it in the list (slower for large libraries).
 * **Values**: `yes`, `no`
+* **Default**: `yes`
+
+### `config_group_expanded`
+Name of a category group that is left expanded in the **Configurations** panel. Amiberry writes one `config_group_expanded` line per expanded group and restores them on startup. Groups whose category is no longer used by any configuration are dropped.
+* **Example**: `config_group_expanded=Games`
 
 ### `write_logfile`
 Enables logging to the logfile (`amiberry_log.txt`).
 * **Values**: `yes`, `no`
+* **Default**: `no`
+
+### `perf_log`
+Enables performance logging for diagnostics. The `--perf-log` command-line option turns it on for a single run.
+* **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `gui_joystick_control`
 Enable/disable controller navigation in the GUI.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `disable_shutdown_button`
-Disables the Shutdown button in the GUI.
+Disables the Shutdown button in the GUI. The button runs `sudo poweroff`, so it is hidden by default. Set this to `no` to show it. On macOS and iOS the button is never shown, and the Global Settings row for this option is not shown either.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `gui_theme`
 Sets the visual theme for the GUI.
+* **Default**: `Default.theme`
 * **Example**: `gui_theme=Default.theme`
+
+### `gui_layout_scale`
+Size of the GUI as a percentage of the automatic DPI-aware scale. Values are limited to `50`-`200`; a value that is not a number resets to `100`.
+* **Default**: `100` (`70` on Android)
+* **Example**: `gui_layout_scale=125`
+
+### `default_quickstart_compatibility`
+Compatibility level that the **Quickstart** panel starts with.
+* **Values**:
+  * `0`: Best compatibility (cycle-exact)
+  * `1`: Good compatibility (approximate)
+  * `2`: Less compatible (faster CPU)
+  * `3`: Low compatibility (fastest CPU)
+  * `4`: Low compatibility (JIT)
+* **Default**: `0`
+
+### `default_disable_cycle_exact`
+Turn off cycle-exact CPU, memory, and blitter emulation in new configurations. Intended for slow hosts. Quickstart presets and explicit configuration files can still enable it again.
+* **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `slow_host_warning`
 Enables the performance warning shown after sustained below-full-speed emulation. The warning offers to enable resolution autoswitching to reduce rendering cost.
@@ -56,10 +91,29 @@ Android only. Tunes the emulation thread(s) for sustained performance on big.LIT
 * **Values**: `yes`, `no`
 * **Default**: `yes`
 
+## Updates
+
+### `update_check`
+Check for Amiberry updates on startup. The check runs only when the installation type supports updates.
+* **Values**: `0` (disabled), `1` (enabled)
+* **Default**: `1`
+
+### `update_channel`
+Release channel used by the update check.
+* **Values**: `0` (stable releases only), `1` (preview, may include pre-releases)
+* **Default**: `0`
+
+### `skipped_version`
+Version string recorded as skipped (for example `8.1.0`). Editable in Global Settings. Empty by default.
+
+### `last_update_check`
+ISO timestamp of the last update check. Amiberry writes it; it does not need manual editing. Empty by default.
+
 ## Display defaults
 
 ### `default_width` / `default_height`
 Default window/screen size.
+* **Default**: `720` x `568`
 
 ### `default_scaling_method`
 * **Values**:
@@ -67,145 +121,197 @@ Default window/screen size.
   * `0`: Nearest Neighbor
   * `1`: Linear
   * `2`: Integer Scaling
+  * `3`: Stretch
+* **Default**: `-1`
 
 ### `default_line_mode`
 * **Values**: `0` (Single), `1` (Double), `2` (Scanlines)
+* **Default**: `1`
 
 ### `default_gfx_autoresolution`
 Enable auto resolution switching by default.
-* **Values**: `yes`, `no`
+* **Values**: `0` (off), `1` (on)
+* **Default**: `0`
 
 ### `default_correct_aspect_ratio`
 Correct aspect ratio by default.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `default_auto_crop`
 Auto-crop by default.
 * **Values**: `yes`, `no`
+* **Default**: `no`
+
+### `default_multithreaded_denise`
+Run Denise (the graphics chip) emulation on a separate thread by default.
+* **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `default_fullscreen_mode`
 Default screen mode for the emulator window. The value maps directly to the underlying SDL window mode used when the emulator window is created.
 * **Values**:
   * `0` — **Windowed**. Regular resizable window on the desktop. No SDL fullscreen flag is set.
-  * `1` — **Fullscreen** (exclusive). SDL sets the window to `SDL_WINDOW_FULLSCREEN` with a specific `SDL_DisplayMode` chosen via `SDL_GetClosestFullscreenDisplayMode()`, so the monitor actually switches to match the emulator output resolution.
   * `2` — **Full-window** (borderless desktop fullscreen). SDL sets the window to `SDL_WINDOW_FULLSCREEN` with no specific display mode (`SDL_SetWindowFullscreenMode(window, nullptr)`), so the window fills the entire desktop at the current monitor resolution without a mode change. Recommended for modern displays and for integer scaling.
+* **Default**: `0`
+
+The old exclusive-fullscreen value `1` is still read and is treated as `2`.
 
 ### `default_horizontal_centering` / `default_vertical_centering`
 Enable centering by default.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
-### `allow_display_settings_from_xml`
-Allow display settings from WHDLoad XML to override these defaults.
+### `allow_display_settings_from_json`
+Allow display settings from the WHDLoad JSON booter database to override these defaults.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ## Sound defaults
 
 ### `default_sound_frequency`
 Sample rate in Hz.
+* **Default**: `44100` (`48000` on Android)
 
 ### `default_sound_buffer`
 Audio buffer size setting for the emulator-side sound buffer. Smaller values usually reduce latency but may be less robust on slower systems.
+* **Default**: `3072` (`8192` on Android)
 
 ### `default_stereo_separation`
-Stereo separation level.
+Stereo separation level, `0` to `10` in 10% steps (`10` is 100%).
+* **Default**: `7`
 
 ### `default_soundcard`
 Default sound card index (0 = system default).
+* **Default**: `0`
 
 ## Input defaults
 
 ### `rctrl_as_ramiga`
 Map Right Ctrl to Right Amiga (useful for keyboards without RAmiga).
 * **Values**: `yes`, `no`
+* **Default**: `no`
+
+### `macos_left_command_q`
+macOS native UI only. What Left Command-Q does while an emulation window has focus. Right Command-Q always goes to the Amiga.
+* **Values**: `0` (Left Command-Q is sent to the Amiga as Left Amiga-Q), `1` (ask whether to quit), `2` (quit)
+* **Default**: `1`
 
 ### `input_default_mouse_speed`
 Default mouse speed.
+* **Default**: `100`
 
 ### `input_keyboard_as_joystick_stop_keypresses`
 When using keyboard as joystick, suppress double keypresses.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
-### `default_controller{1-4}` / `default_mouse{1-2}`
-Default devices for auto-booting.
+### `default_controller1` to `default_controller4`, `default_mouse1`, `default_mouse2`
+Default devices for new configurations and auto-booting. The keys are `default_controller1`, `default_controller2`, `default_controller3`, `default_controller4`, `default_mouse1` and `default_mouse2`.
+* **Defaults**: `default_controller1=joy1`, `default_controller2=joy2`, `default_controller3` and `default_controller4` empty, `default_mouse1=mouse`, `default_mouse2=joy0`
 * **Example**: `default_controller1=joy0`
 * **Example**: `default_mouse1=mouse`
 
 ### `default_open_gui_key`
 Key to open the GUI.
+* **Default**: `F12`
 
 ### `default_quit_key`
 Key to instantly quit Amiberry.
+* **Default**: empty (no key)
 
 ### `default_ar_key`
 Key to open Action Replay.
+* **Default**: `Pause`
 
 ### `default_fullscreen_toggle_key`
 Key to toggle fullscreen.
+* **Default**: empty (no key)
+
+### `default_screenshot_key`
+Key to save a screenshot. It sets the screenshot key for new configurations; a value in a `.uae` file overrides it.
+* **Default**: empty (no key)
 
 ### `default_joystick_deadzone`
 Deadzone percentage (0-100).
+* **Default**: `33`
 
 ### `default_retroarch_quit`
 Enable RetroArch Quit HotKey.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `default_retroarch_menu`
 Enable RetroArch Menu HotKey.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `default_retroarch_reset`
 Enable RetroArch Reset HotKey.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ## WHDLoad defaults
 
 ### `default_whd_buttonwait`
 Enable WHDLoad ButtonWait by default.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `default_whd_showsplash`
 Show WHDLoad splash screen by default.
 * **Values**: `yes`, `no`
+* **Default**: `yes`
 
 ### `default_whd_configdelay`
 Delay (in seconds) before WHDLoad auto-config is applied.
+* **Default**: `0`
 
 ### `default_whd_writecache`
 Enable WHDLoad WriteCache.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `default_whd_quit_on_exit`
 Quit emulator when WHDLoad title exits.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `use_jst_instead_of_whd`
 Prefer JST titles if both are available.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ## On-screen controls defaults
 
 ### `default_onscreen_joystick`
 Enable the on-screen joystick by default on touchscreen devices.
 * **Values**: `yes`, `no`
+* **Default**: `no` (`yes` on Android)
 
 ### `default_vkbd_enabled`
 Enable on-screen keyboard by default.
 * **Values**: `yes`, `no`
+* **Default**: `no` (`yes` on Android)
 
 ### `default_vkbd_language`
 On-screen keyboard layout.
 * **Values**: `US`, `UK`, `DE`, `FR`
+* **Default**: `US`
 
 ### `default_vkbd_transparency`
 On-screen keyboard overlay opacity/transparency level.
-* **Values**: `0`-`100`
+* **Values**: `0`-`100`. `0` uses the built-in opacity of 85%.
+* **Default**: `0`
 
 ### `default_vkbd_toggle`
 Controller button or key used to toggle the on-screen keyboard.
+* **Default**: `guide` (`leftstick` on Android)
 
 ### `default_retroarch_vkbd`
 Use the RetroArch VKBD button mapping by default when a mapping exists.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ## Shaders
 
@@ -213,9 +319,11 @@ See the [Shaders](https://github.com/BlitterStudio/amiberry/wiki/Shaders) wiki p
 
 ### `shader`
 Shader to use for native (Amiga chipset) modes. Can be a built-in name (`none`, `tv`, `pc`, `lite`, `1084`), a single-pass shader filename (`crt-pi.glsl`), or a multi-pass preset path (`crt/crt-aperture.glslp`).
+* **Default**: `none`
 
 ### `shader_rtg`
 Shader to use for RTG (Picasso96) modes. Accepts the same values as `shader`.
+* **Default**: `none`
 
 ### `force_mobile_shaders`
 Force mobile-optimized shaders.
@@ -223,19 +331,26 @@ Force mobile-optimized shaders.
 
 ### `shader_parameter`
 Persist shader parameter values across sessions. Each line stores one parameter for a specific shader and display type (native or RTG). Amiberry writes these entries automatically when you adjust parameters in the Filter panel — no manual editing required. Multiple entries are supported, one per parameter:
-* **Format**: `shader_parameter=<rtg>|<shader_name>|<param_name>|<value>`
-* `<rtg>`: `1` for RTG modes, `0` for native chipset modes
-* **Example**: `shader_parameter=0|crt-pi.glsl|curvature|0.35`
-* **Example**: `shader_parameter=1|none|scanline_intensity|0.5`
+* **Format**: `shader_parameter=<target>|<shader_name>|<param_name>|<value>`
+* `<target>`: `rtg` for RTG modes, `native` for native chipset modes
+* **Example**: `shader_parameter=native|crt-pi.glsl|curvature|0.35`
+* **Example**: `shader_parameter=rtg|none|scanline_intensity|0.5`
 
 ## Bezels
+
+### `use_bezel`
+Show the built-in CRT bezel frame overlay. In Global Settings, selecting a custom bezel turns this off, and turning it on turns the custom bezel off.
+* **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `use_custom_bezel`
 Enable a custom bezel overlay image.
 * **Values**: `yes`, `no`
+* **Default**: `no`
 
 ### `custom_bezel`
 Filename of the bezel image (relative to the bezels directory). Set to `none` to disable.
+* **Default**: `none`
 * **Example**: `custom_bezel=commodore_1084.png`
 
 ## Paths
@@ -281,6 +396,9 @@ These entries are maintained by Amiberry and normally should not be edited:
 - `MRUDiskList` / `Diskfile`
 - `MRUCDList` / `CDfile`
 - `MRUWHDLoadList` / `WHDLoadfile`
+- `config_group_expanded`
+- `last_update_check`
+- `default_vkbd_toggle_migrated` (internal flag; on Android it records that a stored `guide` on-screen keyboard toggle was already converted to `leftstick`)
 
 ## Special / advanced
 
@@ -289,12 +407,8 @@ Read-only when used via the command line (`-o amiberry_config=path`), allowing y
 
 ## Legacy options
 
-The following option appears in older documentation but is not used in current builds:
+The following keys are accepted from older `amiberry.conf` files but are not written back when the file is saved:
 
-- `rotation_angle`
-
-The following legacy bitmap virtual keyboard defaults are accepted from older `amiberry.conf` files, but are not used by the current on-screen keyboard and are not written back when the file is saved:
-
-- `default_vkbd_hires`
-- `default_vkbd_exit`
-- `default_vkbd_style`
+- `allow_display_settings_from_xml` (read as `allow_display_settings_from_json`)
+- `default_auto_height` (read as `default_auto_crop`)
+- `default_vkbd_hires`, `default_vkbd_exit` and `default_vkbd_style` (legacy bitmap virtual keyboard defaults, ignored by the current on-screen keyboard)
