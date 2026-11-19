@@ -4,7 +4,7 @@
   <img src="https://i2.wp.com/blitterstudio.com/wp-content/uploads/2020/01/Logo-v3-1.png?resize=768%2C543&ssl=1" alt="Amiberry Logo" width="400"/>
 
   # Amiberry
-  **Optimized Amiga Emulator for macOS, Linux, Windows and Android**
+  **Optimized Amiga Emulator for Linux, macOS, Windows, Android, FreeBSD and Haiku**
 
   [![Development Builds](https://img.shields.io/badge/Development%20Builds-nightly.link-orange)](https://nightly.link/BlitterStudio/amiberry/workflows/c-cpp.yml/master)
   [![Discord](https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/wWndKTGpGV)
@@ -14,7 +14,7 @@
 
 ---
 
-**Amiberry** is an optimized Amiga emulator designed for ARM (32/64-bit), x86_64, RISC-V, and LoongArch64 platforms. It natively runs on **Linux**, **macOS**, **Windows** and **Android**, providing a high-performance emulation experience suitable for everything from low-power SBCs (like Raspberry Pi) to powerful desktop workstations and mobile devices.
+**Amiberry** is an optimized Amiga emulator for 64-bit ARM (AArch64), x86_64, RISC-V, and LoongArch64 hosts. It runs natively on **Linux**, **macOS**, **Windows**, **Android**, **FreeBSD** and **Haiku**, on hardware from low-power SBCs (like Raspberry Pi) to desktop workstations and mobile devices. 32-bit hosts are not supported.
 
 ## ✨ Features
 
@@ -118,6 +118,29 @@ Amiberry supports Android 10+ on AArch64 and x86_64, with full ARM64 JIT support
 > The Android version is currently in **Closed Testing** on Google Play, available only to [Ko-fi](https://ko-fi.com/midwan) members. Open Testing is planned after the next release, followed later by a public paid release on Google Play.
 
 See [Android](Android) for details, and [Compile from Source](Compile-from-source#android) for build instructions.
+
+### FreeBSD
+
+Install from the FreeBSD package repository:
+```bash
+pkg install amiberry
+```
+
+Each release also ships packages for FreeBSD 14 and 15 (amd64 and aarch64) on the **[Releases](https://github.com/BlitterStudio/amiberry/releases)** page, which can be newer than the ports tree. Download the one matching your FreeBSD version and CPU, then install it with `pkg install`, which fetches the dependencies from your configured repository:
+```bash
+pkg install ./amiberry-v8.6.0-freebsd15-amd64.pkg
+```
+
+These packages are built against the `quarterly` package branch, which is the default on FreeBSD. If your system uses `latest`, a dependency may have moved to a newer library version; use the ports package in that case.
+
+### Haiku
+
+Each release ships a Haiku (R1/beta) package for 64-bit x86 on the **[Releases](https://github.com/BlitterStudio/amiberry/releases)** page. Download the `.hpkg` and install it with `pkgman`, which pulls the dependencies in from HaikuPorts, or double-click the downloaded file:
+```bash
+pkgman install ./amiberry-v8.6.0-haiku-x86_64.hpkg
+```
+
+The package installs the binary into `/boot/system/bin`, its data into `/boot/system/data/amiberry` and a Deskbar entry under Applications. There is no Amiberry recipe in HaikuPorts, so the release package is the only supported way to install it. See [Compile from Source](Compile-from-source#haiku) to build it yourself.
 
 ## 📚 Documentation
 

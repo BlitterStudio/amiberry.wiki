@@ -21,18 +21,15 @@ This page collects common checks and links for diagnosing issues. If you do not 
 - Some handhelds run older kernels (for example, the Snapdragon 865 ships a 4.19 kernel) that support neither ADPF nor the uclamp frequency floor. On those devices no app can raise the CPU frequency from userspace — affinity pinning still applies, but it cannot lift the clock. If you still get stutter there, set the device's own power profile to **High performance** (or the equivalent), which is the only reliable fix.
 - To confirm which path was taken, check the log with `adb logcat | grep -iE 'amiberry|ADPF|Pinned|uclamp'`. You will see either `ADPF: hint session active...` or `Pinned emulation thread to N performance core(s)...`.
 
-### ARM64 JIT (Apple Silicon / AArch64 Linux / Android)
+### ARM64 JIT (Apple Silicon / AArch64 Linux / Android / Windows ARM64)
 
-- ARM64 JIT is supported on macOS (Apple Silicon), Linux (AArch64), and Android (AArch64).
-- Current ARM64 JIT builds include safety guards for known unstable startup blocks.
+- ARM64 JIT is supported on macOS (Apple Silicon), Linux (AArch64), Android (AArch64) and Windows (ARM64).
 - If a Workbench app/game hangs only with JIT enabled, test with JIT off first to confirm scope.
-- Use these environment variables only for diagnostics:
-  - `AMIBERRY_ARM64_GUARD_VERBOSE=1` enables detailed guard-learning logs.
-  - `AMIBERRY_ARM64_DISABLE_HOTSPOT_GUARD=1` disables optional hotspot logic, but does **not** bypass the fixed safety guard for known-bad startup range.
+- On Windows ARM64, a security policy such as VBS/HVCI or Arbitrary Code Guard (common in VMs) can deny the executable memory the JIT needs. Amiberry then logs `ARM64: Windows RWX allocation denied` and runs without JIT.
 
 #### Android-specific JIT notes
 
-- JIT code memory uses RWX (read-write-execute) anonymous mappings. If SELinux denies `PROT_EXEC`, a diagnostic hint is logged.
+- JIT code memory uses RWX (read-write-execute) anonymous mappings. If SELinux denies `PROT_EXEC`, the log contains `VM: SELinux may be denying PROT_EXEC memory on this Android build`.
 - On Android, run `adb logcat | grep -E 'amiberry|JIT|SELinux|avc'` to check for JIT-related issues.
 
 ### Wayland (Linux) stutter

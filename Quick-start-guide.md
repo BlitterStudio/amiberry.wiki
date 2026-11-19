@@ -6,7 +6,7 @@ Amiberry comes in two flavors:
 *   **Amiberry-Lite**: Optimized for older/slower hardware (RPi 3 or older). Lacks some advanced features but is faster on limited devices.
 
 ## Requirements
-*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, Arch), macOS, Windows 10/11, or Android.
+*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, Arch), macOS, Windows 10/11, Android, FreeBSD 14/15, or Haiku (R1/beta, x86_64). All builds are 64-bit; 32-bit hosts are not supported.
 *   **ROMs**: You need Amiga Kickstart ROM files (e.g., from Amiga Forever or Cloanto).
 
 ## Installation
@@ -76,6 +76,22 @@ brew install --cask amiberry
 3.  Run `Amiberry.exe`.
 
 Official portable ZIP releases include the `amiberry.portable` marker, so settings and managed content stay inside the extracted folder.
+
+### FreeBSD
+
+```bash
+pkg install amiberry
+```
+
+Each release also ships packages for FreeBSD 14 and 15 (amd64 and aarch64) on the [Releases](https://github.com/BlitterStudio/amiberry/releases) page, which can be newer than the ports tree. Download the one matching your FreeBSD version and CPU, then install it with `pkg install`, for example `pkg install ./amiberry-v8.6.0-freebsd15-amd64.pkg`. These packages are built against the `quarterly` package branch, which is the default on FreeBSD. If your system uses `latest`, use the ports package instead.
+
+### Haiku
+
+Each release ships a Haiku (R1/beta) package for 64-bit x86 on the [Releases](https://github.com/BlitterStudio/amiberry/releases) page. Download the `.hpkg` and install it with `pkgman`, which pulls the dependencies in from HaikuPorts, or double-click the downloaded file:
+
+```bash
+pkgman install ./amiberry-v8.6.0-haiku-x86_64.hpkg
+```
 
 ### Android 🤖
 

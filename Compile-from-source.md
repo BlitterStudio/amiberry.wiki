@@ -34,6 +34,21 @@ Install the packages used by the FreeBSD build:
 
         sudo pkg install cmake ninja pkgconf git sdl3 sdl3_image flac mpg123 ffmpeg webp png curl nlohmann-json libsysinfo libglvnd dbus libserialport enet portmidi libmpeg2 libpcap zstd
 
+### Haiku
+
+Amiberry builds on Haiku R1/beta for 64-bit x86. The release package is built on R1/beta6. Install the packages used by that build:
+
+        pkgman install cmake ninja git pkgconfig binutils coreutils gcc libsdl3_devel sdl3_image_devel flac_devel mpg123_devel libpng16_devel zlib_devel zstd_devel enet_devel portmidi_devel libmpeg2_devel nlohmann_json ffmpeg8_devel libwebp_devel curl_devel mesa_devel
+
+HaikuPorts has no `libserialport` package and no `libpcap` port that works for uaenet.device, so turn both features off:
+
+        cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/boot/system -DUSE_LIBSERIALPORT=OFF -DUSE_UAENET_PCAP=OFF
+        cmake --build build
+
+The `nlohmann_json` package installs its CMake config outside CMake's default search paths. If configuring fails to find it, point `nlohmann_json_DIR` at the directory that holds `nlohmann_jsonConfig.cmake` (search `/boot/system` for it). Native file dialogs are not built on Haiku; the built-in file browser is used.
+
+On Haiku, CMake installs data files under `data/`, documentation under `documentation/` and man pages under `documentation/man` of the install prefix, following Haiku's own layout. The release `.hpkg` is made by staging `cmake --install` into a `DESTDIR` and running `.github/scripts/haiku-package.sh <build-dir> <stage-dir> <output.hpkg>`.
+
 ### macOS
 
 Under macOS, you will need to install the required libraries. For example by using [Homebrew](https://docs.brew.sh/Installation):
@@ -176,9 +191,10 @@ cd android
 - On Android, CMake turns off these options:
   - `USE_VIDEOGRAB`, `USE_FFMPEG` and `USE_WEBP`
   - `USE_UAENET_PCAP` and `USE_UAENET_TAP`
-  - `USE_DBUS`, `USE_IPC_SOCKET` and `USE_GPIOD`
+  - `USE_IPC_SOCKET` and `USE_GPIOD`
   - `USE_LIBMPEG2` and `USE_MPG123`
   - `USE_PPC` and `USE_QEMU_PPC`
+- On Android, the app is built with `AMIBERRY_NO_IMGUI`: the launcher, in-game menu, dialogs and on-screen keyboard replace the built-in ImGui GUI.
 - **Windows hosts:** to stay under the Windows path-length limit, the FetchContent cache lives in a short path at the root of the same drive, such as `D:/.amiberry-fc/<hash>/<abi>-<buildtype>`. You can delete this folder at any time; the next configure fills it again. Other hosts keep the cache inside the source tree (`.fc/`).
 
 ### Clone with submodules
@@ -200,11 +216,10 @@ Amiberry builds on the following architectures:
 
 - **ARM64 (AArch64)** — Full JIT support for maximum performance
 - **x86-64 (AMD64)** — Full JIT support
-- **ARM 32-bit** — JIT support
 - **RISC-V 64-bit** — Interpreter only (no JIT)
 - **LoongArch64** — Interpreter only (no JIT)
 
-The architecture is auto-detected by CMake. No special flags are needed.
+The architecture is auto-detected by CMake. No special flags are needed. 32-bit hosts are not supported: CMake stops with an error when the target ABI does not have 8-byte pointers.
 
 ### Build Amiberry
 
@@ -238,15 +253,31 @@ The following options are enabled by default:
 - `USE_WEBP` - Use libwebp and libwebpdemux for ZZ9000 WebP stills and animations. Missing libraries leave WebP out. Disabled on Android and iOS.
 - `USE_PPC` - Enables PowerPC accelerator board support
 - `USE_QEMU_PPC` - Enables runtime loading of the optional QEMU-UAE PPC plugin
+- `USE_86BOX` - Use [86Box](https://github.com/86Box/86Box) for the x86 bridgeboards and the RTG graphics chips. It replaced PCem; the `USE_PCEM` option is gone, and setting it only prints a warning. Disabled on iOS.
+- `USE_86BOX_DYNAREC` - Build 86Box's x86 recompiler for the bridgeboard PCs. Needs `USE_86BOX`. It has one backend per binary, so CMake turns it off for macOS universal builds and for architectures without a backend (RISC-V, LoongArch). The bridgeboards then use the interpreter.
+- `USE_MPG123` - Use [mpg123](https://www.mpg123.de/) for MP3 decoding. Disabled on Android.
+- `USE_UAENET_TAP` - Use a TAP device for uaenet.device emulation (Linux only). Disabled on Android and iOS.
+- `USE_ZSTD` - Use Zstandard for CHD compressed disk images. Disabled on iOS.
+- `USE_IPC_SOCKET` - Use a local socket to control the emulator from another program (a Unix socket, or a named pipe on Windows). See [IPC socket support](IPC-Socket-support). Disabled on Android and iOS.
+- `USE_OPENGL` - Use the OpenGL back-end with shader support. Mutually exclusive with `USE_VULKAN`.
+- `WITH_STRIP` - Strip symbols from the Release binary.
 
 The following CMake options are disabled by default. You can choose to enable them, if you want to use them (note that some require extra libraries):
 - `USE_GPIOD `- Use [libgpiod](https://libgpiod.readthedocs.io/en/latest/) to control GPIO LEDs (Power, HDD, Floppy). Only makes sense on boards that have GPIO pins (e.g. Raspberry Pi). You will obviously need the library installed as well, to make use of this.
-- `USE_DBUS `- Enable [D-BUS](https://www.freedesktop.org/wiki/Software/dbus/) to control the emulator from another application. Useful if you have another front-end that you want to use, instead of Amiberry's own GUI.
-- `USE_OPENGL `- Use the OpenGL back-end with shader support.
-- `USE_VULKAN `- Use the Vulkan back-end for rendering (experimental). Mutually exclusive with `USE_OPENGL` — only one can be enabled at a time.
+- `USE_GLES` - Use OpenGL ES instead of desktop OpenGL, for embedded Linux without GLX. Only available together with `USE_OPENGL`.
+- `USE_VULKAN `- Use the Vulkan back-end for rendering (experimental). Mutually exclusive with `USE_OPENGL`. If both are set, CMake turns `USE_OPENGL` off.
 - `BUNDLE_SDL `- Bundle SDL3 shared libraries into Linux packages, useful for distributions that do not provide a new enough SDL3 package.
 - `WITH_OPTIMIZE `- Generates the most optimal march and/or mcpu flags for your cpu.
 - `WITH_LTO `- Uses Link Time Optimizations. Will take a lot of time. EXPERIMENTAL!
+- `WITH_PGO_GENERATE` and `WITH_PGO_USE` - Generate, then use, profile data for Profile-Guided Optimization. `PGO_PROFILE_DIR` names the directory that holds the profile data.
+- `AMIBERRY_NATIVE_APPLE_UI` - Build the native Apple UI layer (Swift) into the app, in place of the built-in ImGui GUI. macOS and iOS only, and it cannot be combined with `USE_VULKAN`.
+- `AMIBERRY_NO_IMGUI` - Build without the built-in ImGui GUI, so the platform's own UI takes its place. Only the Android app uses it; CMake stops with an error on other platforms.
+
+#### Maximum input devices
+
+`MAX_INPUT_DEVICES` is a preprocessor define, not a CMake option. It sets how many input devices of each type (joysticks, mice, keyboards) the configuration holds, and defaults to 20. A lower value makes the in-memory configuration smaller. Valid values are 4 to 32; the build fails outside that range. For example:
+
+      cmake -B build -DCMAKE_C_FLAGS=-DMAX_INPUT_DEVICES=8 -DCMAKE_CXX_FLAGS=-DMAX_INPUT_DEVICES=8
 
 #### QEMU-UAE PPC plugin
 
@@ -294,6 +325,6 @@ More documentation regarding packaging with CPack can be found [here](https://cm
 
 Release AppImages are built with `packaging/appimage/build-appimage.sh`, which builds Amiberry with `BUNDLE_SDL=ON`, runs the behavioral tests, stages the install tree into an AppDir, verifies it, and writes the AppImage plus its `.zsync` file:
 
-    bash packaging/appimage/build-appimage.sh --version 8.4.1 --channel stable --output-dir dist
+    bash packaging/appimage/build-appimage.sh --version 8.6.0 --channel stable --output-dir dist
 
 The script must run on a native `x86_64` or `aarch64` host and downloads its pinned tools (linuxdeploy, appimagetool, the type-2 runtime, zsync and the QEMU-UAE plugin) with checksum verification. Official images are built on Ubuntu 22.04, which sets their glibc 2.35 compatibility floor; an image built on a newer distribution will not run on older ones. Run `bash packaging/appimage/build-appimage.sh --help` for all options.
