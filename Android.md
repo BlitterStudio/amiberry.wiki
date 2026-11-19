@@ -1,6 +1,6 @@
 # Amiberry for Android
 
-Amiberry runs on Android phones, tablets, handhelds, Android TV boxes and Chromebooks. The Android version uses the same emulation core as the desktop builds. It adds a touch-friendly launcher app, touch controls and gamepad shortcuts. The full Amiberry GUI is still available when you need it.
+Amiberry runs on Android phones, tablets, handhelds, Android TV boxes and Chromebooks. The Android version uses the same emulation core as the desktop builds. It has its own launcher with a Library of machines and media, a machine editor, an in-game menu, an on-screen Amiga keyboard, touch controls and gamepad shortcuts. It is built without the desktop's built-in (Dear ImGui) GUI, so the [Amiberry GUI](GUI-Quickstart) pages of this wiki do not apply to it.
 
 > [!IMPORTANT]
 > **Availability: Closed Testing, Ko-fi members only**
@@ -22,7 +22,7 @@ Amiberry runs on Android phones, tablets, handhelds, Android TV boxes and Chrome
 | Android version | Android 10 (API 29) or newer |
 | CPU | 64-bit ARM (`arm64-v8a`) or `x86_64` (Chromebooks, PC-based devices, emulators). 32-bit ARM devices are not supported. |
 | JIT | Available. ARM64 is the main target. |
-| Kickstart ROM | Required. No ROMs or Amiga software come with the app. See [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS)). |
+| Kickstart ROM | Recommended. Without one, a model that needs only a Kickstart starts on the free AROS ROM that comes with the app. The CD32 and CDTV need their own ROMs. No Amiga ROMs or software come with the app. See [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS)). |
 
 The same app runs on Android TV (it shows up in the TV launcher) and on ChromeOS.
 
@@ -30,10 +30,10 @@ The same app runs on Android TV (it shows up in the TV launcher) and on ChromeOS
 
 1. Install Amiberry from Google Play (see the availability note above).
 2. Start it. The first time you launch it, and after each update, Amiberry unpacks its data files behind the splash screen. This takes a moment.
-3. Import a Kickstart ROM: open **Files** → **ROMs**, tap **+** (**Import**), then choose **Import files** or **Import folder**.
-4. Go to **Home**, choose a **Launch Mode** (**WHDLoad**, **Disk**, **CD** or **Recent**), pick a model and your media, then tap **Start**.
+3. Import your Kickstart ROMs: open the **Kickstart ROMs** page in the Library (under **System**), tap **Import ROMs…** and pick the files. If your ROMs come from Amiga Forever, import its `rom.key` file too. Until you import ROMs or dismiss it, the Library also shows a **No Kickstart ROMs** notice with an **Import ROMs…** button.
+4. Play something. Open a disk, CD or WHDLoad file from a **Media** shelf and tap **Play**, tap **Play a File…** in the top bar to pick a file, or tap **New Machine** (+) to set up a machine from a model.
 
-If Amiberry can't recognize any Kickstart ROM, you can't start a Quick Start launch. **Home** lists the ROMs it found, how many it recognized, and which common models (A500, A600, A1200, CD32) still lack a ROM.
+The **Kickstart ROMs** page lists each model and whether its ROM is installed. A model without its ROM is marked **ROM not installed**. It boots AROS in the meantime, except the CD32 and CDTV, which need their own ROMs.
 
 ## Storage and file access
 
@@ -45,44 +45,50 @@ Amiberry keeps all of its files in its app storage folder:
 /storage/emulated/0/Android/data/com.blitterstudio.amiberry/files/
 ```
 
-The **Files** screen shows this path at the top, with a **Copy path** button. You can copy files into these folders with a file manager or over USB instead of using the import buttons:
+**App Settings** → **Advanced** → **Storage** shows this path. You can copy files into these folders with a file manager or over USB instead of using the import buttons:
 
 | Folder | Contents |
 |---|---|
-| `ROMs` | Kickstart ROMs (`.rom`, `.bin`, `.a500`, `.a1200`, …) |
-| `Floppies` | Floppy images (`.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.gz`) |
+| `ROMs` | Kickstart ROMs (`.rom`, `.bin`, `.a500`, `.a1200`, …) and the Amiga Forever `rom.key` |
+| `Floppies` | Floppy images (`.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.gz`, `.7z`) |
 | `HardDrives` | Hard drive images (`.hdf`, `.hdi`, `.vhd`) |
 | `CDROMs` | CD images (`.iso`, `.cue`, `.chd`, `.nrg`, `.mds`) |
 | `LHA` | WHDLoad game archives (`.lha`, `.lzx`, `.lzh`) |
 | `RP9` | [RP9 packages](RP9-Packages) |
-| `Configurations` | `.uae` configuration files |
+| `Configurations` | `.uae` configuration files, one per saved machine |
 | `SaveStates`, `Screenshots`, `InputRecordings`, `NVRAM`, `Videos` | Created while you use the emulator |
 | `Visuals/Shaders`, `Visuals/Themes`, `Visuals/Bezels` | Custom shaders, GUI themes and bezels |
 | `Controllers` | Controller mapping files |
 | `WHDBoot` | WHDLoad booter support files. Kickstarts in `WHDBoot/save-data/Kickstarts` are also detected. |
 
-Each file list also scans the storage root, so files you drop straight into `files/` still show up.
+Each media shelf also lists supported files you drop straight into `files/`.
+
+**App Settings** → **Advanced** → **Folders** has a **Choose…** button for each content folder and a **Reset to default** button. The Library and the file pickers follow the change at once, and the emulator reads the same setting at its next start.
 
 Android doesn't use [portable mode](Amiberry-directories#if-you-want-to-keep-the-portable-mode-behavior), and `amiberry.conf` is kept in a separate app-private settings folder. See [Amiberry Directories](Amiberry-directories#android).
 
 ### All Files Access
 
-Amiberry doesn't ask for storage permission on startup. On Android 11 and newer, a **Limited file access** banner appears on **Home** and **Files** until you grant **All Files Access**:
+Amiberry doesn't ask for storage permission on startup, and the Library works without it.
 
-- **Without it**, Amiberry works only with its own app storage folder. The import buttons still work, because they use the Android file picker and copy the chosen files into the app folder.
-- **With it**, configurations and the full Amiberry GUI can use ROM and disk image files anywhere on your device storage.
+- **Without it**, Amiberry works only with its own app storage folder and with files you pick. The import buttons still work, because they use the Android file picker and copy the chosen files into the app folder.
+- **With it**, machines can use ROM, disk and hard drive files anywhere on your device storage, and Amiberry's own storage browser works.
 
-Tap **Grant Access** to open the Android permission screen.
+The storage browser lists internal storage, Downloads and USB drives. It opens from **Import** → **Browse device storage**, and on devices with no Android file picker (Google TV) it replaces the picker. When it needs the permission, Amiberry explains why and opens the Android permission screen. The browser opens by itself when you come back with the access granted. **App Settings** → **Advanced** → **Storage** says whether All Files Access is granted.
 
 ### Importing files
 
-- **Import files** copies one or more picked files into the folder for the current category.
-- **Import folder** scans a folder, including its subfolders, and imports every supported file. Afterwards you see how many files were imported and how many were unsupported or failed. Files with the same name are renamed instead of overwritten.
+- **Import** on a media shelf has **Import files**, **Import folder** and **Browse device storage**.
+  - **Import files** copies one or more picked files into the folder for their type, whichever shelf is open. An `.adf` goes to `Floppies` and an `.lha` to `LHA`.
+  - **Import folder** scans a folder, including its subfolders, and imports every supported file. Afterwards you see how many files were imported and how many were unsupported or failed. Files with the same name are renamed instead of overwritten.
+  - An `.lha` or `.lzh` archive without a `.slave` file is not a WHDLoad game. Amiberry warns about it after the import.
+- **Play a File…** imports one file and starts it. It takes disk, CD and WHDLoad files, `.rp9` packages and `.uae` configurations.
 - **Open with / Share:** you can open supported files with Amiberry from a file manager or another app.
   - `.uae` files are imported into `Configurations` and loaded.
   - `.rp9` packages are imported and launched.
   - Floppy images start on an A500, CD images on a CD32, and `.lha` archives through the WHDLoad booter.
   - ROMs and hard drive images are only imported.
+  - If a game is already running, quit it from its menu first.
 
 ### Backup
 
@@ -90,84 +96,128 @@ Android's backup and device-transfer feature saves only your `Configurations` an
 
 ## The launcher
 
-The launcher has four main screens: **Home**, **Settings**, **Files** and **Configs**. On phones they're in a bottom bar, and on large screens in a side rail. **About** opens from the info button on **Home**.
+The app opens to the **Library**. It lists your saved machines, your media and your Kickstart ROMs, one list at a time. On a phone, the filter button at the top left of the Library chooses the list. In a window at least 600 dp wide (a tablet held upright, a Chromebook, a TV), the lists are shown in a side panel. From 840 dp (a landscape tablet, a wide Chromebook window, Android TV), the machine list also shows the selected machine's summary and actions in a second pane. A phone held sideways keeps the phone layout.
 
-### Home (Quick Start)
+The top bar has **Play a File…**, **New Machine**, **Search** and the **App Settings** gear.
 
-- **Launch Mode** selects what to start:
-  - **Disk**: model, plus floppy images for **DF0** and **DF1**.
-  - **CD**: a CD image (CD32/CDTV).
-  - **WHDLoad**: an `.lha` game, configured automatically by the [WHDLoad booter](WHDLoad-Auto-booting).
-  - **Recent**: your most recent launches. Tap one to start it again.
-- **Amiga Model** lists only the models you have a recognized Kickstart ROM for: A500, A500+, A600, A1000, A2000, A1200, A3000, A4000, CD32 and CDTV.
-- **Current Settings** sums up the model, CPU, chipset, memory, media and controls this launch will use.
-- **Start** launches the emulator.
+### Library
 
-For WHDLoad games, a per-game `.uae` file wins over the WHDLoad database. Your Android control settings (on-screen controls, keyboard toggle button) are kept unless that per-game file sets them.
+The list filter has three groups:
 
-### Settings
+- **Machines**: **All Machines**, and one entry for each category your machines use.
+- **Media**: **Recent**, **Floppy Disks**, **CDs**, **WHDLoad** and **Hard Drives**.
+- **System**: **Kickstart ROMs**.
 
-The **Settings** screen edits a configuration and has seven tabs:
+**Search** filters the list you are looking at. If Android stopped Amiberry while a game was in the background, the Library shows a **Resume last session** card with **Resume** and **Discard**.
 
-| Tab | Options |
+#### Machines
+
+A machine is a saved configuration. Each card shows the machine's name, category and a summary of its model, CPU, chipset and memory.
+
+- Tap a card to open the machine in the editor.
+- Tap the play button to start it.
+- Long-press a card, or use its more-options button, for **Rename**, **Duplicate**, **Share** and **Delete**. **Share** is not offered on TV.
+
+**New Machine** lists the models. A model is marked **boots AROS** or **ROM not installed** when its Kickstart is missing. A new machine starts from the model's preset and from your defaults in **App Settings**. Set a **Category** when you save it, and the Library groups machines by category.
+
+#### Media shelves
+
+Each shelf lists the files of one kind from its folder: **Floppy Disks**, **CDs**, **WHDLoad** and **Hard Drives**. **Import** adds files. Tap a file for its actions:
+
+- **Play** starts a disk in an A500 (or in another model with a floppy drive when no A500 can start), a CD in a CD32 or CDTV, and a WHDLoad archive through the [WHDLoad booter](WHDLoad-Auto-booting), which chooses the hardware.
+- **Play in…** loads one of your saved machines and puts the disk in DF0 or the CD in its CD drive. Its hardware, hard drives and other disks stay as saved. WHDLoad archives don't have this action.
+- **Delete** removes the file.
+
+Hard drive images can only be deleted here. Mount them in a machine's **Storage** page.
+
+If the WHDLoad files a game needs are missing, Amiberry offers to download them before it plays. You can also download them from **App Settings**. A per-game `.uae` file wins over the WHDLoad database. Your port choices and on-screen controls replace the ports the booter assigns, unless the per-game file sets them.
+
+**Recent** lists what you played. Tap an entry to play it again, or open its actions to **Play in…** a machine or remove it. An entry is dimmed when a file it uses is gone or when its Kickstart is not installed. **Clear Recent** empties the list. The files themselves stay.
+
+#### Kickstart ROMs
+
+This page shows which models can start with the ROMs you have, an **Import ROMs…** button, and the ROM files in the `ROMs` folder, each with a delete action. The built-in AROS ROM can't be deleted. To use Amiga Forever ROMs, import its `rom.key` file with them.
+
+### Machine editor
+
+The editor has seven pages. On a phone, the page list comes first and **Back** returns to it. On wide windows and TV, the pages are listed down the left. A page with unsaved edits has a dot.
+
+| Page | Contents |
 |---|---|
-| **CPU** | Model Preset, CPU Model (68000–68060), Fastest Possible, More Compatible, 24-bit Addressing, FPU, JIT Cache |
-| **Chipset** | OCS / ECS Agnus / ECS Denise / Full ECS / AGA, Immediate Blitter, Cycle-Exact, NTSC, Collision Level |
-| **Memory** | Chip RAM, Slow RAM (Trapdoor), Fast RAM (Zorro II), Z3 Fast RAM (Zorro III, needs 32-bit addressing) |
-| **Display** | Resolution, Correct Aspect Ratio, Auto-Crop, Integer Scaling, Native Shader, plus the launcher's App Theme and Material You colors |
-| **Sound** | Sound Output, Sample Rate, Stereo Mode |
-| **Input** | Port 0 / Port 1 devices, On-Screen Joystick, On-Screen Keyboard Button, Include Numeric Keypad, On-Screen Keyboard Toggle Button, Left Analog Stick as Mouse |
-| **Storage** | Kickstart ROM, floppy drives DF0–DF3 (with drive type), CD image, hard drive images (read-only and boot priority) |
+| **Overview** | **Amiga model**, **Compatibility**, the machine's name and description, the **Kickstart ROM**, a memory summary and the DF0 and DF1 drives |
+| **Hardware** | CPU, FPU, chipset, memory, ROMs, RTG board, expansion boards and accelerator board. Expert options are in collapsed **Advanced** sections. |
+| **Display & Sound** | Resolution, correct aspect ratio, auto-crop, scaling, native shader, bezel, volumes and drive sounds |
+| **Input** | Port devices, the left stick as mouse, on-screen controls, custom controls, keyboard shortcuts and the parallel port adapter |
+| **Storage** | Kickstart ROM, floppy drives DF0 to DF3 with their drive type, CD image, hard drives and the disk swapper |
+| **Ports & Misc** | Status line, copy protection dongle, startup, host integration, write protection, compatibility and debugging options |
+| **All Settings** | Every option the launcher can edit, grouped as the emulator groups them, with a search field and an **Only changed** switch |
 
-- **Presets** applies a group of settings in one tap: **Compatibility**, **Balanced**, **Performance**, **Pixel Perfect** or **Touch Controls**.
-- Combinations that can't work are fixed for you, and a **Settings adjusted** note lists what changed. For example, AGA needs a 68020 or newer CPU, JIT needs a 68020 or newer CPU and 32-bit addressing, and Cycle-Exact turns off JIT.
+- **Amiga model** sets the CPU, chipset and memory to the model's defaults. **Compatibility** sets how exactly the preset emulates the machine, from **Best compatibility (cycle-exact)** and **Good compatibility (approximate)** to **Less compatible (faster CPU)**, **Low compatibility (fastest CPU)** and **Low compatibility (JIT)**. A model offers the levels that apply to it, and a new machine starts at the approximate level where the model has one. If you edit a setting the level sets, **Compatibility** shows **Custom (edited)**.
+- Changing the model keeps the inserted disks and CD. A medium the new model has no drive for is ejected, and a message offers **Undo**.
+- Combinations that can't work are fixed for you, and a **Settings adjusted** note lists what changed. For example, AGA needs a 68020 or newer CPU.
 - **Native Shader** offers the built-in shaders (`none`, `tv`, `pc`, `lite`, `1084`) plus any `.glslp` or `.glsl` files in `Visuals/Shaders`. It applies to native Amiga screens only, not to RTG screens.
-- Save with the **Save** icon or with **Save As…**. **Review Changes** shows what you changed before you save.
-- The **⋮** menu has **Advanced**, which opens the full Amiberry GUI (see below).
+- **Expansion boards** on the **Hardware** page can add, configure and remove boards. Boards are built when the emulation starts.
+- **Input** → **Custom controls** maps the controls of a joystick port to Amiga actions, alone or with the hotkey held.
+- **Storage** → **Hard drives** can mount a host folder where it is, an archive, a hardfile with its geometry, controller and unit, a CD drive and a tape drive. **Create hardfile** makes a raw or dynamic VHD image in `HardDrives`. Each drive has **Properties** and **Remove**. Physical drives can't be mounted, because Android gives apps no raw access to block devices. Mounting a device folder needs [All Files Access](#all-files-access).
+- **Storage** → **Disk swapper** holds the disk list that the in-game menu's swapper uses.
 
-### Files
+The top bar has **Save** and a **⋮** menu with **Review changes**, **Save as…**, **Revert** and **Quick setups…**. The save dialog takes a name, a description and a category. A name can't contain `/`, `\` or `:` or start with a dot.
 
-**Files** has one tab per category: **ROMs**, **WHDLoad**, **Floppies**, **Hard Drives** and **CDs**. Each tab lists the matching files, has **+** to import more, and lets you delete files. A search box appears once a list has more than a few entries.
+- **Review changes** lists what you changed from the saved file. For a new machine it lists the changes from the model's preset. Each entry has **Revert**, and **Discard all** undoes everything.
+- **Quick setups** apply a group of settings in one tap: **Pixel perfect** (integer scaling with resolution autoswitch) or **Touch controls** (the on-screen joystick and keyboard).
+- **Start** launches the machine. If you have unsaved changes, Amiberry asks whether to save them first.
 
-### Configs (Saved Configurations)
+### App Settings
 
-**Configs** lists the `.uae` files in `Configurations`, newest first. You can search and filter the list with **All**, **Described** and **Recent**. Each configuration has these actions:
+The gear in the Library opens **App Settings**. It has these pages, and a search field that covers all of them:
 
-- **Launch**: start it with your current Android control settings.
-- **Edit Config**: open it in **Settings**.
-- **Edit in Advanced mode (ImGui)**: open it in the full Amiberry GUI.
-- **Share**, **Duplicate** and **Delete**.
+| Page | Contents |
+|---|---|
+| **Appearance** | The emulator's visual settings, **App theme** (follow system, light or dark) and **Use Material You colors** on Android 12 and newer |
+| **Defaults for new machines** | Controller and mouse defaults, default shortcut keys, display and sound defaults, **Remembered controls**, and **WHDLoad** with the **Download WHDLoad files** button |
+| **Advanced** | Logging, **Folders**, the **Storage** location, the **Library** options (show the Kickstart ROM advice again, **Clear Recent**) and other `amiberry.conf` settings |
+| **About & Licences** | The version, links to the source code, this wiki, Discord and the [privacy policy](https://amiberry.com/privacy-policy), credits, the license and a **Support info** block |
 
-### About
+Changes to emulator settings are written to `amiberry.conf` at once. See [amiberry.conf options](Amiberry.conf-options).
 
-**About** shows the version, links to the source code, this wiki, Discord and the [privacy policy](https://amiberry.com/privacy-policy), and a **Support Info** block. **Copy support info** copies the app version, Android version, CPU ABI, device model, whether All Files Access is granted, and the storage path. Paste this into bug reports.
+**Copy support info** copies the app version, Android version, CPU ABI, device model, whether All Files Access is granted, and the storage path. Paste this into bug reports.
 
-## The full Amiberry GUI (Advanced mode)
+**Remembered controls** are the port devices and on-screen controls the machines you ran last used. A new machine starts from them, and **Reset to the device's defaults** clears them.
 
-The Android launcher covers the common settings. Everything else lives in the same full Amiberry GUI the desktop builds use. You can open it three ways:
+## The in-game menu
 
-- **Settings** → **⋮** → **Advanced**
-- **Configs** → a configuration → **Edit in Advanced mode (ImGui)**
-- During emulation, using the shortcuts described in [Opening the GUI during emulation](#opening-the-gui-during-emulation)
+The in-game menu replaces the desktop GUI during emulation. Open it with:
 
-The [Amiberry GUI](GUI-Quickstart) pages in this wiki apply to it, with these Android differences:
+- The Android **Back** button or gesture. If the on-screen keyboard is open, Back closes it first.
+- A **two-finger swipe down** on the screen.
+- **Start** or **Guide** on a game controller. If you choose Start as the on-screen keyboard toggle button, Start toggles the keyboard instead and Guide still opens the menu.
+- **F12** on a physical keyboard. To use another key, change **Open settings** on the **Input** page of the machine editor (under **Keyboard shortcuts**), or its default in **App Settings** → **Defaults for new machines**.
 
-- Amiberry always runs fullscreen, so the windowed-mode options don't apply.
-- Portable mode and the built-in updater aren't available. Updates come through Google Play.
-- The GUI is sized at about 70% of the automatic DPI scale by default. Change it with **GUI scale** (50–200%) in [Global Settings](GUI-Global-Settings).
-- When you tap a text field, the Android on-screen keyboard opens.
+The media and save state hotkeys open the menu at the matching page. Emulator messages and the missing-disk requester (**Locate…**, **Skip**, **Eject**) also appear as native dialogs.
 
-To return to the launcher, choose **Quit** in the GUI. The emulator closes and the launcher appears again.
+| Item | What it does |
+|---|---|
+| **Resume** | Closes the menu and continues |
+| **Pause** | Closes the menu with the emulation paused |
+| **Drives** | Inserts and ejects floppy disks and CDs, and fills or clears the disk swapper slots |
+| **Save states** | Saves and loads numbered slots, which show a screenshot and the save time. **Save state as…** and **Load state…** use named state files. |
+| **Controls** | Shows the Port 1 and Port 2 devices with **Swap ports**, switches the on-screen joystick and keyboard, **Show keyboard**, **Mouse speed** and **Analog joy-mouse speed** |
+| **Settings** | Volume, Paula volume, CD volume, CPU speed, native shader and auto-crop. These changes apply to the session only. |
+| **All settings** | Every machine setting that can change while it runs. Changes that need a reset or restart wait until you apply them with **Reset with changes** or **Restart with changes**. |
+| **Reset**, **Hard reset** | Restart the Amiga. Both ask first. |
+| **Quit to launcher** | Stops the emulation and returns to the Library. It asks first. |
+
+Saving over a used state slot or a named state also asks first. Port changes in **Controls** apply to the session. The on-screen controls you switch there are kept for the next launch.
 
 ## Controls during emulation
 
 ### Touch controls
 
-With a touchscreen, the default setup puts the **mouse on port 0** and the **On-Screen Joystick on port 1**:
+With a touchscreen, the default setup puts the **mouse on Port 1** and the **On-screen joystick on Port 2**:
 
 - **On-screen joystick** (bottom left): an arcade-style stick. Drag the knob to move it.
 - **Fire buttons** (bottom right): two buttons for fire 1 and fire 2. Multi-touch works, so you can move and fire at the same time.
-- **Keyboard button**: the green **KB** button next to the fire buttons shows or hides the on-screen keyboard. Hide it with **On-Screen Keyboard Button** on the **Input** tab.
+- **Keyboard button**: the green **KB** button next to the fire buttons shows or hides the on-screen keyboard. Hide it with **Keyboard button on the on-screen joystick** on the **Input** page.
 
 Touches outside the on-screen controls work like a **laptop trackpad**. The Amiga pointer moves relative to your finger, not to the spot you touch:
 
@@ -178,36 +228,35 @@ Touches outside the on-screen controls work like a **laptop trackpad**. The Amig
 | Tap, then touch again quickly and drag (or hold) | Hold the left button and drag |
 | Two-finger tap | Right click |
 | Hold two fingers still, then drag | Hold the right button and drag |
-| Swipe two fingers down | Open the Amiberry GUI |
+| Swipe two fingers down | Open the in-game menu |
 
 The on-screen controls need a touchscreen. On devices without one, Amiberry turns them off automatically.
 
-### Opening the GUI during emulation
+### Android TV
 
-- The Android **Back** button or gesture. If the on-screen keyboard is open, Back closes it first.
-- A **two-finger swipe down** on the screen.
-- **Start** or **Guide** on a game controller. If you choose Start as the on-screen keyboard toggle button, Start toggles the keyboard instead and Guide still opens the GUI.
-- **F12** on a physical keyboard. To use another key, change **Open GUI** in [Miscellaneous](GUI-Misc#open-gui).
+On a new installation, Android TV starts without the touch overlays. The on-screen joystick and the KB button are off, and Port 2 is set to a controller. While no controller is connected, the remote's D-pad moves the Port 2 joystick and OK fires. Back still opens the in-game menu. Connecting a controller hands Port 2 back to it. A one-time hint tells you this.
 
 ### On-screen keyboard
 
-The on-screen keyboard is a full Amiga keyboard. **Include Numeric Keypad** adds the keypad and makes the keys smaller so everything fits.
+The on-screen keyboard is a native Amiga keyboard that shows over the running game. **Include numeric keypad** adds the keypad and makes the keys smaller so everything fits.
 
-- Open it with the **KB** touch button or the controller toggle button. By default the toggle is **Left stick (L3)**. Change it with **On-Screen Keyboard Toggle Button** on the **Input** tab. Choose **None** to give that button back to the game.
+- Open it with the **KB** touch button, **Show keyboard** in the in-game menu, or the controller toggle button. By default the toggle is **Left stick (L3)**. Change it with **On-screen keyboard toggle button** on the **Input** page. Choose **None (disabled)** to give that button back to the game.
+- Modifier keys such as Shift stay down after you tap them and come up after the next key.
 - With a controller, the D-pad or left stick moves between keys, **South** (A / Cross) presses the selected key, and **East** (B / Circle) closes the keyboard.
-- **Back** always closes the keyboard.
+- **Back** and the red **Hide** key above the arrow keys also close it.
+- In portrait, the keyboard docks at the bottom and the Amiga picture moves up above it.
 
 ### Game controllers
 
-Bluetooth and USB controllers are supported. Assign them to a port as **Joystick 0** or **Joystick 1** on the **Input** tab. For detailed mapping, see [Setting up Input Controllers](Setting-up-Input-Controllers) and the [Input Mapping Guide](Input-Mapping-Guide).
+Bluetooth and USB controllers are supported. Assign them to a port as **Controller 1** or **Controller 2** in **Port 1 device** or **Port 2 device** on the **Input** page. For detailed mapping, see [Setting up Input Controllers](Setting-up-Input-Controllers) and the [Input Mapping Guide](Input-Mapping-Guide).
 
-**Left Analog Stick as Mouse** lets one controller handle both mouse and joystick:
+**Port 2 left stick as mouse** lets one controller handle both mouse and joystick:
 
 - The left stick moves the Amiga mouse pointer.
 - **L1** and **R1** are the left and right mouse buttons.
-- The D-pad and face buttons stay on the port 1 joystick.
+- The D-pad and face buttons stay on the Port 2 joystick.
 
-This option only appears when a controller is on **port 1** and the mouse is on **port 0**.
+This option only appears when a controller is on Port 2 and the mouse is on Port 1.
 
 ### Physical mouse and keyboard
 
@@ -222,8 +271,8 @@ This option only appears when a controller is on **port 1** and the mouse is on 
 
 - On ARM64 devices, **JIT** gives the biggest speed boost for 68020+ configurations. It doesn't work with cycle-exact or 24-bit addressing.
 - On big.LITTLE devices, Amiberry keeps the emulation on the fast CPU cores. It uses ADPF on Android 12+ and core pinning otherwise. See [Troubleshooting](Troubleshooting#android-cpu-performance-handhelds--biglittle) and the `use_adpf` option in [amiberry.conf options](Amiberry.conf-options#use_adpf).
-- If performance is poor, start with the **Compatibility** or **Balanced** preset, use a simpler shader, and avoid high RTG resolutions.
-- Sending Amiberry to the background pauses emulation and sound. Both resume when you return to it.
+- If performance is poor, lower the machine's **Compatibility** level to **Less compatible (faster CPU)** or **Low compatibility (JIT)**, use a simpler shader, and avoid high RTG resolutions.
+- Sending Amiberry to the background pauses emulation and sound. Both resume when you return to it. Amiberry also saves the session at that point. If Android stops the app, the Library offers **Resume last session** the next time you open it.
 
 ## Differences from the desktop builds
 
@@ -231,25 +280,29 @@ These features are not available on Android:
 
 | Feature | Notes |
 |---|---|
+| Built-in (Dear ImGui) GUI | Not included. The launcher, the machine editor, the in-game menu and App Settings replace it. |
 | CD32 Full Motion Video (MPEG) cartridge | MPEG decoder not included on Android |
 | MP3 decoding | MP3 audio tracks in CUE images and the ZZ9000 MP3/MHI decoders are unavailable |
 | ZZ9000 FLAC, Vorbis, WebP, MPEG-2, WebM and Matroska | FFmpeg and libwebp are not included; the ZZ9000 offers JPEG/PNG and MPEG-1 only |
 | Genlock video and camera input | `USE_VIDEOGRAB` and FFmpeg are off |
 | `uaenet` (pcap/TAP) networking | Not supported. The built-in SLIRP stack and `bsdsocket.library` are still included. |
 | MIDI | No host MIDI backend |
+| Physical drives as hard drives | Android gives apps no raw access to block devices |
 | PowerPC accelerator boards / [QEMU-UAE PPC plugin](QEMU-UAE-PPC-Plugin) | Not supported |
 | [D-Bus](DBUS-support) | Linux only |
 | [IPC socket](IPC-Socket-support) | Desktop only (Linux, macOS, FreeBSD, Windows) |
 | [GPIO LEDs](Using-GPIO-pins-for-LEDs) | Linux only |
 | Portable mode, built-in updater, windowed mode | Not applicable |
 
+Options for host windows, devices, serial ports, MIDI and PowerPC do not apply on Android, and the editor does not show them.
+
 When the display reports only its native resolution, Amiberry adds extra RTG (Picasso96) screen modes up to 2560×1440. These modes have an `ANDROID` suffix in the mode list.
 
 ## Troubleshooting
 
-- **"Emulator stopped unexpectedly"**: the launcher shows this when the emulator crashed during the last session. Tap **Copy Diagnostics** and include the copied text in your bug report, together with **About** → **Copy support info**.
+- **"Emulator stopped unexpectedly"**: the launcher shows this when the emulator crashed during the last session. Tap **Copy diagnostics** and include the copied text in your bug report, together with **App Settings** → **About & Licences** → **Copy support info**.
 - **"Setup failed"** at startup means the data files couldn't be unpacked, usually because the device is low on storage. Free some space and tap **Retry**.
-- **A model is missing from Quick Start**: Amiberry didn't recognize the Kickstart ROM for it. Check the ROM summary on **Home**, and see [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS)).
+- **A machine is marked "ROM not installed"**: Amiberry didn't recognize a Kickstart ROM for that model. Check the **Kickstart ROMs** page in the Library, and see [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS)). Until you import it, the machine boots AROS where AROS can stand in, and the CD32 and CDTV won't start.
 - **Logs:** connect the device with USB debugging enabled and run `adb logcat | grep -iE 'amiberry|SDL'`. For JIT and CPU-performance logs, see [Troubleshooting](Troubleshooting).
 - Report bugs on [GitHub Issues](https://github.com/BlitterStudio/amiberry/issues) or on [Discord](https://discord.gg/wWndKTGpGV).
 
