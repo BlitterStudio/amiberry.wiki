@@ -11,6 +11,7 @@ Use the [Custom Controls](GUI-Custom) panel to bind a controller button to one o
 - Map Joy2 directions/buttons to a spare controller for two-player games.
 - Map mouse buttons/directions to a controller for mouse-driven titles.
 - Trigger keyboard keys (e.g., function keys or ESC) from a controller.
+- Run emulator actions (quick save state, pause, reset, Disk Swapper) from a controller button.
 
 ## Available events
 
@@ -97,21 +98,11 @@ Use the [Custom Controls](GUI-Custom) panel to bind a controller button to one o
 
 ### Qualifier and keys
 - `Qualifier Special (END)`
-- `F1`
-- `F2`
-- `F3`
-- `F4`
-- `F5`
-- `F6`
-- `F7`
-- `F8`
-- `F9`
-- `F10`
+- `F1` to `F10`
 - `ESC`
 - `Tab`
 - `CTRL`
 - `Caps Lock`
-- `Lower Greater`
 - `Left Shift`
 - `Left Alt`
 - `Left Amiga`
@@ -126,3 +117,76 @@ Use the [Custom Controls](GUI-Custom) panel to bind a controller button to one o
 - `Help`
 - `Del`
 - `Backspace`
+- `Return`
+- `A` to `Z`
+- `Numpad Enter`
+- `Numpad 0` to `Numpad 9`
+- `Numpad Period`
+- `Numpad Plus`
+- `Numpad Minus`
+- `Numpad Multiply`
+- `Numpad Divide`
+- `Numpad Left Parenthesis`
+- `Numpad Right Parenthesis`
+- `Back Quote`
+- `1` to `9`, `0`
+- `Minus`
+- `Equals`
+- `Backslash`
+- `Left Bracket`
+- `Right Bracket`
+- `Semicolon`
+- `Single Quote`
+- `Comma`
+- `Period`
+- `Slash`
+
+### Mouse wheel
+- `Mouse Wheel Down`
+- `Mouse Wheel Up`
+
+### Emulator and machine (special events)
+These trigger emulator actions instead of Amiga input.
+
+- `Enter GUI`
+- `Quit emulator`
+- `Shutdown System`: quits Amiberry and powers off the host with `sudo poweroff`, which needs passwordless sudo. It is not offered on macOS and iOS. A configuration that names it there falls back to the control's default
+- `Pause emulation`
+- `Reset emulation`
+- `Hard reset emulation`
+- `Activate Cartridge`
+- `Quick save state`
+- `Quick restore state`
+- `Save state`
+- `Restore state`
+- `Screenshot (file)`
+- `Paste from host clipboard`
+- `Warp mode`
+- `Toggle JIT`
+- `Toggle JIT FPU`
+- `Auto Crop`
+- `On-screen keyboard`
+- `Toggle window/full-window`
+- `Toggle between mouse grabbed and un-grabbed`
+- `Decrease emulation speed`
+- `Increase emulation speed`
+- `Decrease master volume level`
+- `Increase master volume level`
+- `Mute/unmute master volume`
+- `Swap joystick ports`
+- `Mouse Toggle P0 (First Axis)`
+- `Mouse Toggle P0 (Second Axis)`
+- `Mouse Toggle P1 (First Axis)`
+- `Mouse Toggle P1 (Second Axis)`
+- `Mouse Speed Down`
+- `Mouse Speed Up`
+
+### Disk Swapper
+- `Next slot in Disk Swapper`
+- `Previous slot in Disk Swapper`
+- `Insert disk in current Disk Swapper slot in DF0:`
+- `Insert disk in current Disk Swapper slot in DF1:`
+- `Insert disk in current Disk Swapper slot in DF2:`
+- `Insert disk in current Disk Swapper slot in DF3:`
+- `Insert next Disk Swapper slot in DF0:`
+- `Insert previous Disk Swapper slot in DF0:`

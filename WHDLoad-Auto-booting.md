@@ -44,3 +44,5 @@ If you need to override the default settings for a specific game:
 5.  Click **Save**.
     *   This creates a `.uae` file with the same name as the game (e.g., `GameName.uae`).
     *   Next time you load `GameName.lha`, Amiberry will automatically load `GameName.uae` instead of the database defaults.
+
+In Amiberry 8.6.0 and later, loading another WHDLoad game or CD image forgets the configuration that was loaded before. The window title, the name offered when saving a configuration, and the file that **Reload** loads then follow the new game or CD, or its own `.uae` file if it has one. Earlier versions kept the name of the first game once its `.uae` file had loaded.

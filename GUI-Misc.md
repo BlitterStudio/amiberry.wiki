@@ -144,6 +144,8 @@ Clearing Open GUI or Action Replay leaves the field empty, but the emulator stil
 
 ### Screenshot
 * Keyboard shortcut or controller button to take a screenshot
+* The default for new configurations is set with **Screenshot key** in [Global Settings](GUI-Global-Settings). It is empty by default, and a value saved in a configuration takes precedence
+* The PNG is saved in the screenshots folder. The file is named after the DF0 disk image, else the CD image, else the WHDLoad archive, else the configuration. If that name already exists, `_1`, `_2` and so on is appended. With none of these, the name is `default`
 
 ### Debugger
 * Keyboard shortcut or controller button to activate the built-in debugger

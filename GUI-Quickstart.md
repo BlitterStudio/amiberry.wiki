@@ -78,3 +78,31 @@ Loads a Cloanto RetroPlatform (`.rp9`) package archive containing disk images, c
 ## Set Configuration
 * Applies the selected model and configuration to the current emulation settings (or resets to defaults if an RP9 package is loaded)
 * Use this after changing the model or configuration to ensure all hardware defaults are applied before starting
+
+## Buttons at the bottom of the GUI
+
+These buttons are visible on every panel.
+
+### Shutdown
+* Shuts down the host system by running `sudo poweroff`, so the user needs passwordless sudo
+* Hidden by default. Set `disable_shutdown_button=no` in `amiberry.conf` to show it (see [Amiberry.conf options](Amiberry.conf-options))
+* Not available on macOS and iOS
+
+### Reboot
+* Cold reset of the emulated Amiga with the current settings
+
+### Quit
+* Exits Amiberry
+
+### Stop / Reload
+* While emulation is running, the button reads **Stop**. It stops emulation and returns to the GUI, with Amiberry still running
+* When emulation is not running, it reads **Reload**
+* Either way, it reloads the current configuration from disk, so unsaved changes are lost. Use it to change a setting that cannot be changed while emulation is running, without quitting Amiberry
+* It does not start emulation again. Press **Start** for that
+* Before Amiberry 8.6.0 the button was always labelled **Reload**
+
+### Start / Resume
+* **Start** begins emulation with the current settings. While emulation is running, the button reads **Resume** and returns to it
+
+### Help
+* Shows the help text for the panel you are in

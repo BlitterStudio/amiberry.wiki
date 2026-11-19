@@ -34,6 +34,7 @@ This panel configures the Amiga's I/O ports: the parallel port printer and sampl
 
 ### uaeserial.device
 * Enable UAE's custom serial device driver (uaeserial.device) for the Amiga. Only available when a serial port is selected
+* A configuration loaded while emulation is running applies this setting at the next reset (Amiberry 8.6.0 and later)
 
 ### Serial status (RTS/CTS/...)
 * Emulate serial port status lines including RTS, CTS, DTR, DSR, and CD. Only available when a serial port is selected

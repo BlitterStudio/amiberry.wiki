@@ -83,7 +83,7 @@ This section is disabled while emulation is running.
 
 ## Miscellaneous Expansions
 
-These options are disabled while emulation is running.
+These options are disabled while emulation is running. If you load a configuration while emulation is running, its `bsdsocket.library`, `uaenet.device` and `uaeserial.device` settings take effect at the next reset of the emulated Amiga, without restarting Amiberry (Amiberry 8.6.0 and later). `uaescsi.device` keeps the setting that emulation started with.
 
 ### bsdsocket.library
 * Emulates the Amiga `bsdsocket.library` using the host OS network stack, enabling TCP/IP networking in the emulated Amiga.

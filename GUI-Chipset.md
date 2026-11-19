@@ -64,6 +64,7 @@ Selects the chipset generation to emulate:
 ### Multithreaded Denise
 * Runs Denise (graphics chip) emulation on a separate thread
 * Improves performance on multi-core systems
+* Saved in the configuration (`amiberry.multithreaded_denise`). The default for new configurations is set in [Global Settings](GUI-Global-Settings) under Display defaults (on unless changed). Amiberry 8.6.0 and later; earlier versions always started with it on
 
 ### Optimizations
 * Controls chipset emulation optimizations:

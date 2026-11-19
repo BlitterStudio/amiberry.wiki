@@ -10,12 +10,16 @@ This page lists common command-line patterns and the most used options. For the 
 - `--rescan-roms`: Force a ROM rescan on startup.
 - `--jit-selftest`: Run the JIT compiler self-test and exit.
 - `--dump-paths`: Print the resolved startup paths and exit. This is a dry-run diagnostic mode and does not migrate files, create directories, or rewrite settings.
+- `--dump-config`: Print the resolved configuration to stdout and exit, without starting the emulator. The output starts with `;` comment lines naming the version and the configuration source, then the settings in `.uae` format. It reflects the built-in defaults, the default configuration, the other command-line options (`-f`, `-s`, `--model`, `--apply-preset`, `--autoload` and so on) and the corrections Amiberry applies on startup. Those corrections and unrecognized entries are listed on stderr. `--log` is ignored, and the dump does not rescan ROMs or write settings. If a requested configuration cannot be loaded, or an option is missing its argument, it prints an error and exits with code 1 instead of dumping defaults.
+- `--settings-schema[=<file>]`: Print the options of the shared settings layer, the presets and their availability rules as JSON and exit. With `=<file>`, only the option IDs listed in that file are included.
+- `--perf-log`: Write periodic performance statistics to the log for this run. The same as `perf_log=yes` in `amiberry.conf`.
 - `--download-whdboot`: Explicitly download or refresh the WHDBooter runtime assets and exit.
 
 ## Launching and configuration
 
 - `-f <file>`, `--config <file>`: Load a configuration file.
 - `--model <model>`: Use a Quickstart model preset. Supported: `A1000`, `A500`, `A500P`, `A600`, `A2000`, `A3000`, `A1200`, `A4000`, `CD32`, `CDTV`.
+- `--apply-preset <preset>[:<config>[:<compatibility>]]`: Apply a Quickstart preset, the same hardware defaults as the [Quickstart](GUI-Quickstart) panel. `<preset>` is one of `a500`, `a500plus`, `a600`, `a1000`, `a1200`, `a3000`, `a4000`, `a4000t`, `cd32`, `cdtv`, `alg`, `arcadia`, `macrosystem` (lower case). `<config>` is the 0-based index of the model's Configuration entry in Quickstart (default `0`). `<compatibility>` is the Compatibility level from `0` (best, cycle-exact) to `4` (JIT), default `1`. The highest level depends on the model: `4` for `a1200` and `cd32`, `1` for `a3000`, `0` for `a4000`, `a4000t` and `macrosystem`, `3` for the others. An unknown preset or an out-of-range value is rejected. Example: `--apply-preset a1200:1:1` is the A1200 with 4 MB Fast RAM and Good compatibility. Combine with `--dump-config` to see the resulting configuration.
 - `-G`: Start emulation directly without showing the GUI (also sets `use_gui=no`).
 - `-s <option>=<value>`: Set one or more emulator options directly, without loading a file.
 - `-cfgparam <option>=<value>`: Alternative to `-s`. Also supports `-cfgparam=<option>=<value>`.
@@ -68,6 +72,7 @@ This page lists common command-line patterns and the most used options. For the 
 - `-R <value>`: Output framerate in FPS.
 - `-l <value>`: Keyboard layout language (`de`, `dk`, `us`, `se`, `fr`, `it`, `es`).
 - `-J <xy>`: Specify joystick 0 (x) and 1 (y). Values: `0`/`1` for joystick, `M` for mouse, and `a`/`b`/`c`/`d` for keyboard layouts A-D.
+- `-s headless=true`: Run without opening an emulator window. The chipset frame is still drawn, so screenshots show the picture. Combine with `-G` to skip the GUI as well. Before Amiberry 8.6.0, screenshots taken this way were black.
 
 ## Serial and parallel
 
@@ -120,6 +125,14 @@ amiberry --model A1200 -G
 ```
 
 This will use the A1200 default settings and enter emulation directly.
+
+### Print the configuration a preset produces
+
+```
+amiberry --apply-preset a1200:1:1 --dump-config
+```
+
+This prints the resulting configuration to stdout and exits without starting the emulator. Redirect it to a file to compare configurations.
 
 ### Auto-load a WHDLoad game
 

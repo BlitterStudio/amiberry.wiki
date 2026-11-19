@@ -131,10 +131,10 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 ## Centering
 
 ### Horizontal
-* Automatically center the display horizontally on screen. Only available when Overscan is set to Overscan or lower
+* Automatically center the display horizontally on screen. Only available when Overscan is set to Overscan or lower and Auto Crop is off (see [Filter](GUI-Filter))
 
 ### Vertical
-* Automatically center the display vertically on screen. Only available when Overscan is set to Overscan or lower
+* Automatically center the display vertically on screen. Only available when Overscan is set to Overscan or lower and Auto Crop is off (see [Filter](GUI-Filter))
 
 ## Aspect and scaling
 

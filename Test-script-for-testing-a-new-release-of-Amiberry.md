@@ -7,8 +7,8 @@ Ensure Amiberry builds from a *clean* environment using method described in READ
 
 Do the following in both KMS, Wayland and Xorg. None of steps should fail.
 1. Start Amiberry. Configuration GUI should appear.
-2. Press Reload. Amiberry should restart with the current configuration.
-3. Configure path to kickstarts, and use quickstart to configure a A500. Start emulation and wait a few seconds before the kickstart screen appears. Go back to GUI and resume emulation again. Go to back to GUI yet again and turn on Status Line native. Go back to emulation and ensure you get at least 50 fps. 
+2. Press Reload. Amiberry should reload the current configuration from disk and show the GUI again.
+3. Configure path to kickstarts, and use quickstart to configure a A500. Start emulation and wait a few seconds before the kickstart screen appears. Go back to GUI and resume emulation again. Go to back to GUI yet again and turn on Status Line native. Go back to emulation and ensure you get at least 50 fps. Go back to GUI once more and check that the Reload button now reads Stop. Press it and ensure emulation stops and the GUI stays open. 
 4. Exit Amiberry, and start it again (not restart) and load configuration. Ensure that correct machine / configuration was loaded.
 5. Do 3-4 with A1200, A3000, A4000 and A4000T. Ensure that correct rom is selected on the rom page.
 
