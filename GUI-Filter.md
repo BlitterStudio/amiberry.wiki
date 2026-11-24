@@ -10,13 +10,13 @@ This panel controls cropping, CRT shaders, and bezel overlays applied to the emu
 * Automatically crop black borders from the display. Mutually exclusive with Manual Crop
 
 ### Manual Crop
-* Manually set the visible display area size. When enabled, two sliders appear to set the crop width (0–800) and height (0–600). Mutually exclusive with Auto Crop
+* Manually set the visible display area size. When enabled, two sliders set the crop width and height, up to the full frame at the current resolution and line mode (754 x 576 for hires with doubled lines). Mutually exclusive with Auto Crop
 
 ### H. Offset
-* Horizontal offset of the display within the window, from -80 to +80 pixels
+* Moves the crop window across the frame, in pixels at the current resolution. Positive values move the picture left, negative values move it right. Any part of the window that falls outside the frame shows black
 
 ### V. Offset
-* Vertical offset of the display within the window, from -80 to +80 pixels
+* Moves the crop window up or down the frame, in lines at the current line mode. Positive values move the picture up, negative values move it down. Any part of the window that falls outside the frame shows black
 
 ## Native Display Shader
 
