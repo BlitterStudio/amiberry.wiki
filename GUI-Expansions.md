@@ -59,6 +59,13 @@ This section is disabled while emulation is running.
 ### Board Settings
 * Board-specific jumper and configuration options. These vary by board and may include checkboxes and dropdown selectors.
 
+### Active FTP over SLIRP
+
+Active FTP is off by default. If your guest FTP client has no passive mode,
+add `amiberry.slirp_ftp_active=true` to the machine’s `.uae` file and restart
+emulation. This applies to outbound plain FTP on TCP port 21 through
+Amiberry’s built-in SLIRP backend. Passive FTP is unchanged.
+
 ## Accelerator Board Settings
 
 ### Accelerator Board
