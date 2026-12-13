@@ -47,11 +47,21 @@ This section is disabled while emulation is running.
 * If multiple ROMs are available for the board type, a dropdown is shown; otherwise a text field is displayed.
 * Click `...` to browse for a ROM file (`.rom`, `.bin`).
 
+### A4092 Zorro III SCSI
+
+The A4092 is available in builds containing [Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871). Select **A4092 (SCSI.me)** under **SCSI Controllers (AutoConfig)**, enable the board, and select an A4092 ROM image. On macOS, iOS and Android, look under **Hardware → Expansion Boards** instead.
+
+To attach a disk, select the enabled A4092 in the [hardfile’s Controller list](GUI-HDD#controller) and pick a free SCSI ID. Use a bootable RDB hardfile to boot from the controller.
+
+Amiberry does not overwrite the supplied ROM. It stores flash changes beside it, for example in `A4092.rom.0.flash` for the first board. Keep the `.flash` file when moving or backing up the machine if you want to retain the board’s flash contents.
+
 ### Disable Autoboot
 * Prevents the board from booting automatically (only shown for boards with an autoboot jumper).
 
 ### PCMCIA inserted
 * Simulates PCMCIA card insertion (only shown for PCMCIA devices such as A600/A1200 PCMCIA cards).
+
+With the A600/A1200 PCMCIA slot enabled and a card configured, [builds containing Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871) can insert or eject the card while emulation is running. On the default Amiga keyboard layout, press **End+F7** to insert and **End+Shift+F7** to eject. The Input panel also offers the **Insert PCMCIA card** and **Eject PCMCIA card** actions for custom mappings. After ejecting, the slot waits until the card has been out for half a second of emulated time before reinserting it.
 
 ### 24-bit DMA
 * Limits DMA transfers to the 24-bit address space (only shown for boards that support this option).

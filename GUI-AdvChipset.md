@@ -46,7 +46,7 @@ Individual chipset hardware features that can be enabled or disabled:
 * **CDTV-CR** — Enables the CDTV card reader
 * **A600/A1200 IDE** — Enables the Gayle IDE controller used in A600 and A1200
 * **A4000/A4000T IDE** — Enables the IDE controller used in A4000 and A4000T
-* **PCMCIA** — Enables the PCMCIA slot present in A600 and A1200
+* **PCMCIA** — Enables the PCMCIA slot present in A600 and A1200. See [PCMCIA insertion and ejection](GUI-Expansions#pcmcia-inserted) for hot-plug controls.
 * **ROM Mirror (E0)** — Enables a Kickstart ROM mirror at address $E00000
 * **ROM Mirror (A8)** — Enables a Kickstart ROM mirror at address $A80000
 * **Composite color burst** — Enables the color burst signal on composite video output

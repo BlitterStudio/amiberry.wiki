@@ -52,6 +52,20 @@ Click a row to select it. The selected entry can then be edited or removed using
 * Creates a new blank hardfile image.
 * Opens the Create Hardfile dialog.
 
+## DaynaPORT / AmigaNET SCSI networking
+
+Builds containing [Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871) can attach an emulated DaynaPORT network adapter as a SCSI target. Add it in the machine’s `.uae` file; the drive editor does not have an Add Network Target control.
+
+For example, enable an A2091 and use a free SCSI target ID, here `4`. With Amiberry stopped, add this line to the configuration:
+
+```ini
+uaehf0=net0,rw,:slirp,0,0,0,512,0,,scsi4_a2091
+```
+
+If `uaehf0` already exists, use the next unused `uaehf` index. The `:slirp` backend uses the host’s network connection without needing a host interface selected in Amiberry. Only one emulated card can use SLIRP at a time.
+
+In the guest, install [Rob Smith’s `scsidayna.device`](https://github.com/RobSmithDev/daynaport-amiga) in `DEVS:Networks`. Set `DEVICE=scsi.device`, `DEVICEID=4` and `MODE=1` in `ENVARC:scsidayna.prefs` for this A2091 example, then reboot and select `scsidayna.device` in your Amiga TCP/IP stack. For another controller, use its guest SCSI device name and the matching target ID. The adapter keeps the MAC address supplied by the backend; the guest cannot set a different one.
+
 ## CD Drive / Image
 
 ### CDFS automount CD/DVD drives

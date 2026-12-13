@@ -23,6 +23,18 @@ This panel configures the Amiga's I/O ports: the parallel port printer and sampl
 ### Serial port selector
 * Maps the Amiga's RS-232 serial port to a host serial port. Set to "none" to disable serial port emulation
 
+### Log serial output to a file
+
+In builds containing [Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871), set `serial_port` in the machine’s `.uae` file. The serial port selector does not offer a file destination.
+
+```ini
+serial_port=FILE:/path/to/serial.log
+```
+
+Use a path in an existing writable folder. `FILE:` creates a regular file if needed and appends to it if it already exists. A path without `FILE:` also works for an existing regular file or, on POSIX hosts, an existing named pipe (FIFO). These destinations capture output only; they do not supply serial input to the guest.
+
+This requires a build with serial emulation. The iOS and Mac App Store builds do not offer it.
+
 ### Shared
 * Allow the host and the emulated Amiga to share access to the serial port simultaneously. Only available when a serial port is selected
 
