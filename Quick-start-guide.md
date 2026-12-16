@@ -6,7 +6,7 @@ Amiberry comes in two flavors:
 *   **Amiberry-Lite**: Optimized for older/slower hardware (RPi 3 or older). Lacks some advanced features but is faster on limited devices.
 
 ## Requirements
-*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, Arch), macOS, Windows 10/11, Android, iOS/iPadOS (TestFlight, see below), FreeBSD 14/15, or Haiku (R1/beta, x86_64). All builds are 64-bit; 32-bit hosts are not supported.
+*   **OS**: Linux (Debian 12/13, Ubuntu 22.04 LTS or newer, Fedora, AlmaLinux/Rocky Linux/RHEL 10, Arch), macOS, Windows 10/11, Android, iOS/iPadOS (TestFlight, see below), FreeBSD 14/15, or Haiku (R1/beta, x86_64). All builds are 64-bit; 32-bit hosts are not supported.
 *   **ROMs**: You need Amiga Kickstart ROM files (e.g., from Amiga Forever or Cloanto).
 
 ## Installation
@@ -29,11 +29,27 @@ sudo apt install ./amiberry_*.deb
 ```
 *(Download the latest .deb from [Releases](https://github.com/BlitterStudio/amiberry/releases))*
 
-#### Fedora / RHEL
+#### Fedora / AlmaLinux, Rocky Linux, CentOS Stream and RHEL 10
+Recommended package repository setup:
+
+```bash
+curl -fsSL https://packages.amiberry.com/install.sh | sudo sh
+sudo dnf install amiberry
+```
+
+Manual package install on Fedora:
+
 ```bash
 sudo dnf install ./amiberry-*.rpm
 ```
-*(Download the latest .rpm from [Releases](https://github.com/BlitterStudio/amiberry/releases))*
+
+On AlmaLinux, Rocky Linux, CentOS Stream or RHEL 10, enable EPEL first and install the `libserialport` RPM that comes in the same zip:
+
+```bash
+sudo dnf install epel-release
+sudo dnf install ./amiberry-*.rpm ./libserialport-*.rpm
+```
+*(Download the latest `fedora` or `almalinux` zip for your CPU from [Releases](https://github.com/BlitterStudio/amiberry/releases). On RHEL, install EPEL from https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm.)*
 
 #### Flatpak (Flathub)
 ```bash

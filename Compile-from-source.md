@@ -24,9 +24,28 @@ On Distros that use RPM instead (e.g. Fedora):
 
       sudo dnf install gcc gcc-c++ git cmake SDL3-devel SDL3_image-devel flac-devel libmpg123-devel libpng-devel libmpeg2-devel libserialport-devel portmidi-devel enet-devel libpcap-devel libzstd-devel libcurl-devel json-devel dbus-devel ffmpeg-free-devel libwebp-devel
 
+On Fedora, `dnf` can also read the build dependencies from the RPM spec in the source tree:
+
+      sudo dnf install "dnf-command(builddep)"
+      sudo dnf builddep --spec packaging/rpm/amiberry.spec
+
+On AlmaLinux, Rocky Linux, CentOS Stream and RHEL 10, EPEL has no ENet or libserialport development packages. Build the RPM from the spec there, the way the release packages are built, as described under [RPM spec](#rpm-spec).
+
 Or if you're using an Arch-based distro (e.g. Manjaro):
 
       sudo pacman -S base-devel cmake sdl3 sdl3_image flac mpg123 libmpeg2 libserialport portmidi enet libpcap zstd curl nlohmann-json ffmpeg libwebp
+
+#### Building in a container
+
+The Debian and Fedora release packages are built in the distributions' official container images (`debian:bookworm`, `debian:trixie` and `fedora:45`). You can build the same way for a distribution you don't run. From the source directory, for Debian 13:
+
+      docker run --rm -v "$PWD:/src" -w /src debian:trixie bash -c 'apt-get update && apt-get install -y build-essential cmake ninja-build file libflac-dev libmpeg2-4-dev libpng-dev libwebp-dev libasound2-dev libmpg123-dev libportmidi-dev libserialport-dev libenet-dev libpcap-dev libzstd-dev libcurl4-openssl-dev libssl-dev nlohmann-json3-dev libdbus-1-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libsdl3-dev libsdl3-image-dev && cmake -B build -G Ninja && cmake --build build'
+
+For Fedora:
+
+      docker run --rm -v "$PWD:/src" -w /src fedora:45 bash -c 'dnf install -y "dnf-command(builddep)" && dnf builddep -y --spec packaging/rpm/amiberry.spec && cmake -B build -G Ninja && cmake --build build'
+
+Debian 12 has no SDL3 packages. Its release packages build SDL3 and SDL3_image from source and bundle them with `-DBUNDLE_SDL=ON` (see the build options below). The files the container writes to `build` belong to root.
 
 ### FreeBSD
 
@@ -320,6 +339,38 @@ By default, all the available packaging options for the platform will be built, 
     cpack --config build/CPackConfig.cmake -G DEB
 
 More documentation regarding packaging with CPack can be found [here](https://cmake.org/cmake/help/book/mastering-cmake/chapter/Packaging%20With%20CPack.html).
+
+#### RPM spec
+
+The release RPMs for Fedora and for AlmaLinux, Rocky Linux, CentOS Stream and RHEL 10 (EL10) are built with `rpmbuild` from `packaging/rpm/amiberry.spec`, not with CPack. The spec builds from a source tarball named `amiberry-<version>.tar.gz` whose top directory is `amiberry-<version>`. Make one from a checkout that includes the submodules, then build it:
+
+```bash
+VERSION=8.6.0
+mkdir -p ~/rpmbuild/SOURCES
+tar --exclude=./.git --exclude=./build --transform="s,^\.,amiberry-${VERSION}," \
+    -czf ~/rpmbuild/SOURCES/amiberry-${VERSION}.tar.gz .
+rpmbuild -ba packaging/rpm/amiberry.spec --define "amiberry_version ${VERSION}"
+```
+
+`rpmbuild -ba` writes the binary, debuginfo and debugsource RPMs under `~/rpmbuild/RPMS` and the source RPM under `~/rpmbuild/SRPMS`. The spec takes these options:
+
+- `--define "amiberry_version <version>"` and `--define "amiberry_release <release>"` set the package version and release. Without them the spec uses the version written in it and release 1.
+- `--define "qemu_uae_plugin /path/to/qemu-uae.so"` bundles a QEMU-UAE PPC plugin, like the `QEMU_UAE_PLUGIN` CMake option.
+- `--with static_sdl_image` builds SDL3_image 3.2.0 from source and links it into the program instead of using the distribution's SDL3_image. The EL10 packages are built this way. Put `SDL3_image-3.2.0.tar.gz` from the [SDL_image releases](https://github.com/libsdl-org/SDL_image/releases) in `~/rpmbuild/SOURCES` first.
+- `--without libenet` builds without ENet, for distributions without an `enet-devel` package. The serial port's `ENET:` network link is then not available.
+
+On EL10, enable EPEL and CRB, and build libserialport first, because EPEL does not carry it. The EL10 packages use a rebuild of Fedora's libserialport source RPM, which releases from Amiberry 8.6.0 include as `libserialport-*.src.rpm`:
+
+```bash
+sudo dnf install epel-release dnf-plugins-core rpm-build
+sudo dnf config-manager --set-enabled crb
+sudo dnf builddep --srpm libserialport-*.src.rpm
+rpmbuild --rebuild libserialport-*.src.rpm
+sudo dnf install ~/rpmbuild/RPMS/$(arch)/libserialport-[0-9]*.rpm ~/rpmbuild/RPMS/$(arch)/libserialport-devel-[0-9]*.rpm
+sudo dnf builddep --spec -D "_with_static_sdl_image 1" -D "_without_libenet 1" packaging/rpm/amiberry.spec
+rpmbuild -ba packaging/rpm/amiberry.spec --with static_sdl_image --without libenet \
+    --define "amiberry_version ${VERSION}"
+```
 
 #### AppImage
 

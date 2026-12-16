@@ -41,10 +41,10 @@
 ```bash
 curl -fsSL https://packages.amiberry.com/install.sh | sudo sh
 sudo apt install amiberry      # Debian / Ubuntu / Raspberry Pi OS
-sudo dnf install amiberry      # Fedora
+sudo dnf install amiberry      # Fedora, AlmaLinux / Rocky Linux / RHEL 10
 ```
 
-The repository at [packages.amiberry.com](https://packages.amiberry.com) supports Ubuntu 22.04 LTS (Jammy), 24.04 LTS (Noble), 25.10 (Questing), 26.04 LTS (Resolute), Debian 12/13, and Fedora. Once set up, `apt upgrade` or `dnf update` will deliver future releases automatically.
+The repository at [packages.amiberry.com](https://packages.amiberry.com) supports Ubuntu 22.04 LTS (Jammy), 24.04 LTS (Noble), 25.10 (Questing), 26.04 LTS (Resolute), 26.10 (Stonking), Debian 12/13, Raspberry Pi OS, Fedora 45, and AlmaLinux, Rocky Linux, CentOS Stream and RHEL 10. The [Linux package guide](https://amiberry.com/linux-packages) lists the architectures for each release. Once set up, `apt upgrade` or `dnf update` will deliver future releases automatically.
 
 **Via Ubuntu PPA:**
 ```bash
