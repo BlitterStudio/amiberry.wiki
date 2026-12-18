@@ -47,12 +47,14 @@ These fields are read-only and populated automatically when an archive is loaded
 
 ### Custom
 * Passed to WHDLoad as its `CUSTOM` option, a text the slave reads
-* Filled from the game icon's `CUSTOM` tooltype when the icon has one (Amiberry versions after 8.5.0)
+* Filled from the game icon's `CUSTOM` tooltype when the icon has one (Amiberry 8.6.0 and later)
 
 ### Custom Fields
-* Opens a dialog showing game-specific custom options defined by the slave (checkboxes, toggles, or dropdown lists)
+* Opens a dialog with the `CUSTOM1` to `CUSTOM5` values passed to WHDLoad
 * Only enabled when an archive is loaded
-* Shows only the options the slave declares. `CUSTOM1` to `CUSTOM5` values from the game icon's tooltypes are passed to WHDLoad even when the dialog has no entry for them (Amiberry versions after 8.5.0)
+* Options the slave declares appear as checkboxes or drop-down lists. In Amiberry 8.6.0 and later, the other fields take a number; the game's readme says what they do (for example `CUSTOM3=1`). 0 leaves a field unset
+* Values set in the game icon's tooltypes are filled in (Amiberry 8.6.0 and later)
+* A configuration saved under the archive's name (for example `AlienBreed3D2_v1.1_AGA_0280.uae` in the Configurations folder) keeps the values as `whdload_custom1` to `whdload_custom5`. The booter loads that configuration the next time the archive starts
 
 ## Global options
 
