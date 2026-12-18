@@ -93,6 +93,9 @@ brew install --cask amiberry
 
 Official portable ZIP releases include the `amiberry.portable` marker, so settings and managed content stay inside the extracted folder.
 
+#### Experimental native UI (Windows 11)
+Unsigned test builds with a WinUI 3 interface for Windows 11 are available outside the releases. They have their own Library and machine editor, so the setup steps below do not apply to them. See [Windows 11 Native UI](https://github.com/BlitterStudio/amiberry/wiki/Windows-Native-UI).
+
 ### FreeBSD
 
 ```bash

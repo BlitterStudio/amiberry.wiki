@@ -18,7 +18,7 @@
 
 ## ✨ Features
 
--   **High Performance JIT**: Custom Just-In-Time compiler for extreme speed on ARM64 (macOS, Linux, Android) and x86.
+-   **JIT compiler**: A Just-In-Time compiler for the 68k CPU on ARM64 and x86-64 hosts. The iPhone and iPad version has no JIT.
 -   **WHDLoad BOOTER**: Native support for launching WHDLoad titles directly, handling all configuration automatically.
 -   **RP9 Package Support**: Load self-contained `.rp9` packages that bundle game content with an XML manifest — Amiberry auto-configures hardware, ROMs, memory, and peripherals on load. See [RP9 Packages](RP9-Packages).
 -   **ZZ9000 Emulation**: The MNT ZZ9000 expansion card with RTG (Zorro II with 4 MB VRAM, Zorro III with 128 MB VRAM + PIP/off-screen surfaces), Ethernet, ZZ9000AX audio, and the card's SDK services for MP3/FLAC/Vorbis audio, JPEG/PNG/WebP pictures and ZZPlay video. See [ZZ9000 RTG Card](ZZ9000-RTG-Card).
@@ -29,7 +29,7 @@
 -   **Print-to-file Printer**: Capture parallel port output from Amiga applications to a host text file — useful for debugging and logging without physical hardware.
 -   **Shader Parameter Persistence**: Adjusted CRT shader parameters are saved per-shader, per-display-type (native vs RTG) and persist across sessions automatically.
 -   **Custom Bezel Overlays**: Use your own bezel PNG images (e.g., CRT monitor frames) with any shader. The emulator output is automatically fitted to the bezel's transparent screen area.
--   **Native GUI**: A responsive, feature-rich interface designed for both mouse and controller navigation, with category-grouped configurations and checkbox-based ROM selection.
+-   **Built-in GUI**: A Dear ImGui interface for mouse and controller navigation, with category-grouped configurations and checkbox-based ROM selection. The Android and iPhone/iPad versions have their own native interfaces, and Windows 11 has an optional, experimental [native UI](https://github.com/BlitterStudio/amiberry/wiki/Windows-Native-UI).
 -   **KMSDRM / DRM-KMS Mode**: Direct display server access on Linux (no X11/Wayland) with improved stability and hardware VSync pacing — ideal for embedded/headless setups.
 -   **Auto-Update**: Built-in update checker that detects new releases and downloads them directly — with SHA256 verification.
 
@@ -109,6 +109,8 @@ Amiberry supports Windows x64 and Windows ARM64.
 3.  Launch `Amiberry.exe`.
 
 Official portable ZIP releases include the `amiberry.portable` marker, so settings and managed content stay inside the extracted folder.
+
+Both use the Dear ImGui GUI. An experimental WinUI 3 interface for Windows 11 is available as unsigned test builds outside the releases; see [Windows 11 Native UI](https://github.com/BlitterStudio/amiberry/wiki/Windows-Native-UI).
 
 ### Android 🤖
 
