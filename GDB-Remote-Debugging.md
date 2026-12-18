@@ -1,6 +1,6 @@
 # GDB Remote Debugging
 
-Amiberry can expose the emulated 68000-family CPU to a GDB client through the GDB remote serial protocol. The server is part of the built-in debugger. It is off unless a configuration option turns it on, and it is not started from the GUI.
+Amiberry can expose the emulated 68000-family CPU to a GDB client through the GDB remote serial protocol. The server is part of the built-in debugger and is off by default.
 
 The desktop builds and the libretro core both include it. The server listens on `127.0.0.1` only, accepts one client at a time, and does not authenticate. Any local process that connects can stop the CPU, read and write guest memory, and inject input. With no client attached, the only cost is a non-blocking accept once per frame; nothing traces the CPU.
 
@@ -8,7 +8,9 @@ It came from WinUAE. Amiberry polls it from the normal event loop. Socket code n
 
 ## Enabling
 
-Add these lines to a `.uae` configuration:
+In the settings window, open the [Miscellaneous](GUI-Misc) panel, tick **GDB server** and set the **Port**. Save the configuration to keep the setting. While the emulation runs, the panel shows **Listening on 127.0.0.1:<port>**, **Client connected**, or **Cannot listen on port <port>**. A change made while the emulation runs applies when it resumes. The native macOS, iOS, Android and Windows apps have no such control; use the configuration options below there.
+
+In a `.uae` configuration the same settings are:
 
 ```ini
 debugging_features=gdbserver
@@ -23,9 +25,13 @@ amiberry -s debugging_features=gdbserver -s gdb_port=2345
 
 `debugging_features` is a comma-separated set. The tokens are `segtracker`, `fsdebug`, and `gdbserver`. The value replaces the previous set, so `debugging_features=gdbserver` enables the server and turns the other two tokens off. Combine them explicitly if you still want them: `debugging_features=segtracker,gdbserver`.
 
+A controller can also switch the server on and off while Amiberry runs, with the IPC commands `GDB_SERVER_ENABLE [port]`, `GDB_SERVER_DISABLE` and `GDB_SERVER_STATUS`. See [IPC Socket Support - GDB Server Control](IPC-Socket-support#gdb-server-control). Like the checkbox, they change the running setting only; save the configuration to keep it.
+
 `gdb_port` defaults to 2345. Values outside 1-65535 are stored as 2345. When the server starts, the log contains `WinUAE GDB: listening on 127.0.0.1:<port>`.
 
 While the server is enabled, the CPU emulation runs on the main thread instead of a CPU thread of its own, whatever `cpu_threaded` is set to. A CPU thread that is already running is stopped and the server starts listening once the CPU is back on the main thread. See [CPU](GUI-CPU#multi-threaded-cpu).
+
+Turning the server off disconnects a connected client and resumes the emulation, as a detach does.
 
 The same options apply to a `.uae` file loaded by the libretro core. There is no separate RetroArch toggle.
 

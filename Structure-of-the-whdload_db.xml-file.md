@@ -2,7 +2,7 @@
 
 # About
 
-The `whdload_db.xml` file is used by the [WHDLoad auto-booter](https://github.com/midwan/amiberry/wiki/WHDLoad-Auto-booting/) to confirm the contents of a supported pre-installed WHDLoad game, and to improve compatibility in the booter by specifying specific emulator settings which may be required to ensure a game loads with minimum effort. 
+The `whdload_db.xml` file is used by the [WHDLoad auto-booter](https://github.com/BlitterStudio/amiberry/wiki/WHDLoad-Auto-booting) to confirm the contents of a supported pre-installed WHDLoad game, and to improve compatibility in the booter by specifying specific emulator settings which may be required to ensure a game loads with minimum effort. 
 
 The XML is also used by the [Lars Muldjord's SkyScraper](https://github.com/muldjord/skyscraper) to match the LHA packages with the [OpenRetro](http://openretro.org) database.
 
@@ -13,9 +13,9 @@ This scanning occurs at-minimum weekly, with the updated XML uploaded via the sc
 
 # `<whdbooter>` Root Element
 
-The highest level element for the XML is `<whdbooter>` which is used to identify the data set as beinf for this booter.
+The highest level element for the XML is `<whdbooter>` which is used to identify the data set as being for this booter.
 
-This element contains the attribute `timestamp" which is used to date the dataset. This has the format `yyyy=mm=dd at hh:mm:ss' 
+This element contains the attribute `timestamp`, which is used to date the dataset. This has the format `yyyy-mm-dd at hh:mm:ss`.
 
 Example:`<whdbooter timestamp="2019-03-29 at 03:00:09"> ... </whdbooter>`. 
 
@@ -29,7 +29,7 @@ The `<game>` element does not contain any data, but is used for collecting the s
 
 This element contains two attributes for the purpose of identification. 
 
-The attribute `filename` contains the filename (case senstitive) that has been scanned to produce the `<game>` element. However, this does not include any file extension. 
+The attribute `filename` contains the filename (case sensitive) that has been scanned to produce the `<game>` element. However, this does not include any file extension. 
 
 The attribute `sha1` contains the sha1 identification of the file that has been scanned to produce the `<game>` element.
 
@@ -55,7 +55,7 @@ This element contains the Amiga directory, within the LHA file, which contains t
 
 ## `<variant_uuid>` Element (child of `<game>`)
 
-This element contains the OpenRetro "variant_uuid" - a unique indentifier to navigate to the correct database entry, and is used by SkyScraper.
+This element contains the OpenRetro "variant_uuid" - a unique identifier to navigate to the correct database entry, and is used by SkyScraper.
 
 **Example:** `<variant_uuid>6ef71e21-2119-5f8d-a239-e9e6efbcec69</variant_uuid>`
 
@@ -99,7 +99,7 @@ The attribute `number` contains an incremenatal reference number for each entry 
 
 ### `<filename>` Element (child of `<slave>`)
 
-This element contains the slave file's filename (case senstitive) from the archive has been scanned to produce the `<slave>` element. 
+This element contains the slave file's filename (case sensitive) from the archive has been scanned to produce the `<slave>` element. 
 
 **Example:** `<filename>BrianTheLionAGA.Slave</filename>`
 

@@ -76,6 +76,7 @@ Each entry in the `games` array contains identification, slave details, and emul
 | `slave_count` | integer | No | Total number of slave files in the archive. |
 | `slave_default` | string | No | Filename of the default slave executed by the auto-booter. |
 | `slave_libraries` | boolean | No | When `true`, enables extra system libraries (such as XPK) in `LIBS:`. Defaults to `false`. |
+| `exp_chip` | boolean | No | When `true`, WHDBooter adds `EXPCHIP` to the WHDLoad command line, so the slave's expansion memory comes from Chip RAM. JST has no such option. Saved in configurations as `whdload_exp_chip`. Defaults to `false`. Read by Amiberry versions after 8.5.0. |
 | `slaves` | array | No | Array of slave definition objects. |
 | `hardware` | object | No | Hardware and display settings applied by the booter. |
 | `custom_controls` | array | No | Array of configuration lines applied directly to emulator settings. |

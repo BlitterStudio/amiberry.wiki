@@ -4,6 +4,8 @@ Amiberry can use an external `qemu-uae` plugin for PowerPC accelerator emulation
 
 The plugin source code and prebuilt binaries live in the [amiberry-qemu-uae](https://github.com/BlitterStudio/amiberry-qemu-uae) repository. Prebuilt plugins for Linux (x86_64, aarch64), macOS (universal), and Windows (x64, arm64) are published on its [Releases page](https://github.com/BlitterStudio/amiberry-qemu-uae/releases).
 
+The plugin is QEMU 11.1.4 with the UAE PPC patches. Amiberry's release packages bundle [v11.1.4-amiberry.2](https://github.com/BlitterStudio/amiberry-qemu-uae/releases/tag/v11.1.4-amiberry.2), which includes the WinUAE PPC optimizations and fixes a hang when the guest reboots while Amiberry is pausing it.
+
 ## Supported platforms
 
 Dynamic QEMU-UAE PPC plugin loading is for desktop builds:
@@ -28,8 +30,8 @@ Amiberry currently requires qemu-uae API `3.8` or newer. The major API version m
 Put the plugin in Amiberry's normal plugins directory:
 
 - Linux: the configured `plugins_dir`, `AMIBERRY_PLUGINS_DIR`, the installed libdir, `$HOME/Amiberry/plugins`, or the executable `plugins` directory depending on your layout. Official `.deb`/`.rpm` packages and AppImages already include the plugin
-- macOS: `Amiberry.app/Contents/Resources/plugins/`
-- Windows: the `plugins` folder next to `Amiberry.exe`
+- macOS: `Amiberry.app/Contents/Resources/plugins/`. The DMG release already includes the plugin.
+- Windows: the `plugins` folder next to `Amiberry.exe`. The release packages already include the plugin.
 
 See [Amiberry Directories](Amiberry-directories) for the full plugin directory lookup rules.
 
@@ -53,4 +55,4 @@ cmake -B build -DUSE_PPC=ON -DUSE_QEMU_PPC=ON -DQEMU_UAE_PLUGIN=/path/to/qemu-ua
 5. Boot the PPC-capable system.
 6. Confirm the log reports the QEMU implementation instead of the dummy fallback.
 
-If the plugin is missing, too old, or missing required symbols, Amiberry logs the plugin error and falls back cleanly to another available PPC implementation or the dummy implementation.
+If the plugin is missing, too old, or missing required symbols, Amiberry logs the plugin error and falls back to the dummy implementation, which runs no PPC code.

@@ -63,6 +63,7 @@ See the [AppImage guide](https://amiberry.com/linux-packages#appimage) for detai
 
 - Confirm the selected output device in [Sound](GUI-Sound).
 - Check that the system mixer is not muted and the device is the active default.
+- If `SDL_AUDIODRIVER` is set in your environment, check that it names a driver that works on your system. When that driver is missing or unreachable, Amiberry tries SDL's own driver order and then SDL's dummy driver, which plays nothing.
 
 ## Input problems
 

@@ -5,6 +5,11 @@
 ### Q: the mouse cursor when I run amiberry in KMSDRM is small. Why?
 **A:** Because of a [bug](https://github.com/libsdl-org/SDL/issues/15242) in SDL3. Set `SDL_KMSDRM_ATOMIC=0` in your environment variable to workaround this.
  
+## Platforms
+
+### Q: Is there a 32-bit build, for example for 32-bit Raspberry Pi OS?
+**A:** No. Amiberry 8.6.0 removed support for 32-bit hosts (ARM32, x86-32 and 32-bit PowerPC), so it neither builds nor runs on them. Use a 64-bit OS, such as 64-bit Raspberry Pi OS on a Pi 3, 4 or 5. Amiberry 8.5.0 is the last version that can be built for 32-bit systems.
+
 ## Performance & Graphics
 
 ### Q: Why am I having performance and/or screen issues when using Wayland?

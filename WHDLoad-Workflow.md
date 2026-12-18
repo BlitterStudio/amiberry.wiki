@@ -6,7 +6,7 @@ This page provides a quick, reliable setup flow for WHDLoad titles in Amiberry. 
 
 - Kickstart ROMs installed (see [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS))).
 - WHDLoad archives (`.lha` recommended; some GUI/IPC paths also accept `.lzh` and `.lzx`) available in your WHDLoad path.
-- WHDLoad boot files available in the `whdboot` directory (Amiberry can download these if missing).
+- WHDLoad and its tools downloaded into the `WHDBoot` directory with **Update WHDBooter files** in the [Paths panel](GUI-Paths) (see [WHDLoad Auto-booting](WHDLoad-Auto-booting#requirements)).
 
 ## 2) Set your paths
 
@@ -38,7 +38,7 @@ If you want per‑title overrides:
 ### Title boots to Workbench
 - The `.lha` is not recognized in the database.
 - The WHDLoad archive is in the wrong folder.
-- The WHDLoad boot files are missing.
+- WHDLoad itself is missing. Download it with **Update WHDBooter files**.
 
 ### Missing or incorrect settings
 - The database entry is outdated or missing fields.

@@ -8,7 +8,7 @@ An `.rp9` file is essentially a ZIP archive containing:
 
 * **Media files** — disk images (`.adf`, `.adz`, etc.), hard drive images (`.hdf`), CD images (`.cue`/`.iso`), or savestate snapshots
 * **Manifest XML** — `manifest.xml` describing the package metadata, required hardware configuration, and boot instructions
-* **Supporting assets** — ROM overrides, expansion board ROMs, save data
+* **Supporting assets** — expansion board ROMs, save data
 
 ## Loading RP9 Packages
 
@@ -67,18 +67,18 @@ The manifest (`manifest.xml`) inside an `.rp9` package defines:
 
 ## ROM Handling
 
-RP9 packages can include Kickstart ROM overrides. If a package specifies a particular ROM version and you don't have it in your ROM directory, Amiberry will check the package's embedded ROMs first. You can also register custom ROM directories via command line for RP9-specific ROM sets.
+The manifest names the Kickstart version a package needs. Amiberry looks for a matching ROM in your ROM folders, including their subfolders, and uses a `rom.key` file there to read encrypted Amiga Forever ROMs. On the command line, a Kickstart given with `-r`, an extended ROM given with `-K`, or a ROM folder given with `-s rom_path=<folder>` is checked too. If no matching ROM is found, loading stops with `Required RP9 system ROM '<version>' is unavailable or incompatible with <system>`.
 
 ## Compatibility
 
-RP9 packages are designed to work across different Amiberry builds. The manifest includes a `player_version` field indicating the minimum Amiberry version required. If your build is older than what the package requires, you'll see a warning during loading.
+RP9 is the Amiga Forever package format. The manifest's `requirements/playerversion` entry names the Amiga Forever player version the package was made for. Amiberry loads packages for player versions up to 10.0.3.0 and refuses newer ones with `RP9 requires a newer player version than Amiberry supports`.
 
 ## Troubleshooting
 
 ### Package fails to load
 * Verify the `.rp9` file is not corrupted (try extracting it with a ZIP tool)
 * Check that the manifest XML inside is well-formed
-* Ensure your Amiberry version meets the `player_version` requirement in the manifest
+* Check the log for the reason, for example a missing ROM or a player version newer than 10.0.3.0
 
 ### Wrong hardware configuration applied
 * The manifest controls the configuration — if settings seem wrong, check the package's `manifest.xml`
@@ -86,4 +86,4 @@ RP9 packages are designed to work across different Amiberry builds. The manifest
 
 ### Missing Kickstart ROM
 * RP9 packages may require specific ROM versions not included with your system
-* Place required ROMs in your configured ROM directory or use the Quickstart panel to register them
+* Place required ROMs in your configured ROM directory

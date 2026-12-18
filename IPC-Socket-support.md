@@ -1,8 +1,10 @@
 # IPC Socket Support
 
-Amiberry supports cross-platform Inter-Process Communication (IPC) via Unix domain sockets on Linux, macOS, and FreeBSD, and via a named pipe on Windows in builds after 8.4.1 (BlitterStudio/amiberry#2466). This allows external applications to control a running Amiberry instance.
+Amiberry supports cross-platform Inter-Process Communication (IPC) via Unix domain sockets on Linux, macOS, FreeBSD and Haiku, and via a named pipe on Windows in builds after 8.4.1 (BlitterStudio/amiberry#2466). This allows external applications to control a running Amiberry instance.
 
-> **Note:** For Linux-only D-Bus support, see [D-Bus Support](DBUS-support).
+> **Note:** Amiberry 8.5.0 removed D-Bus support. The IPC socket replaces it on every platform, including Linux.
+
+The [IPC controller interface](https://amiberry.com/ipc) reference in the Amiberry repository describes the controller commands (joystick injection, clipboard, GUI automation, settings sessions, GDB server control) in more detail.
 
 ## Enabling Support
 
@@ -12,13 +14,12 @@ IPC Socket support is enabled at build time with the `USE_IPC_SOCKET` CMake opti
 cmake -DUSE_IPC_SOCKET=ON ..
 ```
 
-It is available on Linux, macOS, FreeBSD, and Windows. Android and iOS builds turn it off.
+It is available on Linux, macOS, FreeBSD, Haiku and Windows. Android and iOS builds turn it off.
 
 ## Socket Path and Pipe Name
 
 The endpoint is created at:
-- **Linux**: `$XDG_RUNTIME_DIR/amiberry.sock` (falls back to `/tmp/amiberry.sock`)
-- **macOS/FreeBSD**: `/tmp/amiberry.sock`
+- **Linux, macOS, FreeBSD and Haiku**: `$XDG_RUNTIME_DIR/amiberry.sock`, or `/tmp/amiberry.sock` when `XDG_RUNTIME_DIR` is not set (macOS normally doesn't set it)
 - **Windows**: the named pipe `\\.\pipe\amiberry`
 
 ### Multiple Instances
@@ -89,6 +90,14 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 | `INSERTCD` | `<path>` | Insert CD image |
 | `EJECT_CD` | - | Eject CD |
 
+### Media and Folders
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `CHOOSE_MEDIA` | `<DF0\|DF1\|DF2\|DF3\|LOADSTATE\|SAVESTATE\|CD>` | Show a file requester over the running emulation, as the media and state hotkeys do, and use the chosen file. A system file dialog holds IPC until it is answered. Refused while the settings UI is open. |
+| `LIST_MEDIA` | `<RECENT_FLOPPIES\|RECENT_CDS\|RECENT_WHDLOAD\|CD_DRIVES\|CONFIGURATIONS\|SAVESTATES>` | List recent media, host CD drives, configurations or save states |
+| `GET_FOLDER` | `<folder>` | Get a content folder: `ROMS`, `FLOPPIES`, `CDS`, `HARD_DRIVES`, `CONFIGURATIONS`, `SAVESTATES`, `SCREENSHOTS` or `WHDLOAD_ARCHIVES` |
+| `SET_FOLDER` | `<folder>` `<path>` | Change a content folder and save it in `amiberry.conf` |
+
 ### Hard Drives
 | Command | Arguments | Description |
 |---------|-----------|-------------|
@@ -138,11 +147,52 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 ### Configuration
 | Command | Arguments | Description |
 |---------|-----------|-------------|
-| `LOAD_CONFIG` | `<config_path>` | Load a .uae config file |
+| `LOAD_CONFIG` | `<config_path>` | Make a `.uae` (or `.rp9`) file the pending configuration. Floppies it names are inserted at once; the rest takes effect at the next restart. |
+| `SAVE_CONFIG` | `<config_path>` | Save the pending configuration to a file |
 | `LIST_CONFIGS` | - | List available config files |
 | `GET_CONFIG` | `<option>` | Get a config value |
 | `SET_CONFIG` | `<option>` `<value>` | Set a config value |
 | `GET_STATUS` | - | Get emulation status |
+| `OPEN_SETTINGS` | - | Open the settings window over the running emulation, as the GUI hotkey does |
+
+### Settings Edit Session
+
+These commands edit the pending configuration through the same settings layer the GUI uses, with validation and commit. Option IDs and values are the `.uae` keys and spellings. One session is shared by all connected controllers. See the [IPC controller interface](https://amiberry.com/ipc#settings-edit-session) for the reply formats.
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `SETTINGS_LIST` | - | List every option ID |
+| `SETTINGS_DESCRIBE` | `<id>` | Type, apply class, group, default, range and choices of an option |
+| `SETTINGS_GET` | `<id>` | Get an option's value in the session |
+| `SETTINGS_SET` | `<id>` `<value>` | Stage a checked value, with the dependent changes the GUI makes |
+| `SETTINGS_VALIDATE` | - | Preview the adjustments the configuration fixups would make |
+| `SETTINGS_COMMIT` | - | Store the session in the pending configuration; replies `changed=` and `apply=<live\|reset\|restart>` |
+| `SETTINGS_APPLY` | `<live\|reset\|restart>` | Bring the running emulation up to the pending configuration |
+| `SETTINGS_GET_ACTIVE` | `<id>` | Get the value the running emulation uses now |
+| `SETTINGS_RESET_SESSION` | - | Discard uncommitted edits |
+| `SETTINGS_MOUNTS` | - | List mounted drives in `uaehfN` spelling |
+| `SETTINGS_MOUNT_ADD` | `<uaehf value>` | Add a drive |
+| `SETTINGS_MOUNT_REPLACE` | `<index>` `<uaehf value>` | Replace a drive |
+| `SETTINGS_MOUNT_REMOVE` | `<index>` | Remove a drive |
+| `SETTINGS_BOARDS` | - | List expansion board types |
+| `SETTINGS_BOARD_DESCRIBE` | `<type>` `[field]` | Describe a board type or one of its fields |
+| `SETTINGS_BOARD_GET` | `<type>` `<unit>` `<field>` | Get a board field |
+| `SETTINGS_BOARD_SET` | `<type>` `<unit>` `<field>` `<value>` | Stage a board change |
+| `SETTINGS_CUSTOM_CONTROLS` | - | List the joystick controls custom controls can map |
+| `SETTINGS_INPUT_EVENTS` | - | List the Amiga input events a control can trigger |
+| `SETTINGS_CUSTOM_CONTROL_GET` | `<port>` `<none\|hotkey>` `<control>` | Get a custom control mapping |
+| `SETTINGS_CUSTOM_CONTROL_SET` | `<port>` `<none\|hotkey>` `<control>` `<event>` | Stage a custom control mapping |
+
+### Host Settings
+
+Host settings are the `amiberry.conf` settings from the Global Settings panel. The list depends on the build.
+
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `HOST_SETTINGS_LIST` | - | List every host setting by its `amiberry.conf` key |
+| `HOST_SETTINGS_GET` | `<id>` | Get a host setting |
+| `HOST_SETTINGS_SET` | `<id>` `<value>` | Change a host setting for this session |
+| `HOST_SETTINGS_SAVE` | - | Write `amiberry.conf` |
 
 ### Input
 | Command | Arguments | Description |
@@ -150,9 +200,16 @@ Commands and arguments are separated by tabs (`\t`), and each message ends with 
 | `SEND_KEY` | `<keycode>` `<state>` | Send key (state: 0=release, 1=press) |
 | `SEND_MOUSE` | `<dx>` `<dy>` `<buttons>` | Send relative mouse input (buttons: bit0=L, bit1=R, bit2=M) |
 | `SEND_MOUSE_ABS` | `<x>` `<y>` `[buttons]` | Send absolute mouse coordinates (requires `tablet_mode` `mousehack` or `real`) |
+| `SEND_JOYSTICK` | `<port>` `<directions>` `<buttons>` | Hold joystick or CD32 pad input on an Amiga port (0-3) until the next `SEND_JOYSTICK` for that port or until the connection closes. Directions: 1=left, 2=right, 4=up, 8=down. Buttons: 1=fire/red, 2=second fire/blue, 4=green, 8=yellow, 16=reverse, 32=forward, 64=play (CD32 pad only above 2). |
 | `SET_MOUSE_SPEED` | `<10-200>` | Set mouse sensitivity |
 | `GET_MOUSE_SPEED` | - | Get current mouse speed |
 | `TOGGLE_MOUSE_GRAB` | - | Toggle mouse capture |
+
+### Clipboard
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `SET_CLIPBOARD` | `<base64 of UTF-8 text>` | Put text on the Amiga clipboard without changing the host clipboard. Needs clipboard sharing and the guest clipboard task (a directory or hardfile drive). |
+| `GET_CLIPBOARD_STATE` | - | Reports `ready=0\|1` and `pending=0\|1`. Wait for `pending=0` before pasting with Right Amiga+V. |
 
 ### GUI Automation (Controller Primitives)
 
@@ -247,6 +304,15 @@ These commands provide debugging and diagnostic capabilities for advanced troubl
 > When stopped in the native debugger, `DEBUG_STATUS` reports `stopped=1` and `reason=` containing the stop text (e.g. watchpoint hit, condition match, exception, or program entry). `reason=` is empty when emulation is running or paused normally (`stopped=0`), and is cleared when resuming (`DEBUG_CONTINUE`) or stepping (`DEBUG_STEP`/`DEBUG_STEP_OVER`).
 >
 > Amiberry continues servicing IPC requests while a GDB client has the CPU stopped (`debugger_service_ipc()` runs during the GDB stop loop). Read-only IPC queries continue to receive replies during GDB stops. State-changing monitor commands and input events are refused while GDB is connected.
+
+#### GDB Server Control
+| Command | Arguments | Description |
+|---------|-----------|-------------|
+| `GDB_SERVER_STATUS` | - | Reports `enabled=0\|1`, `port=<n>`, `listening=0\|1` and `connected=0\|1`, plus `error=cannot listen on 127.0.0.1:<port>` when the port could not be opened |
+| `GDB_SERVER_ENABLE` | `[port]` | Turn the [GDB server](GDB-Remote-Debugging) on, on the given port (1-65535) or the port already set (2345 by default) |
+| `GDB_SERVER_DISABLE` | - | Turn the GDB server off. A connected client is disconnected and emulation resumes. |
+
+These commands set the same preference as **GDB server** and **Port** in the Miscellaneous panel (`debugging_features` and `gdb_port`). The change is kept only if the configuration is saved. `OK` from `GDB_SERVER_ENABLE` means the setting changed: the server opens its port on its next poll, so poll `GDB_SERVER_STATUS` until `listening=1` or `error=` appears. The server doesn't retry a port it could not open. Free the port, then disable and enable the server again, or choose another port. While the server is on, the CPU runs on the main thread. Builds without the GDB server answer these commands with the unknown-command error.
 
 #### CPU State
 | Command | Arguments | Description |
@@ -774,7 +840,7 @@ This example uses `socket.AF_UNIX`, which CPython does not provide on Windows. O
 
 The [Amiberry MCP Server](MCP-Server) ([GitHub repository](https://github.com/BlitterStudio/amiberry-mcp-server)) provides Model Context Protocol (MCP) tools and an HTTP API for controlling Amiberry from AI assistants (Claude, Codex, Gemini/Antigravity, Cursor, etc.) and automation scripts.
 
-It exposes 150 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added after Amiberry 8.4.1.
+It exposes 154 tools spanning configuration editing, savestates, ROM identification, runtime IPC control, memory access, screenshot-driven GUI automation, and the full set of debugger monitor tools (`MONITOR`) added after Amiberry 8.4.1.
 
 The MCP server connects over the Unix domain socket on Linux, macOS and FreeBSD, and over the named pipe on Windows (see [MCP Server](MCP-Server#platform-support)).
 
@@ -794,7 +860,7 @@ OK	DF0=/path/to/disk1.adf	DF1=<empty>	DF2=<empty>	DF3=<empty>
 
 ### GET_VERSION Response
 ```
-OK	version=8.0.0-pre18	sdl=2.28.5
+OK	version=Amiberry 8.6.0 (2026.12.18)	sdl=SDL 3.2.28
 ```
 
 ### GET_CONFIG Response
@@ -814,15 +880,3 @@ The IPC socket implementation is in:
 - `src/osdep/amiberry_ipc_socket.cpp` - Socket implementation
 
 The socket (named pipe on Windows) is created during Amiberry initialization (via `IPCSetup()`) and polled in the main event loop (via `IPCHandle()`). Each client connection is handled synchronously with a short timeout to avoid blocking the emulation.
-
-## Comparison: IPC Socket vs D-Bus
-
-| Feature | IPC Socket | D-Bus |
-|---------|------------|-------|
-| **Platforms** | Linux, macOS, FreeBSD, Windows | Linux only |
-| **Dependencies** | None | libdbus |
-| **Protocol** | Simple text | D-Bus wire protocol |
-| **Discovery** | Fixed socket path or pipe name | D-Bus service name |
-| **Use case** | Cross-platform, automation | Linux desktop integration |
-
-Both options support the same set of commands. Choose based on your platform and integration needs.

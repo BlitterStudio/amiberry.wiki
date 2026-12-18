@@ -2,6 +2,7 @@
 - [Home](https://github.com/BlitterStudio/amiberry/wiki/Home)
 - [Quick Start](https://github.com/BlitterStudio/amiberry/wiki/Quick-start-guide)
 - [Android](https://github.com/BlitterStudio/amiberry/wiki/Android)
+- [Windows 11 Native UI](https://github.com/BlitterStudio/amiberry/wiki/Windows-Native-UI)
 - [Troubleshooting](https://github.com/BlitterStudio/amiberry/wiki/Troubleshooting)
 - [Frequently Asked Questions](https://github.com/BlitterStudio/amiberry/wiki/FAQ)
 - [Paths and Files](https://github.com/BlitterStudio/amiberry/wiki/Paths-and-Files)
@@ -21,6 +22,7 @@
 
 ### Amiberry GUI
 - **Start & Settings**
+  - [Play](https://github.com/BlitterStudio/amiberry/wiki/GUI-Play)
   - [About](https://github.com/BlitterStudio/amiberry/wiki/GUI-About)
   - [Paths](https://github.com/BlitterStudio/amiberry/wiki/GUI-Paths)
   - [Quickstart](https://github.com/BlitterStudio/amiberry/wiki/GUI-Quickstart)
@@ -70,7 +72,6 @@
 - [QEMU-UAE PPC Plugin](https://github.com/BlitterStudio/amiberry/wiki/QEMU-UAE-PPC-Plugin)
 - [amiberry.conf options](https://github.com/BlitterStudio/amiberry/wiki/Amiberry.conf-options)
 - [Command Line Reference](https://github.com/BlitterStudio/amiberry/wiki/Command-line-reference)
-- [D-Bus Support](https://github.com/BlitterStudio/amiberry/wiki/DBUS-support)
 - [Using GPIO pins for LEDs](https://github.com/BlitterStudio/amiberry/wiki/Using-GPIO-pins-for-LEDs)
 - [IPC Socket Support](https://github.com/BlitterStudio/amiberry/wiki/IPC-Socket-support)
 - [GDB Remote Debugging](https://github.com/BlitterStudio/amiberry/wiki/GDB-Remote-Debugging)

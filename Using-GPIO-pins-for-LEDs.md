@@ -1,4 +1,4 @@
-Starting with **Amiberry v4.2**, you can use GPIO pins to control activity LEDs.
+Starting with **Amiberry v4.2**, you can use GPIO pins to control activity LEDs. This works only in Linux builds compiled with GPIO support; the official packages don't include it.
 
 This guide serves as documentation on how you can use this feature. It's meant for advanced users who know what they are doing! :)
 
@@ -6,7 +6,7 @@ This guide serves as documentation on how you can use this feature. It's meant f
 
 These limitations exist in the current implementation, but might be improved/expanded in future updates:
 
-- Currently, only GPIO 18, 23 and 24 are supported.
+- Currently, only GPIO 18, 23 and 24 on `/dev/gpiochip0` are supported.
 - The 3 pins are internally labeled as Red (GPIO 18), Yellow (GPIO 23) and Green (GPIO 24).
 - The LEDs are used for DFx (Red), HDD (Yellow) or Power (Green) activity only for now.
 
@@ -21,15 +21,18 @@ https://pinout.xyz/
 
 ## Software requirements
 
-1. Amiberry uses `libgpiod` to communicate with the GPIO pins, so you'll need to install that first:
+1. Amiberry uses `libgpiod` (version 1 or 2) to communicate with the GPIO pins, so you'll need to install that first:
 
 - for Debian/RPI-OS systems: `sudo apt update && sudo apt install libgpiod-dev` 
 
 - for Arch/Manjaro systems: `sudo pacman -S libgpiod` 
 
-2. You will need to compile Amiberry from source, adding an extra define (USE_GPIOD):
+2. You will need to compile Amiberry from source with the `USE_GPIOD` CMake option, which is off by default (see [Compile from Source](Compile-from-source)):
 
-`make -j4 PLATFORM=<your platform here> USE_GPIOD=1`
+```
+cmake -B build -DUSE_GPIOD=ON
+cmake --build build -j4
+```
 
 3. Finally, elevated permissions are required to access the GPIO pins. This means that you will have to either run Amiberry as `root` (e.g. with `sudo`) or modify the system's permissions to allow a normal user access.
 

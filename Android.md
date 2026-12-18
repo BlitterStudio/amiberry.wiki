@@ -45,7 +45,7 @@ Amiberry keeps all of its files in its app storage folder:
 /storage/emulated/0/Android/data/com.blitterstudio.amiberry/files/
 ```
 
-**App Settings** → **Advanced** → **Storage** shows this path. You can copy files into these folders with a file manager or over USB instead of using the import buttons:
+**App Settings** → **Advanced** → **Storage** shows this path. You can copy files into these folders with a file manager or over USB instead of using **Copy to Amiberry library**:
 
 | Folder | Contents |
 |---|---|
@@ -71,18 +71,29 @@ Android doesn't use [portable mode](Amiberry-directories#if-you-want-to-keep-the
 
 Amiberry doesn't ask for storage permission on startup, and the Library works without it.
 
-- **Without it**, Amiberry works only with its own app storage folder and with files you pick. The import buttons still work, because they use the Android file picker and copy the chosen files into the app folder.
+- **Without it**, Amiberry works with its own app storage folder and with files you pick in the Android file picker. Android remembers access to a picked file, so a machine can keep using it where it is.
 - **With it**, machines can use ROM, disk and hard drive files anywhere on your device storage, and Amiberry's own storage browser works.
 
-The storage browser lists internal storage, Downloads and USB drives. It opens from **Import** → **Browse device storage**, and on devices with no Android file picker (Google TV) it replaces the picker. When it needs the permission, Amiberry explains why and opens the Android permission screen. The browser opens by itself when you come back with the access granted. **App Settings** → **Advanced** → **Storage** says whether All Files Access is granted.
+The storage browser lists internal storage, Downloads and USB drives. It opens from **Copy to Amiberry library** → **Copy from device storage** on a media shelf and from **Browse device storage…** when you choose a disc image that needs its companion files. On devices with no Android file picker (Google TV) it replaces the picker. When it needs the permission, Amiberry explains why and opens the Android permission screen. The browser opens by itself when you come back with the access granted. **App Settings** → **Advanced** → **Storage** says whether All Files Access is granted.
 
-### Importing files
+### Using files where they are
 
-- **Import** on a media shelf has **Import files**, **Import folder** and **Browse device storage**.
-  - **Import files** copies one or more picked files into the folder for their type, whichever shelf is open. An `.adf` goes to `Floppies` and an `.lha` to `LHA`.
-  - **Import folder** scans a folder, including its subfolders, and imports every supported file. Afterwards you see how many files were imported and how many were unsupported or failed. Files with the same name are renamed instead of overwritten.
-  - An `.lha` or `.lzh` archive without a `.slave` file is not a WHDLoad game. Amiberry warns about it after the import.
-- **Play a File…** imports one file and starts it. It takes disk, CD and WHDLoad files, `.rp9` packages and `.uae` configurations.
+Wherever you choose a disk, CD, hard drive or archive (the machine editor, **Machine setup**, the disk swapper, the in-game menu's **Drives** page and **Play a File…**), the chooser offers **Browse files…** and the matching files under **From Library**. Folder drives offer **Browse folders…**, and the hardfile chooser has **Create blank hardfile…**.
+
+- A file you browse to is used where it is, without a copy. Writes to a writable image, such as an `.adf` or a hardfile, go back to that file.
+- If the provider allows only reading, Amiberry offers **Attach read-only**.
+- If Amiberry can't use the file where it is (for example, the provider only supplies a stream), it offers **Copy and attach** (**Copy and play** for **Play a File…**). The copy goes into the Library and the original doesn't change.
+- WHDLoad archives picked this way are always copied into the Library.
+- A `.cue`, `.mds` or `.ccd` image needs its track files. Choose it through **Browse device storage…** so Amiberry can open the whole set, and keep the files together.
+- If a file moved or the access was revoked, the drive shows that the source is unavailable. Use **Locate file…** to reconnect it.
+
+### Copying files into the Library
+
+- **Copy to Amiberry library** on a media shelf has **Copy files**, **Copy a folder** and **Copy from device storage**. The originals stay where they are.
+  - **Copy files** copies one or more picked files into the folder for their type, whichever shelf is open. An `.adf` goes to `Floppies` and an `.lha` to `LHA`.
+  - **Copy a folder** scans a folder, including its subfolders, and copies every supported file. Afterwards you see how many files were copied and how many were unsupported or failed. Files with the same name are renamed instead of overwritten.
+  - An `.lha` or `.lzh` archive without a `.slave` file is not a WHDLoad game. Amiberry warns about it after the copy.
+- **Play a File…** starts a disk, CD or WHDLoad file. It plays the file where it is when it can, as described above.
 - **Open with / Share:** you can open supported files with Amiberry from a file manager or another app.
   - `.uae` files are imported into `Configurations` and loaded.
   - `.rp9` packages are imported and launched.
@@ -120,9 +131,13 @@ A machine is a saved configuration. Each card shows the machine's name, category
 
 **New Machine** lists the models. A model is marked **boots AROS** or **ROM not installed** when its Kickstart is missing. A new machine starts from the model's preset and from your defaults in **App Settings**. Set a **Category** when you save it, and the Library groups machines by category.
 
+A new machine opens on **Machine setup**. It shows the model, the Kickstart ROM it will use, a boot medium (a floppy in DF0, or a CD on a CD model) and the Port 2 device. If an imported ROM is not picked automatically, such as a patched or encrypted image, use **Choose ROMs…** to select the main ROM and, if needed, the extended ROM. **Storage settings** opens the **Storage** page for hard drives and other drives. On a phone, **More settings** opens the editor's page list. On wider screens the pages are listed beside **Machine setup**. **Save** and **Start** work from either view.
+
+Unsaved edits to a machine are kept as a draft. Tap **Continue editing draft** in the Library to return to them, even when you changed only media or input. If opening another machine would replace the draft, Amiberry asks first, and **Continue editing** takes you back to it.
+
 #### Media shelves
 
-Each shelf lists the files of one kind from its folder: **Floppy Disks**, **CDs**, **WHDLoad** and **Hard Drives**. **Import** adds files. Tap a file for its actions:
+Each shelf lists the files of one kind from its folder: **Floppy Disks**, **CDs**, **WHDLoad** and **Hard Drives**. **Copy to Amiberry library** adds files. Tap a file for its actions:
 
 - **Play** starts a disk in an A500 (or in another model with a floppy drive when no A500 can start), a CD in a CD32 or CDTV, and a WHDLoad archive through the [WHDLoad booter](WHDLoad-Auto-booting), which chooses the hardware.
 - **Play in…** loads one of your saved machines and puts the disk in DF0 or the CD in its CD drive. Its hardware, hard drives and other disks stay as saved. WHDLoad archives don't have this action.
@@ -140,7 +155,7 @@ This page shows which models can start with the ROMs you have, an **Import ROMs�
 
 ### Machine editor
 
-The editor has seven pages. On a phone, the page list comes first and **Back** returns to it. On wide windows and TV, the pages are listed down the left. A page with unsaved edits has a dot.
+The editor has seven pages. On a phone, the page list comes first, and **Back** or the toolbar's back arrow returns to it. From the page list, or on a wide window, the back arrow returns to the Library. On wide windows and TV, the pages are listed down the left. A page with unsaved edits has a dot.
 
 | Page | Contents |
 |---|---|
@@ -150,15 +165,16 @@ The editor has seven pages. On a phone, the page list comes first and **Back** r
 | **Input** | Port devices, the left stick as mouse, on-screen controls, custom controls, keyboard shortcuts and the parallel port adapter |
 | **Storage** | Kickstart ROM, floppy drives DF0 to DF3 with their drive type, CD image, hard drives and the disk swapper |
 | **Ports & Misc** | Status line, copy protection dongle, startup, host integration, write protection, compatibility and debugging options |
-| **All Settings** | Every option the launcher can edit, grouped as the emulator groups them, with a search field and an **Only changed** switch |
+| **All Settings** | Every option the launcher can edit, grouped as the emulator groups them, with a search field and an **Only changed** switch. The search also finds editor sections and actions such as **Custom controls**, **Disk swapper** and **Add directory**. |
 
 - **Amiga model** sets the CPU, chipset and memory to the model's defaults. **Compatibility** sets how exactly the preset emulates the machine, from **Best compatibility (cycle-exact)** and **Good compatibility (approximate)** to **Less compatible (faster CPU)**, **Low compatibility (fastest CPU)** and **Low compatibility (JIT)**. A model offers the levels that apply to it, and a new machine starts at the approximate level where the model has one. If you edit a setting the level sets, **Compatibility** shows **Custom (edited)**.
 - Changing the model keeps the inserted disks and CD. A medium the new model has no drive for is ejected, and a message offers **Undo**.
 - Combinations that can't work are fixed for you, and a **Settings adjusted** note lists what changed. For example, AGA needs a 68020 or newer CPU.
 - **Native Shader** offers the built-in shaders (`none`, `tv`, `pc`, `lite`, `1084`) plus any `.glslp` or `.glsl` files in `Visuals/Shaders`. It applies to native Amiga screens only, not to RTG screens.
 - **Expansion boards** on the **Hardware** page can add, configure and remove boards. Boards are built when the emulation starts.
+- On phones and tablets, the **Input** page shows the on-screen controls right after the port assignments. **Parallel port adapter**, **Keyboard shortcuts** and the controller and mouse options start collapsed.
 - **Input** → **Custom controls** maps the controls of a joystick port to Amiga actions, alone or with the hotkey held.
-- **Storage** → **Hard drives** can mount a host folder where it is, an archive, a hardfile with its geometry, controller and unit, a CD drive and a tape drive. **Create hardfile** makes a raw or dynamic VHD image in `HardDrives`. Each drive has **Properties** and **Remove**. Physical drives can't be mounted, because Android gives apps no raw access to block devices. Mounting a device folder needs [All Files Access](#all-files-access).
+- **Storage** → **Hard drives** is at the top of the page. **Add hardfile** mounts a hardfile with its geometry, controller and unit, and its chooser has **Create blank hardfile…** for a raw or dynamic VHD image in `HardDrives`. **Add other drive** adds a host folder, an archive, a CD drive or a tape drive. Tap a drive to expand its settings, or remove it with its delete button. Physical drives can't be mounted, because Android gives apps no raw access to block devices. Browsing device folders needs [All Files Access](#all-files-access).
 - **Storage** → **Disk swapper** holds the disk list that the in-game menu's swapper uses.
 
 The top bar has **Save** and a **⋮** menu with **Review changes**, **Save as…**, **Revert** and **Quick setups…**. The save dialog takes a name, a description and a category. A name can't contain `/`, `\` or `:` or start with a dot.
@@ -281,16 +297,14 @@ These features are not available on Android:
 | Feature | Notes |
 |---|---|
 | Built-in (Dear ImGui) GUI | Not included. The launcher, the machine editor, the in-game menu and App Settings replace it. |
-| CD32 Full Motion Video (MPEG) cartridge | MPEG decoder not included on Android |
-| MP3 decoding | MP3 audio tracks in CUE images and the ZZ9000 MP3/MHI decoders are unavailable |
-| ZZ9000 FLAC, Vorbis, WebP, MPEG-2, WebM and Matroska | FFmpeg and libwebp are not included; the ZZ9000 offers JPEG/PNG and MPEG-1 only |
+| ZZ9000 FLAC, Ogg Vorbis, MPEG-2, WebM and Matroska | FFmpeg is not included. The ZZ9000 offers MP3, JPEG, PNG, WebP and MPEG-1. |
+| ZZ9000 crypto offload | `USE_ZZ9000_CRYPTO` is off |
 | Genlock video and camera input | `USE_VIDEOGRAB` and FFmpeg are off |
 | `uaenet` (pcap/TAP) networking | Not supported. The built-in SLIRP stack and `bsdsocket.library` are still included. |
 | MIDI | No host MIDI backend |
 | Physical drives as hard drives | Android gives apps no raw access to block devices |
 | PowerPC accelerator boards / [QEMU-UAE PPC plugin](QEMU-UAE-PPC-Plugin) | Not supported |
-| [D-Bus](DBUS-support) | Linux only |
-| [IPC socket](IPC-Socket-support) | Desktop only (Linux, macOS, FreeBSD, Windows) |
+| [IPC socket](IPC-Socket-support) | Desktop only |
 | [GPIO LEDs](Using-GPIO-pins-for-LEDs) | Linux only |
 | Portable mode, built-in updater, windowed mode | Not applicable |
 

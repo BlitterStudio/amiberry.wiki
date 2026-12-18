@@ -26,7 +26,17 @@ The MCP server raises `RuntimeError` on other operating systems. Runtime control
 
   Set `AMIBERRY_BINARY` to the full path of the executable to use a portable install or a development build on any platform.
 
-### Quick Install
+### Install from PyPI
+
+The server is published on PyPI as `amiberry-mcp-server` and listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.BlitterStudio/amiberry-mcp-server`. With [uv](https://docs.astral.sh/uv/), an MCP client can run it without a checkout:
+
+```bash
+uvx amiberry-mcp-server
+```
+
+`uvx amiberry-mcp-server@latest` always runs the newest release. With pipx or pip, install it with `pipx install amiberry-mcp-server` or `pip install amiberry-mcp-server`. Add the `[http]` extra (`amiberry-mcp-server[http]`) for the HTTP API. The package installs three commands: `amiberry-mcp-server` and its older alias `amiberry-mcp` start the MCP server, and `amiberry-http` starts the HTTP API.
+
+### Install from a clone
 
 ```bash
 git clone https://github.com/BlitterStudio/amiberry-mcp-server.git
@@ -34,22 +44,27 @@ cd amiberry-mcp-server
 ./scripts/install.sh
 ```
 
-The installer will:
-1. Create a Python virtual environment (`venv`).
-2. Install required Python packages.
-3. Automatically configure detected MCP clients: Claude Desktop, Claude Code, Codex, and Gemini (Antigravity).
+The installer runs on macOS, Linux and FreeBSD. It:
+1. Creates a Python virtual environment (`venv`).
+2. Installs the package and its dependencies.
+3. Configures the MCP clients it finds: Claude Desktop, Claude Code, Codex, and Gemini (Antigravity).
+
+On Windows, create the virtual environment and run `pip install -e .` in the clone instead.
 
 ### Manual Client Configuration
 
 For any MCP-compatible client that supports `stdio` transports, configure the server with:
-- **Command:** `/path/to/amiberry-mcp-server/venv/bin/python`
-- **Args:** `["-m", "amiberry_mcp.server"]`
+- **Command:** `uvx`
+- **Args:** `["amiberry-mcp-server"]`
+
+For a pipx or pip install, use the full path of the `amiberry-mcp-server` command and no arguments. For a clone, use `/path/to/amiberry-mcp-server/venv/bin/python` (on Windows, `venv\Scripts\python.exe`) with the arguments `["-m", "amiberry_mcp.server"]`. The examples below use the clone form.
 
 #### Claude Desktop
 
 Edit your configuration file:
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Linux:** `~/.config/Claude/claude_desktop_config.json`
+- **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
 ```json
 {
@@ -104,7 +119,7 @@ In `~/.cursor/mcp.json` (or `.cursor/mcp.json` in your project root):
 
 ## Available Tool Groups
 
-The server provides 150 tools. Tools whose names begin with `runtime_` interact with running Amiberry instances over IPC; other tools operate on files, configurations, and processes.
+The server provides 154 tools. Tools whose names begin with `runtime_` interact with running Amiberry instances over IPC; other tools operate on files, configurations, and processes.
 
 ### Core and File Management
 - `list_configs`: List available `.uae` configuration files.
@@ -146,7 +161,7 @@ These tools interact with a running emulator over the IPC socket or, on Windows,
 - **Audio and Display:** `runtime_set_volume`, `runtime_get_volume`, `runtime_mute`, `runtime_unmute`, `runtime_toggle_fullscreen`, `runtime_set_warp`, `runtime_get_warp`, `runtime_set_display_mode`, `runtime_get_display_mode`, `runtime_set_ntsc`, `runtime_get_ntsc`, `runtime_set_sound_mode`, `runtime_get_sound_mode`, `runtime_toggle_rtg`, `runtime_toggle_status_line`, `runtime_get_fps`.
 - **Hardware and Memory:** `runtime_set_chipset`, `runtime_get_chipset`, `runtime_set_cpu_speed`, `runtime_get_cpu_speed`, `runtime_get_cpu_model`, `runtime_set_cpu_model`, `runtime_get_memory_config`, `runtime_set_chip_mem`, `runtime_set_fast_mem`, `runtime_set_slow_mem`, `runtime_set_z3_mem`.
 - **Window and Video:** `runtime_set_window_size`, `runtime_get_window_size`, `runtime_set_scaling` (`-1` auto, `0` nearest, `1` linear, `2` integer, `3` stretch), `runtime_get_scaling`, `runtime_set_line_mode`, `runtime_get_line_mode`, `runtime_set_resolution`, `runtime_get_resolution`, `runtime_set_autocrop`, `runtime_get_autocrop`.
-- **Input and Joysticks:** `runtime_get_joyport_mode`, `runtime_set_joyport_mode`, `runtime_get_autofire`, `runtime_set_autofire`, `runtime_toggle_mouse_grab`, `runtime_get_mouse_speed`, `runtime_set_mouse_speed`, `runtime_send_key` (by key name or scancode), `runtime_send_text` (types strings, handling shift for uppercase and symbols), `runtime_send_mouse` (relative deltas and buttons).
+- **Input and Joysticks:** `runtime_get_joyport_mode`, `runtime_set_joyport_mode`, `runtime_get_autofire`, `runtime_set_autofire`, `runtime_toggle_mouse_grab`, `runtime_get_mouse_speed`, `runtime_set_mouse_speed`, `runtime_send_key` (by key name or scancode), `runtime_send_text` (types strings through the guest's keymap; pass `keymap` with a host path to an AmigaOS keymap file, or set `AMIBERRY_KEYMAP`, when the guest doesn't use the US keymap), `runtime_paste_text` (puts text on the guest clipboard with `SET_CLIPBOARD` and presses Right Amiga+V; needs clipboard sharing and the UAE boot ROM), `runtime_send_mouse` (relative deltas and buttons).
 - **WHDLoad:** `runtime_insert_whdload`, `runtime_eject_whdload`, `runtime_get_whdload`.
 - **Multi-Instance Targeting:** `get_active_instance`, `set_active_instance` (switch targeting between `amiberry.sock`, `amiberry_1.sock`, etc., or `\\.\pipe\amiberry`, `\\.\pipe\amiberry_1`, etc. on Windows).
 - **Utility:** `runtime_get_version`, `runtime_ping`, `runtime_help`, `runtime_quit`, `check_ipc_connection`.
@@ -182,6 +197,7 @@ Coordinates are provided in screenshot pixel space; the server translates coordi
 - `runtime_get_drive_state`: Query floppy drive track, motor, and disk presence.
 - `runtime_get_audio_state`: Query audio channel period, volume, and DMA status.
 - `runtime_get_dma_state`: Query DMA channel activity masks.
+- `runtime_debug_gdb_server_status`, `runtime_debug_gdb_server_enable`, `runtime_debug_gdb_server_disable`: Read the state of the [GDB remote server](GDB-Remote-Debugging), or turn it on (optional `port`) and off at run time with the `GDB_SERVER_*` IPC commands. The launch tools also take a `gdb_port` argument that starts Amiberry with the server on.
 
 ### Debugger Monitor Tools
 
@@ -227,6 +243,8 @@ The MCP server package includes an optional standalone HTTP server built with Fa
 
 ```bash
 # Start the HTTP server (default port 8080)
+amiberry-http
+# or, from a clone:
 ./scripts/start_http_api.sh
 ```
 

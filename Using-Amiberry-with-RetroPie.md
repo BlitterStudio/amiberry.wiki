@@ -4,7 +4,7 @@ This guide explains how to set up Amiberry on RetroPie to use the **WHDLoad Boot
 
 ## Prerequisites
 
-*   RetroPie installed on your Raspberry Pi.
+*   RetroPie installed on your Raspberry Pi, on a **64-bit** OS. Amiberry 8.6.0 and later don't build or run on 32-bit systems, so they need a 64-bit Raspberry Pi OS on a Pi with a 64-bit CPU, such as a Pi 3, 4 or 5.
 *   Internet connection (for installation and updates).
 *   **Kickstart ROMs** (Amiga BIOS files).
 *   Game files in `.lha` format (e.g., "RetroPlay" packs).
@@ -25,9 +25,11 @@ For WHDLoad games to work, you need specific Kickstart ROMs. Copy these files to
 ### Required ROMs
 Amiberry will automatically symlink these if they match the known CRC32 checksums.
 
-*   **Kickstart 1.3 (A500)**: `kick34005.A500`
-*   **Kickstart 2.05 (A600)**: `kick37350.A600`
-*   **Kickstart 3.1 (A1200)**: `kick40068.A1200`
+*   **Kickstart 3.1 (A1200)**: `kick40068.A1200` (required)
+*   **Kickstart 1.3 (A500)**: `kick34005.A500` (needed by games that run on Kickstart 1.3)
+*   **Kickstart 2.05 (A600)**: `kick37350.A600` (recommended: runs non-AGA games)
+
+See [Kickstart ROMs (BIOS)](Kickstart-ROMs-(BIOS)) for the full list.
 
 > [!TIP]
 > **Symlinks**: Amiberry creates symlinks in `/opt/retropie/configs/amiga/amiberry/whdboot/save-data/Kickstarts/` pointing to your BIOS files. You don't need to manually populate this folder.
@@ -39,7 +41,7 @@ Amiberry will automatically symlink these if they match the known CRC32 checksum
 3.  The games should now appear in the Amiga list.
 
 ### Troubleshooting Game Lists
-If you see a `WHDLoad: Unknown Command` error:
+WHDLoad itself is not bundled with Amiberry. If you see a `WHDLoad: Unknown Command` error, or a message that WHDLoad is not installed:
 1.  Launch any Amiga game/emulator.
 2.  Open the Amiberry GUI (`F12` or `Hotkey + Triangle`).
 3.  Go to the **Paths** panel.

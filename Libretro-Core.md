@@ -12,6 +12,12 @@ The core advertises these loadable extensions to the frontend:
 
 **RP9 packages (`.rp9`)** can be loaded directly — the core parses the embedded manifest and applies hardware configuration automatically, just like the standalone GUI build. Use your frontend's content browser to select an `.rp9` file.
 
+**Configuration files (`.uae`)** load as content: the core starts the machine the file describes. Set `cdimage0` in the file to mount a disc, and `joyport1mode=cd32joy` for a CD32 pad on the Amiga joystick port.
+
+## Controllers
+
+Each frontend port offers these device types: **RetroPad**, **CD32 Pad**, **Joystick**, **Mouse** and **None**. For CD32 games, select **CD32 Pad** (RetroArch: **Quick Menu → Controls**) for the controller routed to the Amiga joystick port, normally frontend port 1. With **RetroPad**, a CD32 pad set by a loaded `.uae` file stays a CD32 pad. **Joystick** always gives a standard joystick. Which frontend port feeds which Amiga port is set by the **Joyport Order** option.
+
 ## WHDLoad
 
 WHDLoad `.lha` content can be loaded directly by the core. The core uses the frontend save directory for writable data, and prepares the WHDLoad save folders there.
