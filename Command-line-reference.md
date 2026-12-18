@@ -22,13 +22,13 @@ This page lists common command-line patterns and the most used options. For the 
 - `--apply-preset <preset>[:<config>[:<compatibility>]]`: Apply a Quickstart preset, the same hardware defaults as the [Quickstart](GUI-Quickstart) panel. `<preset>` is one of `a500`, `a500plus`, `a600`, `a1000`, `a1200`, `a3000`, `a4000`, `a4000t`, `cd32`, `cdtv`, `alg`, `arcadia`, `macrosystem` (lower case). `<config>` is the 0-based index of the model's Configuration entry in Quickstart (default `0`). `<compatibility>` is the Compatibility level from `0` (best, cycle-exact) to `4` (JIT), default `1`. The highest level depends on the model: `4` for `a1200` and `cd32`, `1` for `a3000`, `0` for `a4000`, `a4000t` and `macrosystem`, `3` for the others. An unknown preset or an out-of-range value is rejected. Example: `--apply-preset a1200:1:1` is the A1200 with 4 MB Fast RAM and Good compatibility. Combine with `--dump-config` to see the resulting configuration.
 - `-G`: Start emulation directly without showing the GUI (also sets `use_gui=no`).
 - `-s <option>=<value>`: Set one or more emulator options directly, without loading a file.
-- `-cfgparam <option>=<value>`: Alternative to `-s`. Also supports `-cfgparam=<option>=<value>`.
+- `-cfgparam <option>=<value>`: Set an emulator option again after each configuration file loads, so it overrides the value in the file. Also supports `-cfgparam=<option>=<value>`.
 - `-o <amiberry_conf>=<value>`: Set an `amiberry.conf` parameter. See [amiberry.conf options](Amiberry.conf-options).
 
 ## Media loading
 
 - `amiberry <file>`: Auto-detect the file type and use the default action. Supported: `.uae` config files, `.lha` WHDLoad archives, CD images (`.cue`, `.iso`, `.chd`), disk images (`.adf`, `.adz`, `.dms`, `.ipf`, `.zip`, `.7z`), save states (`.uss`), and RP9 packages (`.rp9`). For floppy disk images, Amiberry also checks if a matching `.uae` config file exists and loads it automatically.
-- `--autoload <file>`: Load a WHDLoad `.lha` archive, a CD image (`.cue`, `.iso`, `.chd`), or an RP9 package (`.rp9`) using the WHDBooter / RP9 loader. `.lzh`/`.lzx` WHDLoad archives are supported by some GUI/IPC paths, but `--autoload` remains `.lha`-centric for WHDLoad. When loading an `.rp9` file, Amiberry parses the embedded manifest and applies the described hardware configuration automatically.
+- `--autoload <file>`: Load a WHDLoad archive (`.lha`, `.lzh`, `.lzx`), a CD image (`.cue`, `.iso`, `.chd`), or an RP9 package (`.rp9`) using the WHDBooter / RP9 loader. When loading an `.rp9` file, Amiberry parses the embedded manifest and applies the described hardware configuration automatically. Passed without `--autoload`, only `.lha` is treated as a WHDLoad archive; an `.lzh` or `.lzx` file is not auto-detected.
 - `--cdimage <file>`: Load a CD image on startup.
 - `--statefile <file>`: Load a save state file. If the file is not found at the given path, Amiberry also checks the configured savestates directory.
 
@@ -49,34 +49,37 @@ This page lists common command-line patterns and the most used options. For the 
 - `-r <kick.rom>`: Load main ROM from a path.
 - `-K <kick.rom>`: Load extended ROM from a path.
 - `-m VOLNAME:mount_point`: Attach a volume to a mount point.
+- `-M VOLNAME:mount_point`: Attach a read-only volume to a mount point.
 - `-W DEVNAME:hardfile`: Attach a hardfile with a device name.
 
 ## CPU, chipset, and memory
 
-- `-w <value>`: CPU emulation speed. `0` = Cycle Exact, `-1` = Max.
-- `-C <value>`: Set CPU specs (e.g. `0` for 68000, `2` for 68020). Optional suffixes: `a` = 24-bit address space, `c` = compatible mode (68000 only).
-- `-v <value>`: Set chipset. `0`=OCS, `1`=ECS Agnus, `2`=ECS Denise, `3`=Full ECS, `4`=AGA.
+- `-w <value>`: CPU emulation speed. `0` = approximate A500/A1200 speed, `-1` = fastest possible.
+- `-C <value>`: Set CPU specs. The first digit is the CPU, `0` to `4` for 68000 to 68040. Optional suffixes: `a` = 24-bit address space (68020 and 68030 only), `c` = more compatible mode (68000 only).
+- `-v <value>`: Set chipset. `0` = A1000 without EHB, `1` = A1000, `2` = OCS, `3` = ECS Agnus, `4` = ECS Denise, `5` = Full ECS, `6` = AGA.
 - `-c <value>`: Chip RAM size (512KB units).
 - `-F <value>`: Fast RAM size (1MB units).
 - `-b <value>`: Bogomem size (256KB units).
 - `-Z <value>`: Z3 Fast RAM size (1MB units).
 - `-U <value>`: RTG memory size (1MB units).
-- `-i`: Enable illegal memory.
-- `-n`: Enable Immediate Blits (only when illegal memory is not enabled).
+- `-i`: Log illegal memory accesses (`log_illegal_mem`).
+- `-n <value>`: Enable Immediate Blits when `<value>` contains `i`.
 
 ## Graphics, audio, and input
 
-- `-O <value>`: Set graphics specs. Format: `width:height:modifiers`. Modifiers: `l` = line doubling, `x`/`X` = horizontal centering, `y`/`Y` = vertical centering, `d`/`D` = double vertical resolution, `a` = fullscreen amiga, `p` = fullscreen picasso.
-- `-H <value>`: Color mode.
-- `-S <value>`: Sound parameter specification.
-- `-R <value>`: Output framerate in FPS.
+- `-O <value>`: Set graphics specs. Format: `width:height:modifiers`. Modifiers: `l` = high resolution, `x`/`X` = simple/smart horizontal centering, `y`/`Y` = simple/smart vertical centering, `d` = double lines, `D` = double lines with scanlines, `a` = full-window for native modes, `p` = full-window for RTG modes.
+- `-S <value>`: Sound settings, as `mode[:stereo[:unused[:frequency[:buffer]]]]`. `mode` is `0` (none), `1` (emulated, no output), `2` (normal) or `3` (exact). `stereo` is `S` for stereo with 70% separation, `s` for stereo with no separation, anything else for mono. `frequency` is in Hz.
+- `-R <value>`: Frame skip (`gfx_framerate`): draw one of every `<value>` frames.
 - `-l <value>`: Keyboard layout language (`de`, `dk`, `us`, `se`, `fr`, `it`, `es`).
 - `-J <xy>`: Specify joystick 0 (x) and 1 (y). Values: `0`/`1` for joystick, `M` for mouse, and `a`/`b`/`c`/`d` for keyboard layouts A-D.
 - `-s headless=true`: Run without opening an emulator window. The chipset frame is still drawn, so screenshots show the picture. Combine with `-G` to skip the GUI as well. Before Amiberry 8.6.0, screenshots taken this way were black.
 
 ## Serial and parallel
 
-- `-p <printer>`: Set the printer device name. Use `-p none` to disable printing entirely (default). Pass a file path (e.g., `-p /tmp/printout.txt`) to enable print-to-file — any data written by the emulated Amiga to its printer port is appended to that file. Useful for capturing text output from Amiga applications without physical hardware.
+- `-p <printer>`: Set the parallel port destination, the same value as `amiberry.parallel_port` in a configuration. With no `-p`, the parallel port has no printer.
+  - `FILE:<folder>` writes printer output to numbered `Print_###.dat` files in that folder, as **Print to file** in the [IO Ports](https://github.com/BlitterStudio/amiberry/wiki/GUI-IOPorts) panel does. A relative folder is inside Amiberry's data folder, and `FILE:` alone uses the data folder itself.
+  - `tcp://<address>:<port>` listens for a TCP connection (port 1235 if none is given) and sends the printer data over it. Add `/wait` to make Amiberry wait for a client before the emulation continues.
+  - Any other value opens a virtual parallel port (vpar) file: `prt:<path>` creates the file if needed, while `raw:<path>` and a bare path must already exist. The file receives vpar control and data byte pairs, not plain printer text. Windows builds have no vpar support.
 - `-d <value>`: Serial/parallel on demand. Include `S` or `s` for serial on demand, `P` or `p` for parallel on demand.
 
 ## Debugging

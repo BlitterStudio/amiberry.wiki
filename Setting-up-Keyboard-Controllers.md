@@ -5,7 +5,7 @@ There are two options available for this purpose:
 - A standard USB or Bluetooth connected device, automatically detected by the host system
 - Remapping of keyboard controls (or a keyboard controller device, such as [Ultimarc's I-PAC devices](https://www.ultimarc.com/ipac.html)) to act as a controller.
 
-To use a regular controller as a joystick device, follow the details on the [Setting up Input Controllers](https://github.com/midwan/amiberry/wiki/Setting-up-Input-Controllers) page. 
+To use a regular controller as a joystick device, follow the details on the [Setting up Input Controllers](https://github.com/BlitterStudio/amiberry/wiki/Setting-up-Input-Controllers) page. 
 
 
 # Selecting a Keyboard Control Device
@@ -19,7 +19,7 @@ Built-in layouts are:
 - **Keyboard Layout C**: WSAD, Left Alt = Fire, Left Shift = 2nd Fire
 - **Keyboard Layout D**: Cursor keys, Left Ctrl/Left Alt = Fire, Left Shift = 2nd Fire
 - **Keyrah Layout**: Cursor keys, Space/Right Alt = Fire, Right Shift = 2nd Fire
-- **Retroarch KBD as Joystick Player 1-4**: use keyboard bindings from the configured RetroArch `.cfg` file
+- **RetroArch keyboard as joystick (player 1)** to **(player 4)**: use keyboard bindings from the configured RetroArch `.cfg` file
 
 
 # Customising the Keyboard Control Device
@@ -65,7 +65,9 @@ input_player1_down = "down"
 # input_player1_r3 =
 ```
 
-Amiberry is currently limited to Keyboard remapping for a single input only. ('Player 1')
+The example sets up player 1. Players 2 to 4 use the same keys with their own prefix (`input_player2_a` and so on), for the **RetroArch keyboard as joystick (player 2)** to **(player 4)** devices.
+
+Amiberry reads `left`, `right`, `up`, `down`, `a`, `b`, `x`, `y`, `l`, `r` and `start`, in that order, and stops at the first one that is missing or names an unknown key. `select` and the `l2`/`r2`/`l3`/`r3` entries are not used. The quit (`input_exit_emulator`) and menu (`input_menu_toggle`) keys are read only with player 1's mapping.
 
 
 # Setting the RetroArch keyboard input

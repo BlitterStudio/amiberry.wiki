@@ -9,7 +9,7 @@ This panel manages hard drives, directories, CD-ROM drives, and tape drives moun
 A table listing all currently mounted storage devices with the following columns:
 
 * **Device** — The Amiga device name (e.g., `DH0`, `CD0`) or controller identifier for IDE/SCSI devices
-* **Volume** — The volume label shown in Workbench, or the device type (HDF, CD, TAPE) for hardware devices
+* **Volume** — The volume label shown in Workbench, or the device type (HDF, CD, TAPE, NET) for hardware devices. NET is a [DaynaPORT network target](#daynaport--amiganet-scsi-networking), and its Path column shows the network backend, such as `:slirp`
 * **Path** — The file or directory path on the host system
 * **R/W** — Read/Write (`RW`) or Read-Only (`RO`) access mode
 * **Size** — Storage size (KB, MB, or GB)

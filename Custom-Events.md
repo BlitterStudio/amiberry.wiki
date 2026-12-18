@@ -160,7 +160,7 @@ These trigger emulator actions instead of Amiga input.
 - `Save state`
 - `Restore state`
 - `Screenshot (file)`
-- `Paste from host clipboard`
+- `Paste from host clipboard`: types the text on the host clipboard into the Amiga as key presses. Amiberry 8.6.0 and later use the keymap AmigaOS has made the default (for example with SetMap), so characters such as `:`, `/` and accented letters come out right on non-US layouts. Until AmigaOS reports a keymap after a reset, the US layout is used. Typographic quotes and dashes are typed as their ASCII forms. Other characters outside ISO-8859-1, and characters the keymap cannot type, are skipped
 - `Warp mode`
 - `Toggle JIT`
 - `Toggle JIT FPU`

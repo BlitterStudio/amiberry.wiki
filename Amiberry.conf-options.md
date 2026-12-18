@@ -325,12 +325,8 @@ Shader to use for native (Amiga chipset) modes. Can be a built-in name (`none`, 
 Shader to use for RTG (Picasso96) modes. Accepts the same values as `shader`.
 * **Default**: `none`
 
-### `force_mobile_shaders`
-Force mobile-optimized shaders.
-* **Values**: `yes`, `no`
-
 ### `shader_parameter`
-Persist shader parameter values across sessions. Each line stores one parameter for a specific shader and display type (native or RTG). Amiberry writes these entries automatically when you adjust parameters in the Filter panel — no manual editing required. Multiple entries are supported, one per parameter:
+Persist shader parameter values across sessions. Each line stores one parameter for a specific shader and display type (native or RTG). Amiberry writes these entries when you click **Save Parameters** in the Filter panel's shader parameters window, one for each value that differs from the shader's default, so no manual editing is required. Multiple entries are supported, one per parameter:
 * **Format**: `shader_parameter=<target>|<shader_name>|<param_name>|<value>`
 * `<target>`: `rtg` for RTG modes, `native` for native chipset modes
 * **Example**: `shader_parameter=native|crt-pi.glsl|curvature|0.35`
@@ -411,4 +407,5 @@ The following keys are accepted from older `amiberry.conf` files but are not wri
 
 - `allow_display_settings_from_xml` (read as `allow_display_settings_from_json`)
 - `default_auto_height` (read as `default_auto_crop`)
+- `cd_path` and `amiberry.cd_path` (read as `cdrom_path`)
 - `default_vkbd_hires`, `default_vkbd_exit` and `default_vkbd_style` (legacy bitmap virtual keyboard defaults, ignored by the current on-screen keyboard)

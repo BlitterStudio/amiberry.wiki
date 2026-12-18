@@ -71,7 +71,7 @@ Selects the 680x0 processor to emulate:
 ### FPU core
 * **Automatic** — Uses Exact unless JIT FPU support is on, in which case it uses Host
 * **Host (64-bit)** — Uses the host's 64-bit double precision. Faster, most of all with JIT FPU support
-* **Exact (80-bit)** — Computes in 80-bit extended precision like a real 68881/68882/68040/68060. With the JIT, FPU-heavy programs (for example 3D rendering) run several times slower than with the Host core
+* **Exact (80-bit)** — Computes in 80-bit extended precision like a real 68881/68882/68040/68060. With the JIT, FPU-heavy programs (for example 3D rendering) run several times slower than with the Host core. The panel shows a warning below the combo when Exact is selected with the JIT on
 * The configuration option is `fpu_core` (`auto`, `host`, `exact`). Older configurations that set `fpu_softfloat=true` select Exact
 
 ### FPU timing in cycle-exact mode
@@ -163,3 +163,4 @@ Selects the 680x0 processor to emulate:
 ### Memory Access
 * **Direct** — JIT accesses emulated memory directly; faster but less compatible
 * **Indirect** — JIT uses indirect memory access; slower but more compatible
+* While the emulation runs with Direct selected, a warning below the buttons says when Indirect is used instead: until the next reset, or because the memory configuration does not allow direct access

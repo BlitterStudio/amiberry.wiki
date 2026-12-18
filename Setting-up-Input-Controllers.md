@@ -5,7 +5,7 @@ There are two options available for this purpose:
 - A standard USB or Bluetooth connected device, automatically detected by the host system
 - Remapping of keyboard controls (or a keyboard controller device, such as [Ultimarc's I-PAC devices](https://www.ultimarc.com/control-interfaces/i-pacs/)) to act as a controller.
 
-To use a keyboard controller as a joystick device, follow the guide at the [Setting up Keyboard Controllers](https://github.com/midwan/amiberry/wiki/Setting-up-Keyboard-Controllers) page
+To use a keyboard controller as a joystick device, follow the guide at the [Setting up Keyboard Controllers](https://github.com/BlitterStudio/amiberry/wiki/Setting-up-Keyboard-Controllers) page
 
 You can use the controller for regular in-emulation play (mapped to any Amiga port, including the optional Parallel port input), as either a classic Amiga Joystick, or a CD32 controller, or you can customise your settings to allow keyboard controls to be mapped to the controller also. 
 
@@ -141,7 +141,7 @@ Once selected, click the 'Rescan Paths' button shown at the bottom of the panel.
 
 The easiest way to verify if your RetroArch controller map has been recognised, is to check for the [R] on the Custom Control panel, adjacent to the Input Device name. This will otherwise be displayed as [N] (Normal Controller}
 
-![Custom Panel](https://github.com/midwan/amiberry/blob/master/docs/resources/CustomControls.png?raw=true)
+![Custom Panel](https://github.com/BlitterStudio/amiberry/blob/master/docs/resources/CustomControls.png?raw=true)
 
 
 ## Using the RetroArch HotKey, standard Commands and Control customisations

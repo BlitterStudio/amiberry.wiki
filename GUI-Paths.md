@@ -83,8 +83,12 @@ On desktop builds, the `Use relative paths` toggle below `Portable mode` control
 ### NVRAM
 * Directory for non-volatile RAM files used by CD32 and CDTV emulation
 
-### Plugins
-* Directory for plugin files (for example capsimage, FloppyBridge drivers, and the optional `qemu-uae` PPC plugin)
+### Plugins override
+* Optional directory for plugin files (for example capsimage, FloppyBridge drivers, and the optional `qemu-uae` PPC plugin), searched before the user and bundled plugin folders. See [Amiberry directories](https://github.com/BlitterStudio/amiberry/wiki/Amiberry-directories#plugins) for the full search order
+* Below the field, the panel shows the user plugins folder (the `plugins` folder next to the executable in portable mode):
+  * **Open** creates the folder if needed and opens it in the host file manager
+  * **Install plugin...** copies a plugin file (`.dll` on Windows, `.dylib` on macOS, `.so` elsewhere) into that folder. If a plugin with the same name is installed, Amiberry asks before replacing it. Restart Amiberry to load the new plugin
+* The user plugins folder is not available in the Mac App Store build
 
 ### Controllers DB
 * Directory containing SDL game controller mapping files (`gamecontrollerdb.txt`)

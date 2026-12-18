@@ -35,8 +35,8 @@ This section is disabled while emulation is running.
 ### Enable Board
 * Enables or disables the selected expansion board in the emulated system.
 
-### Subtype
-* Selects a specific variant or revision of the board (only shown when the board has subtypes).
+### Variant
+* Selects a specific variant or revision of the board (only shown when the board has variants).
 
 ### SCSI ID
 * Sets the SCSI device ID (0–7) for boards with a SCSI ID jumper.
@@ -45,7 +45,7 @@ This section is disabled while emulation is running.
 ### ROM Image
 * Selects the ROM image file for the expansion board.
 * If multiple ROMs are available for the board type, a dropdown is shown; otherwise a text field is displayed.
-* Click `...` to browse for a ROM file (`.rom`, `.bin`).
+* Click `...` to browse for a ROM file (`.rom`, `.bin`). Picking a file also enables the board.
 
 ### A4092 Zorro III SCSI
 
@@ -55,19 +55,20 @@ To attach a disk, select the enabled A4092 in the [hardfile’s Controller list]
 
 Amiberry does not overwrite the supplied ROM. It stores flash changes beside it, for example in `A4092.rom.0.flash` for the first board. Keep the `.flash` file when moving or backing up the machine if you want to retain the board’s flash contents.
 
-### Disable Autoboot
+### Disable autoboot
 * Prevents the board from booting automatically (only shown for boards with an autoboot jumper).
 
-### PCMCIA inserted
+### PCMCIA card inserted
 * Simulates PCMCIA card insertion (only shown for PCMCIA devices such as A600/A1200 PCMCIA cards).
 
-With the A600/A1200 PCMCIA slot enabled and a card configured, [builds containing Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871) can insert or eject the card while emulation is running. On the default Amiga keyboard layout, press **End+F7** to insert and **End+Shift+F7** to eject. The Input panel also offers the **Insert PCMCIA card** and **Eject PCMCIA card** actions for custom mappings. After ejecting, the slot waits until the card has been out for half a second of emulated time before reinserting it.
+With the A600/A1200 PCMCIA slot enabled and a card configured, [builds containing Amiberry #2871](https://github.com/BlitterStudio/amiberry/pull/2871) can insert or eject the card while emulation is running. On the default Amiga keyboard layout, press **End+F7** to insert and **End+Shift+F7** to eject. The **Insert PCMCIA card** and **Eject PCMCIA card** actions are not in the [Custom controls](https://github.com/BlitterStudio/amiberry/wiki/GUI-Custom) event list. After ejecting, the slot waits until the card has been out for half a second of emulated time before reinserting it.
 
 ### 24-bit DMA
 * Limits DMA transfers to the 24-bit address space (only shown for boards that support this option).
 
 ### Board Settings
 * Board-specific jumper and configuration options. These vary by board and may include checkboxes and dropdown selectors.
+* **Bus error on master abort** (Prometheus, Prometheus FireStorm and Mediator PCI bridges): a memory or I/O access that no PCI board claims ends with a bus error. With the option off (the default), such reads return all ones and writes are dropped. Configuration space reads of empty slots return all ones either way. Saved as the `masterabort` board setting.
 
 ### Active FTP over SLIRP
 

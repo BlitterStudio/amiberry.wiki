@@ -24,7 +24,7 @@ Steps:
 ## Keyboard as joystick
 
 If using keyboard for joystick input:
-- Select **Keyboard as Joystick** in the [Input panel](GUI-Input).
+- Select a keyboard layout, or **RetroArch keyboard as joystick**, as a port's device in the [Input panel](GUI-Input).
 - Customize mappings in a RetroArch `.cfg` if needed (see [Setting up Keyboard Controllers](Setting-up-Keyboard-Controllers)).
 
 ## Mouse / joystick autoswitching

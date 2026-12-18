@@ -13,6 +13,7 @@ The left column is a scrollable list of checkboxes.
 
 ### Show GUI on startup
 * Opens the configuration GUI automatically when Amiberry starts, before emulation begins
+* A `.uae` or `.rp9` file dropped on the Amiberry window follows the loaded configuration's setting too: with the option off, the emulation starts at once. Before Amiberry 8.6.0, a file dropped on the GUI window always opened the GUI again
 
 ### Always on top
 * Keeps the emulator window above all other windows on the desktop
@@ -29,10 +30,12 @@ The left column is a scrollable list of checkboxes.
 ### Clipboard sharing
 * Shares the clipboard between the emulated Amiga and the host operating system, in both directions
 * Text and images are shared. AmigaOS programs see images as IFF ILBM. On the host they are PNG and BMP (and TIFF on macOS); on Windows, Amiberry publishes them as a standard bitmap that any program can paste
+* Text is converted between the host's UTF-8 and the Amiga's ISO-8859-1, so accented letters arrive intact in both directions (Amiberry 8.6.0 and later). Typographic quotes and dashes reach the Amiga as their ASCII forms; other characters the Amiga cannot show become `?`
 * The guest needs `clipboard.device` in `DEVS:`, as on any Workbench install. Copying something on the host while Amiberry is running makes it available to AmigaOS programs; on Windows this happens when you switch back to the Amiberry window
 
 ### Allow native code
-* Permits execution of native host code via the JIT compiler; requires JIT to be enabled. Several host integration features (on-screen display overlays and some IPC functionality) are gated behind this option — if disabled, those features will not function even if individually enabled.
+* Lets Amiga programs run host code through the emulator's `uaelib` interface: host commands and shell sessions started from AmigaOS (ExecuteOnHost and similar host tools), and the renderer plugin's service transport. With the option off, these calls fail; reading the host clock still works
+* Off by default, because any Amiga program could then run commands on the host. A change applies at once
 
 ### Native on-screen display
 * Shows the status line with LED indicators (power, drives, etc.) when running in native chipset display modes
@@ -150,8 +153,6 @@ Clearing Open GUI or Action Replay leaves the field empty, but the emulator stil
 ### Debugger
 * Keyboard shortcut or controller button to activate the built-in debugger
 
-The GDB remote server is configured separately, through `.uae` options. See [GDB Remote Debugging](GDB-Remote-Debugging).
-
 ## Keyboard LEDs
 
 Maps Amiga status LEDs to the host keyboard indicator lights.
@@ -164,3 +165,19 @@ Maps Amiga status LEDs to the host keyboard indicator lights.
 
 ### CapsLock
 * Selects which Amiga LED is reflected by the CapsLock keyboard indicator
+
+## GDB server
+
+These controls are in the right column, below the keyboard LEDs.
+
+### GDB server
+* Lets a GDB client debug the emulated 68k CPU over the GDB remote protocol. Connect from an m68k GDB with `target remote 127.0.0.1:2345`
+* The server listens on 127.0.0.1 only and has no password: any program on this computer can connect and take full control of the emulation
+* While the server is on, the CPU emulation runs on the main thread
+* Saved in the configuration as `debugging_features=gdbserver`
+
+### Port
+* TCP port on 127.0.0.1 for the GDB client, from 1 to 65535. The default is 2345
+* Saved in the configuration as `gdb_port`
+
+While the emulation runs, a line below these controls says whether the server is listening, has a client connected, or cannot listen on the port. A change made while the emulation runs applies when it resumes. See [GDB Remote Debugging](GDB-Remote-Debugging) for the configuration options and client setup.

@@ -8,6 +8,9 @@ This panel controls cropping, CRT shaders, and bezel overlays applied to the emu
 
 ### Auto Crop
 * Automatically crop black borders from the display. Mutually exclusive with Manual Crop
+* The crop starts from the display window the Amiga program sets up. Columns of that window that show no picture data are left out, so the picture stays centred
+* Content in the border outside the display window, such as raster effects or a scroller, widens the crop only after it has been seen for 25 frames. A side shrinks back after 75 frames with no content past the display window on that side. Short flashes therefore do not resize the picture, and border content that comes and goes does not make the crop change size
+* A patch of content outside the display window counts only when it covers at least 16 pixels, measured in low-resolution single-line pixels whatever the screen mode. A short colour change on one scanline of the border (a copper split) therefore does not widen the crop
 
 ### Manual Crop
 * Manually set the visible display area size. When enabled, two sliders set the crop width and height, up to the full frame at the current resolution and line mode (754 x 576 for hires with doubled lines). Mutually exclusive with Auto Crop
@@ -34,7 +37,7 @@ This panel controls cropping, CRT shaders, and bezel overlays applied to the emu
 * If the shader declares adjustable parameters, sliders are provided to tune each value, along with:
   * **Reset to Shader Defaults**: Restores all parameters to the default values declared by the shader
   * **Save Parameters**: Saves the adjusted values as defaults for the native shader
-* **Parameter persistence**: Adjusted values are saved per-shader, per-display-type (native chipset vs RTG) and persist across sessions. Changing shaders or switching between native/RTG modes preserves each shader's last-used parameter set independently. Saved as `shader_parameter` entries in `amiberry.conf`.
+* **Parameter persistence**: Values saved with **Save Parameters** are kept per-shader, per-display-type (native chipset vs RTG) and persist across sessions. Changing shaders or switching between native/RTG modes preserves each shader's last-used parameter set independently. Saved as `shader_parameter` entries in `amiberry.conf`.
 
 ## RTG Display Shader
 

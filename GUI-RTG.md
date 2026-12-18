@@ -48,7 +48,7 @@ These options are only available for UAE software RTG boards (not hardware board
 
 ### 8-bit
 * Selects the 8-bit color mode.
-* Options: `8-bit` (disabled), `All`, `CLUT (*)` (Color LookUp Table, palette-based)
+* Options: `8-bit` (disabled), `CLUT (*)` (Color LookUp Table, palette-based)
 
 ### 15/16-bit
 * Selects the 15/16-bit color format.
@@ -90,6 +90,7 @@ These options are only available for UAE software RTG boards (not hardware board
 
 ### Native/RTG autoswitch
 * Automatically switches between the native Amiga chipset display and the RTG display as applications change modes.
+* With a UAE RTG board, or a hardware board that has its own monitor switch (for example the CyberVision 64), the box is always ticked and cannot be changed. It can be changed only for hardware boards without a monitor switch.
 
 ### Multithreaded
 * Uses multiple CPU threads for RTG rendering. Improves performance on multi-core systems.

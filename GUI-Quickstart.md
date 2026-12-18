@@ -4,6 +4,8 @@
 
 The Quickstart panel provides a fast way to start emulating an Amiga by selecting a hardware model and loading a disk, CD, or WHDLoad game — without needing to configure individual hardware settings manually.
 
+The [Play](https://github.com/BlitterStudio/amiberry/wiki/GUI-Play) panel, where the GUI opens by default, picks the model for you from the content you choose. Its **Open Quickstart** and **Change model...** buttons lead here. Quickstart is listed in the sidebar only when **Expert settings** is on.
+
 ## Emulated Hardware
 
 When an RP9 package is loaded, hardware settings are locked to the package configuration and disabled here until the package is ejected.
@@ -73,7 +75,7 @@ Loads a Cloanto RetroPlatform (`.rp9`) package archive containing disk images, c
 ## Mode
 
 ### Start in Quickstart mode
-* When enabled, Amiberry opens the Quickstart panel automatically on startup instead of the last-used panel
+* When enabled, the GUI opens on the Quickstart panel instead of the [Play](https://github.com/BlitterStudio/amiberry/wiki/GUI-Play) panel when no configuration is loaded and emulation is not running, and turns **Expert settings** on. Quickstart's defaults are applied at the same time
 
 ## Set Configuration
 * Applies the selected model and configuration to the current emulation settings (or resets to defaults if an RP9 package is loaded)

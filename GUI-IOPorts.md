@@ -21,7 +21,12 @@ This panel configures the Amiga's I/O ports: the parallel port printer and sampl
 ## Serial Port
 
 ### Serial port selector
-* Maps the Amiga's RS-232 serial port to a host serial port. Set to "none" to disable serial port emulation
+* Maps the Amiga's RS-232 serial port to a host serial port. Set to "None" to disable serial port emulation
+* The list shows the host's serial ports, followed by these entries:
+  * `LOOPBACK_SERIAL`: sends the Amiga's serial output back to its serial input
+  * `TCP://0.0.0.0:1234`: listens on TCP port 1234 on all network interfaces and passes the serial data over the connection
+  * `TCP://0.0.0.0:1234/wait`: the same, but Amiberry waits until a client connects before the emulation continues
+* On Windows, Amiberry 8.6.0 and later can open the listed COM ports. Earlier Windows builds listed them but could not open them, and TCP entries did not open a listener
 
 ### Log serial output to a file
 

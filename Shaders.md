@@ -6,10 +6,7 @@ Amiberry supports GPU shaders for post-processing the emulated Amiga output. In 
 
 ## Quick Start
 
-1. **Create the shaders directory** (if it doesn't exist):
-   ```
-   <xdg_config_home>/shaders/
-   ```
+1. **Find the shaders directory**: the **Shaders** entry under **Visual Overrides** in the [Paths](https://github.com/BlitterStudio/amiberry/wiki/GUI-Paths) panel. By default it is `Visuals/Shaders` in Amiberry's content folder (see [Amiberry directories](https://github.com/BlitterStudio/amiberry/wiki/Amiberry-directories)). Create it if it does not exist.
 
 2. **Copy shader files** into this directory:
    ```
@@ -148,16 +145,16 @@ Many external shaders define runtime-adjustable parameters via `#pragma paramete
 #pragma parameter MASK_BRIGHTNESS "Mask brightness" 0.70 0.0 1.0 0.05
 ```
 
-Parameters are exposed in the GUI via the **Shader Parameters** button in the Filter panel. Each parameter appears as a labeled slider with its valid range, and changes take effect immediately in real time. Click **Reset to Defaults** to restore all parameters to the values defined in the shader source.
+Parameters are exposed in the GUI via the **Shader Parameters** button in the Filter panel. Each parameter appears as a labeled slider with its valid range, and changes take effect immediately in real time. Click **Reset to Shader Defaults** to restore all parameters to the values defined in the shader source.
 
 Parameters are supported for both single-pass `.glsl` shaders and multi-pass `.glslp` presets. For presets, parameters from all passes are collected and shown together.
 
 ### Parameter Persistence Across Sessions
 
-Adjusted shader parameter values are **saved automatically** and persist across emulator sessions. Each parameter is stored independently per-shader and per-display-type:
+Click **Save Parameters** in the parameters window to keep the adjusted values across emulator sessions. Values that are not saved last until Amiberry quits. Each parameter is stored independently per-shader and per-display-type, and only values that differ from the shader's defaults are written:
 
-* **Native chipset modes** — parameters saved under `shader_parameter=0|<name>|...`
-* **RTG/Picasso96 modes** — parameters saved under `shader_parameter=1|<name>|...`
+* **Native chipset modes** — parameters saved under `shader_parameter=native|<shader>|<parameter>|<value>`
+* **RTG/Picasso96 modes** — parameters saved under `shader_parameter=rtg|<shader>|<parameter>|<value>`
 
 This means you can have completely independent parameter sets for your native shader and your RTG shader. Switching between display types or changing shaders preserves each configuration separately. Values are written to `amiberry.conf` as `shader_parameter` entries (see [Amiberry.conf options](Amiberry.conf-options#shader_parameter)).
 
