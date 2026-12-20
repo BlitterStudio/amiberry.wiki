@@ -134,13 +134,15 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
 * Automatically center the display horizontally on screen. Only available when Overscan is set to Overscan or lower and Auto Crop is off (see [Filter](GUI-Filter))
 
 ### Vertical
-* Automatically center the display vertically on screen. Only available when Overscan is set to Overscan or lower and Auto Crop is off (see [Filter](GUI-Filter))
+* The checkbox enables Smart centering: it centers the Amiga picture vertically when it fits. Simple centering, available through `gfx_center_vertical=simple`, aligns the picture to the top
+* Vertical centering applies to native Amiga modes at Overscan or lower, with Auto Crop off. It has no effect with a video port adapter or CD32 FMV configured
+* In Amiberry 8.6.0 the checkbox can change without moving the picture. [PR #2913](https://github.com/BlitterStudio/amiberry/pull/2913) restores vertical centering. The [manual V. Offset](GUI-Filter#v-offset) is a separate control and works in 8.6.0
 
 ## Aspect and scaling
 
 ### Correct aspect ratio
-* Applies Amiga display aspect correction to native display modes so output maintains its original pixel aspect ratio regardless of window or display dimensions. Disabled when the Stretch scaling method is selected
-* When disabled, the image stretches to fill the viewport (which may distort pixels on non-4:3 displays)
+* Applies Amiga pixel aspect correction to native display modes. It is unavailable when Stretch is selected
+* Turning correction off does not switch to Stretch. Auto may still leave black borders if the picture and window have different proportions
 
 ### Always stretch PAL as NTSC
 * Shows PAL modes with NTSC vertical proportions. The emulated PAL frame is shortened to NTSC height (576 to 486 lines in double line mode), so the bottom part of the PAL display is cut off
@@ -155,7 +157,7 @@ This panel configures how the emulated Amiga screen is rendered on your host dis
   * **Nearest**: Sharp pixel scaling with no interpolation
   * **Linear**: Smooth scaling using linear interpolation
   * **Integer**: Always uses pixel-perfect integer scaling; may leave black borders
-  * **Stretch**: Fills the whole window, ignoring the aspect ratio
+  * **Stretch**: Fills the whole window, ignoring the aspect ratio. It can change the picture's proportions in both PAL and NTSC
 
 ## Line Mode
 

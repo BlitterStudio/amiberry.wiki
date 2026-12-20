@@ -148,8 +148,8 @@ The `hardware` object defines the emulated Amiga hardware and display settings a
 | `cpu_exact` | boolean | `true`, `false` | The WHDLoad presets are already fully cycle-exact. `true` sets `cpu_cycle_exact=true`. `false` sets `cycle_exact=false` (CPU, memory and blitter) in Amiberry versions after 8.4.1; earlier versions ignore it. |
 | `sprites` | string | `"none"`, `"playfield"`, `"sprites"`, `"full"` | Sets sprite collision level (`collision_level=<sprites>`). |
 | `screen_autoheight` | boolean | `true`, `false` | When `true`, sets `gfx_auto_crop=true` to crop display borders automatically. When `false`, sets `gfx_auto_crop=false`. |
-| `screen_width` | integer | e.g. `640`, `704`, `720` | Sets manual crop width (`gfx_manual_crop_width`) and centers the display horizontally when `screen_autoheight` is `false`. |
-| `screen_height` | integer | e.g. `400`, `432`, `480`, `512` | Sets manual crop height (`gfx_manual_crop_height`) and centers the display vertically when `screen_autoheight` is `false`. |
+| `screen_width` | integer | e.g. `640`, `704`, `720` | Sets the manual crop width when `screen_autoheight` is `false`. Without `screen_offseth`, WHDBooter places the crop window horizontally in the middle of the frame. |
+| `screen_height` | integer | e.g. `400`, `432`, `480`, `512` | Sets the manual crop height when `screen_autoheight` is `false`. Without `screen_offsetv`, WHDBooter places the crop window vertically in the middle of the frame. |
 | `screen_centerh` | string | `"smart"`, `"none"` | When `"smart"`, sets smart horizontal centering (`gfx_xcenter=2`) if auto-crop is disabled, or disables centering (`gfx_xcenter=0`) if auto-crop is active. `"none"` sets `gfx_xcenter=0`. |
 | `screen_centerv` | string | `"smart"`, `"none"` | When `"smart"`, sets smart vertical centering (`gfx_ycenter=2`) if auto-crop is disabled, or disables centering (`gfx_ycenter=0`) if auto-crop is active. `"none"` sets `gfx_ycenter=0`. |
 | `screen_offseth` | integer | e.g. `-38` | Sets manual horizontal offset (`gfx_horizontal_offset`) when `screen_autoheight` is `false`. |
@@ -157,6 +157,10 @@ The `hardware` object defines the emulated Amiga hardware and display settings a
 | `ntsc` | boolean | `true`, `false` | When `true`, sets `ntsc=true` to switch video refresh to NTSC 60Hz. |
 | `fast_ram` | integer | `1`, `2`, `4`, `8` | Fast RAM size in megabytes; sets `fastmem_size=<value>`. |
 | `z3_ram` | integer | `1` to `128` (MB; powers of two) | Zorro III Fast RAM in megabytes; sets `z3mem_size=<value>` and disables 24-bit addressing (`cpu_24bit_addressing=false`). |
+
+When an offset is supplied through the game database's settings form, the database builder sets the matching `screen_centerh` or `screen_centerv` to `"none"`. That sets a starting value; it does not lock the control in the [Display panel](GUI-Display#centering).
+
+The database cannot select a [scaling method](GUI-Display#scaling-method). To use Stretch for one game without changing your defaults, save it in that game's `.uae` configuration.
 
 ### Hardware Keys Not Read by Amiberry
 

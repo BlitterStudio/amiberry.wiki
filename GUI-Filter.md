@@ -8,7 +8,7 @@ This panel controls cropping, CRT shaders, and bezel overlays applied to the emu
 
 ### Auto Crop
 * Automatically crop black borders from the display. Mutually exclusive with Manual Crop
-* The crop starts from the display window the Amiga program sets up. Columns of that window that show no picture data are left out, so the picture stays centred
+* The crop starts from the display window the Amiga program sets up and can trim columns that show no picture data. It can keep black pixels inside the game's picture area. If one side still has a larger border, try Manual Crop
 * Content in the border outside the display window, such as raster effects or a scroller, widens the crop only after it has been seen for 25 frames. A side shrinks back after 75 frames with no content past the display window on that side. Short flashes therefore do not resize the picture, and border content that comes and goes does not make the crop change size
 * A patch of content outside the display window counts only when it covers at least 16 pixels, measured in low-resolution single-line pixels whatever the screen mode. A short colour change on one scanline of the border (a copper split) therefore does not widen the crop
 
@@ -20,6 +20,8 @@ This panel controls cropping, CRT shaders, and bezel overlays applied to the emu
 
 ### V. Offset
 * Moves the crop window up or down the frame, in lines at the current line mode. Positive values move the picture up, negative values move it down. Any part of the window that falls outside the frame shows black
+
+The offsets select pixels from the Amiga frame. They do not turn off the [Display panel's centering controls](GUI-Display#centering) or change how the crop fits into the window. To remove the outer borders from aspect-preserving scaling, use [Stretch](GUI-Display#scaling-method) if you do not mind changing the picture's proportions.
 
 ## Native Display Shader
 
